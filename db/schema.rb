@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_213600) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_221630) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,11 +22,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_213600) do
     t.string "last_name"
     t.string "slack_id"
     t.string "verification_status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "access_token"
     t.string "refresh_token"
     t.datetime "token_expires_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email"
     t.index ["hack_club_id"], name: "index_users_on_hack_club_id", unique: true
   end

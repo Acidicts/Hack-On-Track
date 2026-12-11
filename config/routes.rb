@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Hack Club OAuth
-  match "/hackclub", to: "sessions#start", via: [ :get, :post ], as: :hack_club_auth
+  post "/hackclub", to: "sessions#start", as: :hack_club_auth
   get "/hackclub/callback", to: "sessions#create", as: :hack_club_auth_callback
   get "/failure", to: "sessions#failure"
 
