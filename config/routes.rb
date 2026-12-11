@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "dashboard/index", as: :dashboard
   root "home#index", as: :home
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -10,6 +11,10 @@ Rails.application.routes.draw do
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Hack Club OAuth
+  match "/hackclub", to: "sessions#start", via: [ :get, :post ], as: :hack_club_auth
+  get "/hackclub/callback", to: "sessions#create", as: :hack_club_auth_callback
+  get "/failure", to: "sessions#failure"
+
+  match "/logout", to: "sessions#destroy", via: [ :get, :delete ], as: :logout
 end

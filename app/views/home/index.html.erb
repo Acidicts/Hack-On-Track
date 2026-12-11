@@ -20,6 +20,18 @@
         <use href="#curve" y="1.8" stroke="var(--rail-silver)" stroke-width="4" vector-effect="non-scaling-stroke" />
     </svg>
 
+    <div class="start-btn">
+        <% if logged_in? %>
+          <%= link_to "Dashboard", dashboard_path, class: "btn btn-primary" %>
+        <% else %>
+          <% if ENV["RUNNING"] == "true" %>
+            <%= button_to "Get Started", hack_club_auth_path(redirect_path: dashboard_path), method: :post, class: "btn btn-primary" %>
+          <% else %>
+            <%= link_to "RSVP", "https://rsvp.hackclub.community/hack-on-track", class: "btn btn-primary" %>
+          <% end %>
+        <% end %>
+    </div>
+
     <div class="home-about">
         <p>
             Make Ruby On Rails projects

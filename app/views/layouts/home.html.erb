@@ -6,9 +6,13 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag "layouts/shared" %>
     <%= stylesheet_link_tag "layouts/home" %>
+
+    <%= stylesheet_link_tag "components/buttons" %>
   </head>
 
   <body>
+    <%= render "layouts/flashes" %>
+
     <%= yield %>
   </body>
 </html>

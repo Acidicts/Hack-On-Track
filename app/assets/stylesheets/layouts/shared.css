@@ -30,3 +30,68 @@ canvas {
     max-width: 100%;
     height: auto;
 }
+/* Auth */
+.auth-bar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #7a4e2d;
+  border-radius: 8px;
+  font-family: "MatchaSquishy", sans-serif;
+  font-size: 16px;
+}
+
+.auth-user {
+  color: #3b2a1a;
+}
+
+.auth-btn {
+  background: #7a4e2d;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.auth-btn:hover {
+  background: #5f3b20;
+}
+
+.auth-bar form {
+  margin: 0;
+}
+
+.flash {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: "MatchaSquishy", sans-serif;
+  font-size: 16px;
+  max-width: min(360px, calc(100vw - 24px));
+  text-align: center;
+}
+
+.flash-notice {
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 2px solid #66bb6a;
+}
+
+.flash-alert {
+  background: #ffebee;
+  color: #b71c1c;
+  border: 2px solid #ef5350;
+}

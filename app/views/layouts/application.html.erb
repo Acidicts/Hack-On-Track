@@ -5,9 +5,17 @@
 
     <%= stylesheet_link_tag "layouts/shared" %>
     <%= stylesheet_link_tag "layouts/application" %>
+
+    <%= stylesheet_link_tag "components/buttons" %>
   </head>
 
   <body>
+    <header>
+      <nav></nav>
+    </header>
+
+    <%= render "layouts/flashes" %>
+
     <%= yield %>
   </body>
 </html>

@@ -63,6 +63,14 @@ body {
     color: var(--text);
 }
 
+.start-btn {
+    position: absolute;
+    left: 50%;
+    top: 68%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
 .orpheus-flag {
     position: absolute;
     top: -5px;

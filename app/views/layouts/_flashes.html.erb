@@ -1,0 +1,25 @@
+<% flashes = flash.to_a %>
+<% if flashes.any? %>
+  <div class="flash-container" aria-live="polite">
+    <% flashes.each do |type, message| %>
+      <p class="flash flash-<%= type %>" data-flash style="visibility:hidden;opacity:0"><%= message %></p>
+    <% end %>
+  </div>
+  <%= javascript_tag nonce: true do %>
+    (() => {
+      const flashes = Array.from(document.querySelectorAll("[data-flash]"));
+      let i = 0;
+      const showNext = () => {
+        if (i >= flashes.length) return;
+        const el = flashes[i++];
+        el.style.visibility = "visible";
+        el.style.opacity = "1";
+        setTimeout(() => {
+          el.remove();
+          showNext();
+        }, 3000);
+      };
+      showNext();
+    })();
+  <% end %>
+<% end %>
