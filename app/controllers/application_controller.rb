@@ -16,9 +16,21 @@ class ApplicationController < ActionController::Base
     current_user.present?
   end
 
+  def hackatime_tokened?
+    current_user.hackatime_token.present?
+  end
+
   def require_login
     return if logged_in?
 
     redirect_to home_path, alert: "Please sign in first."
+  end
+
+  def require_setup
+    require_login
+
+    return if hackatime_tokened?
+
+    redirect_to setup_path, alert: "Please setup Hackatime first."
   end
 end

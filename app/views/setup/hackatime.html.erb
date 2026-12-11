@@ -1,0 +1,8 @@
+<%= stylesheet_link_tag "pages/setup/hackatime" %>
+
+<div class="hackatime-setup-card">
+  <h2>Set up Hackatime</h2>
+  <p>Connect your Hackatime account so we can track your coding time.</p>
+
+  <%= button_to "Connect Hackatime", hackatime_auth_path, method: :post, class: "btn btn-primary" %>
+</div>

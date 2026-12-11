@@ -1,0 +1,6 @@
+.hackatime-setup-card {
+    background-color: var(--surface-card);
+    padding: 1rem;
+    border-radius: 1rem;
+    border: var(--border) 2px solid;
+}

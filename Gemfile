@@ -35,6 +35,8 @@ gem "erb", ">= 6.0.4"
 gem "ruby-vips"
 gem "image_processing", "~> 1.2"
 
+gem "slack-ruby-client", "~> 2.5"
+
 # CSV parsing (standard library up to Ruby 3.3; a bundled gem since 3.4)
 gem "csv"
 

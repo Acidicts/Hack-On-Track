@@ -16,5 +16,9 @@ Rails.application.routes.draw do
   get "/hackclub/callback", to: "sessions#create", as: :hack_club_auth_callback
   get "/failure", to: "sessions#failure"
 
+  get "setup/hackatime", as: :setup
+  post "setup/hackatime/connect", to: "setup#hackatime_start", as: :hackatime_auth
+  get "hackatime/callback", to: "setup#hackatime_callback", as: :hackatime_auth_callback
+
   match "/logout", to: "sessions#destroy", via: [ :get, :delete ], as: :logout
 end
