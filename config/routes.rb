@@ -1,7 +1,8 @@
 Rails.application.routes.draw do
-  get "dashboard/index", as: :dashboard
+  resources :projects, only: %i[index show new create edit update destroy]
+
+  get "dashboard", to: "dashboard#index", as: :dashboard
   root "home#index", as: :home
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
@@ -16,9 +17,9 @@ Rails.application.routes.draw do
   get "/hackclub/callback", to: "sessions#create", as: :hack_club_auth_callback
   get "/failure", to: "sessions#failure"
 
-  get "setup/hackatime", as: :setup
+  get "setup/hackatime", to: "setup#hackatime", as: :setup
   post "setup/hackatime/connect", to: "setup#hackatime_start", as: :hackatime_auth
   get "hackatime/callback", to: "setup#hackatime_callback", as: :hackatime_auth_callback
 
-  match "/logout", to: "sessions#destroy", via: [ :get, :delete ], as: :logout
+  match "/logout", to: "sessions#destroy", via: %i[get delete], as: :logout
 end

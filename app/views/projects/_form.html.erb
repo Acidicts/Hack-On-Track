@@ -1,0 +1,436 @@
+<%= stylesheet_link_tag "components/form" %>
+<script>
+(function () {
+  function initHackatimeSelect(root) {
+    if (root.dataset.hackatimeInitialized === "true") return;
+    root.dataset.hackatimeInitialized = "true";
+
+    var pills = root.querySelector("[data-hackatime-pills]");
+    var search = root.querySelector("[data-hackatime-search]");
+    var dropdown = root.querySelector("[data-hackatime-dropdown]");
+    if (!pills || !search || !dropdown) return;
+
+    var options = Array.prototype.slice.call(
+      dropdown.querySelectorAll("[data-hackatime-option]")
+    );
+
+    function selectedIds() {
+      return Array.prototype.slice
+        .call(pills.querySelectorAll("[data-hackatime-pill]"))
+        .map(function (pill) {
+          return String(pill.dataset.projectId);
+        });
+    }
+
+    function syncOptions() {
+      var selected = selectedIds();
+      var query = search.value.trim().toLowerCase();
+
+      options.forEach(function (option) {
+        var id = String(option.dataset.projectId);
+        var name = String(option.dataset.projectName || "").toLowerCase();
+        var isSelected = selected.indexOf(id) !== -1;
+        var matches = query === "" || name.indexOf(query) !== -1;
+
+        option.disabled = isSelected;
+        option.classList.toggle("is-selected", isSelected);
+        option.hidden = !matches || isSelected;
+      });
+
+      var anyVisible = options.some(function (option) {
+        return !option.hidden;
+      });
+
+      var noMatches = dropdown.querySelector("[data-hackatime-no-matches]");
+      if (noMatches) {
+        noMatches.hidden = anyVisible || options.length === 0;
+      }
+
+      dropdown.classList.toggle("is-open", document.activeElement === search || root.contains(document.activeElement));
+    }
+
+    function addPill(id, name) {
+      if (selectedIds().indexOf(String(id)) !== -1) return;
+
+      var pill = document.createElement("span");
+      pill.className = "hackatime-pill";
+      pill.dataset.hackatimePill = "true";
+      pill.dataset.projectId = String(id);
+
+      var label = document.createElement("span");
+      label.className = "hackatime-pill__label";
+      label.textContent = name;
+
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "hackatime-pill__remove";
+      remove.dataset.hackatimeRemove = "true";
+      remove.setAttribute("aria-label", "Remove " + name);
+      remove.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"></path></svg>';
+
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.name = "project[hackatime_project_ids][]";
+      input.value = String(id);
+
+      pill.appendChild(label);
+      pill.appendChild(remove);
+      pill.appendChild(input);
+      pills.appendChild(pill);
+
+      search.value = "";
+      syncOptions();
+      search.focus();
+    }
+
+    function removePill(pill) {
+      if (!pill) return;
+      pill.remove();
+      syncOptions();
+    }
+
+    search.addEventListener("focus", function () {
+      dropdown.classList.add("is-open");
+      syncOptions();
+    });
+
+    search.addEventListener("input", function () {
+      dropdown.classList.add("is-open");
+      syncOptions();
+    });
+
+    search.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        dropdown.classList.remove("is-open");
+        search.blur();
+        return;
+      }
+
+      if (event.key === "Enter") {
+        var firstVisible = options.find(function (option) {
+          return !option.hidden && !option.disabled;
+        });
+        if (firstVisible) {
+          event.preventDefault();
+          addPill(firstVisible.dataset.projectId, firstVisible.dataset.projectName);
+        }
+      }
+    });
+
+    dropdown.addEventListener("mousedown", function (event) {
+      // Keep focus on the search input so click can register.
+      if (event.target.closest("[data-hackatime-option]")) {
+        event.preventDefault();
+      }
+    });
+
+    dropdown.addEventListener("click", function (event) {
+      var option = event.target.closest("[data-hackatime-option]");
+      if (!option || option.disabled || option.hidden) return;
+      addPill(option.dataset.projectId, option.dataset.projectName);
+    });
+
+    pills.addEventListener("click", function (event) {
+      var remove = event.target.closest("[data-hackatime-remove]");
+      if (!remove) return;
+      removePill(remove.closest("[data-hackatime-pill]"));
+    });
+
+    document.addEventListener("click", function (event) {
+      if (root.contains(event.target)) return;
+      dropdown.classList.remove("is-open");
+    });
+
+    syncOptions();
+  }
+
+  function init() {
+    var nodes = document.querySelectorAll("[data-hackatime-select]");
+    Array.prototype.forEach.call(nodes, initHackatimeSelect);
+  }
+
+  if (!window.__hackatimeSelectBound) {
+    window.__hackatimeSelectBound = true;
+    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("turbo:load", init);
+  }
+
+  if (document.readyState === "loading") {
+    // DOMContentLoaded will handle it.
+  } else {
+    init();
+  }
+})();
+</script>
+
+<%= form_with model: @project, class: "form-card" do |f| %>
+    <div class="form-header">
+        <p class="form-eyebrow">Project</p>
+        <p class="form-hint">Tell us what you’re building and link the Hackatime projects that belong to it.</p>
+    </div>
+
+    <div class="form-group">
+        <%= f.label :name, class: "label" %>
+        <%= f.text_field :name, class: "input textfield", required: true, autocomplete: "off", placeholder: "My awesome project" %>
+    </div>
+
+    <div class="form-group">
+        <%= f.label :description, class: "label" %>
+        <%= f.text_area :description, class: "input textarea", required: true, rows: 5, placeholder: "What does it do, and what are you building?" %>
+    </div>
+
+    <div class="form-group">
+        <span class="label" id="screenshot-label">Screenshot</span>
+        <p class="field-hint">Paste, drag and drop, or click to upload an image.</p>
+
+        <div class="screenshot-input" data-screenshot-input tabindex="0" role="button" aria-labelledby="screenshot-label" aria-describedby="screenshot-hint">
+            <%= f.file_field :screenshot, accept: "image/*", class: "screenshot-input__field", data: { screenshot_field: true }, tabindex: -1, aria: { hidden: true } %>
+
+            <div class="screenshot-input__preview <%= "has-image" if @project.screenshot.attached? %>" data-screenshot-preview>
+                <% if @project.screenshot.attached? %>
+                    <%= image_tag @project.screenshot, alt: "Current project screenshot", class: "screenshot-input__image", data: { screenshot_image: true } %>
+                <% else %>
+                    <img alt="Screenshot preview" class="screenshot-input__image" data-screenshot-image hidden>
+                <% end %>
+
+                <div class="screenshot-input__placeholder" data-screenshot-placeholder <%= "hidden" if @project.screenshot.attached? %>>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                        <circle cx="8.5" cy="9" r="1.3"></circle>
+                        <path d="m21 15-4.8-4.8a1 1 0 0 0-1.4 0L5 20"></path>
+                    </svg>
+                    <span class="screenshot-input__placeholder-title">Add a screenshot</span>
+                    <span class="screenshot-input__placeholder-text" id="screenshot-hint">PNG, JPG, or GIF. You can paste from clipboard, drag a file here, or click to browse.</span>
+                </div>
+            </div>
+
+            <div class="screenshot-input__meta">
+                <p class="screenshot-input__filename" data-screenshot-filename>
+                    <%= @project.screenshot.attached? ? @project.screenshot.filename.to_s : "No image selected" %>
+                </p>
+                <button type="button" class="btn btn-secondary btn--sm screenshot-input__button" data-screenshot-browse>Choose image</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <%= f.label :code_url, "Repo URL", class: "label" %>
+            <%= f.url_field :code_url, class: "input textfield", placeholder: "https://github.com/..." , autocomplete: "url" %>
+        </div>
+        <div class="form-group">
+            <%= f.label :playable_url, "Demo URL", class: "label" %>
+            <%= f.url_field :playable_url, class: "input textfield", placeholder: "https://...", autocomplete: "url" %>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="label" for="hackatime-project-search">Hackatime Projects</label>
+        <p class="field-hint">Pick the Hackatime projects that count toward this project.</p>
+
+        <% selected_projects = @project.hackatime_projects.to_a %>
+        <% available_projects = (@hackatime_projects || []) %>
+
+        <div class="hackatime-select" data-hackatime-select>
+            <div class="hackatime-select__pills" data-hackatime-pills aria-live="polite" aria-label="Selected Hackatime projects">
+                <% selected_projects.each do |project| %>
+                    <span class="hackatime-pill" data-hackatime-pill data-project-id="<%= project.id %>">
+                        <span class="hackatime-pill__label"><%= project.name %></span>
+                        <button type="button" class="hackatime-pill__remove" data-hackatime-remove aria-label="Remove <%= project.name %>">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                                <path d="M18 6 6 18M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                        <input type="hidden" name="project[hackatime_project_ids][]" value="<%= project.id %>">
+                    </span>
+                <% end %>
+            </div>
+
+            <div class="hackatime-select__input-wrap">
+                <svg class="hackatime-select__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
+                </svg>
+                <input
+                    type="search"
+                    id="hackatime-project-search"
+                    class="input textfield hackatime-select__search"
+                    placeholder="Search Hackatime projects…"
+                    autocomplete="off"
+                    spellcheck="false"
+                    data-hackatime-search
+                    aria-label="Search Hackatime projects"
+                >
+            </div>
+
+            <div class="hackatime-select__dropdown" data-hackatime-dropdown>
+                <% if available_projects.any? %>
+                    <p class="hackatime-select__empty hackatime-select__no-matches" data-hackatime-no-matches hidden>No matching projects.</p>
+                    <% available_projects.each do |project| %>
+                        <% selected = selected_projects.any? { |p| p.id == project.id } %>
+                        <button
+                            type="button"
+                            class="hackatime-select__option <%= "is-selected" if selected %>"
+                            data-hackatime-option
+                            data-project-id="<%= project.id %>"
+                            data-project-name="<%= project.name %>"
+                            <%= "disabled" if selected %>
+                        >
+                            <span class="hackatime-select__option-name"><%= project.name %></span>
+                            <% if project.seconds.present? && project.seconds.to_i > 0 %>
+                                <% total = project.seconds.to_i %>
+                                <% hours = total / 3600 %>
+                                <% minutes = (total % 3600) / 60 %>
+                                <span class="hackatime-select__option-meta"><%= hours.positive? ? "#{hours}h #{minutes}m" : "#{minutes}m" %></span>
+                            <% end %>
+                        </button>
+                    <% end %>
+                <% elsif @hackatime_error.present? %>
+                    <p class="hackatime-select__empty"><%= @hackatime_error %></p>
+                <% elsif !current_user&.hackatime_token.present? %>
+                    <p class="hackatime-select__empty">Connect Hackatime to import your projects.</p>
+                <% else %>
+                    <p class="hackatime-select__empty">No Hackatime projects found.</p>
+                <% end %>
+            </div>
+        </div>
+
+        <%# Ensure an empty array is submitted when no projects are selected. %>
+        <input type="hidden" name="project[hackatime_project_ids][]" value="">
+    </div>
+
+    <div class="form-actions">
+        <%= f.submit class: "btn btn-primary" %>
+    </div>
+<% end %>
+
+<script>
+(function () {
+  function initScreenshotInput(root) {
+    if (root.dataset.screenshotInitialized === "true") return;
+    root.dataset.screenshotInitialized = "true";
+
+    var field = root.querySelector("[data-screenshot-field]");
+    var preview = root.querySelector("[data-screenshot-preview]");
+    var image = root.querySelector("[data-screenshot-image]");
+    var placeholder = root.querySelector("[data-screenshot-placeholder]");
+    var filename = root.querySelector("[data-screenshot-filename]");
+    var browse = root.querySelector("[data-screenshot-browse]");
+    if (!field || !preview || !placeholder || !filename) return;
+
+    function setFile(file) {
+      if (!file || !file.type || file.type.indexOf("image/") !== 0) return;
+
+      if (typeof DataTransfer !== "undefined") {
+        var transfer = new DataTransfer();
+        transfer.items.add(file);
+        field.files = transfer.files;
+      }
+
+      var url = URL.createObjectURL(file);
+      if (!image) {
+        image = document.createElement("img");
+        image.className = "screenshot-input__image";
+        image.dataset.screenshotImage = "true";
+        image.alt = "Screenshot preview";
+        preview.insertBefore(image, placeholder);
+      }
+
+      image.onload = function () {
+        URL.revokeObjectURL(url);
+      };
+      image.src = url;
+      image.hidden = false;
+      image.alt = file.name ? "Selected screenshot: " + file.name : "Selected screenshot preview";
+      placeholder.hidden = true;
+      preview.classList.add("has-image");
+      filename.textContent = file.name || "Pasted image";
+    }
+
+    function openPicker() {
+      field.click();
+    }
+
+    root.addEventListener("click", function (event) {
+      if (event.target.closest("[data-screenshot-browse]")) {
+        event.preventDefault();
+        openPicker();
+        return;
+      }
+      if (event.target === field) return;
+      if (event.target.closest("input, button, a, label")) return;
+      openPicker();
+    });
+
+    root.addEventListener("keydown", function (event) {
+      if (event.target !== root) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPicker();
+      }
+    });
+
+    root.addEventListener("dragenter", function (event) {
+      event.preventDefault();
+      root.classList.add("is-dragover");
+    });
+
+    root.addEventListener("dragover", function (event) {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+      root.classList.add("is-dragover");
+    });
+
+    root.addEventListener("dragleave", function (event) {
+      if (root.contains(event.relatedTarget)) return;
+      root.classList.remove("is-dragover");
+    });
+
+    root.addEventListener("drop", function (event) {
+      event.preventDefault();
+      root.classList.remove("is-dragover");
+      var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      setFile(file);
+    });
+
+    root.addEventListener("paste", function (event) {
+      var items = event.clipboardData && event.clipboardData.items;
+      if (!items) return;
+      for (var i = 0; i < items.length; i += 1) {
+        var item = items[i];
+        if (item.type && item.type.indexOf("image/") === 0) {
+          var file = item.getAsFile();
+          if (file) {
+            event.preventDefault();
+            setFile(file);
+            return;
+          }
+        }
+      }
+    });
+
+    field.addEventListener("change", function () {
+      var file = field.files && field.files[0];
+      setFile(file);
+    });
+  }
+
+  function init() {
+    var nodes = document.querySelectorAll("[data-screenshot-input]");
+    Array.prototype.forEach.call(nodes, initScreenshotInput);
+  }
+
+  if (!window.__screenshotInputBound) {
+    window.__screenshotInputBound = true;
+    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("turbo:load", init);
+  }
+
+  if (document.readyState === "loading") {
+    // DOMContentLoaded will handle it.
+  } else {
+    init();
+  }
+})();
+</script>
+

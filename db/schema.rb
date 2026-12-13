@@ -10,9 +10,76 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_222133) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "devlogs", force: :cascade do |t|
+    t.string "title"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "project_id", null: false
+    t.index ["project_id"], name: "index_devlogs_on_project_id"
+  end
+
+  create_table "hackatime_projects", force: :cascade do |t|
+    t.bigint "seconds"
+    t.string "name"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_hackatime_projects_on_user_id"
+  end
+
+  create_table "project_hackatime_projects", force: :cascade do |t|
+    t.bigint "project_id", null: false
+    t.bigint "hackatime_project_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["hackatime_project_id"], name: "index_project_hackatime_projects_on_hackatime_project_id"
+    t.index ["hackatime_project_id"], name: "index_project_hackatime_projects_on_hackatime_project_id_unique", unique: true
+    t.index ["project_id"], name: "index_project_hackatime_projects_on_project_id"
+  end
+
+  create_table "projects", force: :cascade do |t|
+    t.text "code_url"
+    t.text "playable_url"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.string "name"
+    t.index ["user_id"], name: "index_projects_on_user_id"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "hack_club_id", null: false
@@ -31,4 +98,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_222133) do
     t.index ["email"], name: "index_users_on_email"
     t.index ["hack_club_id"], name: "index_users_on_hack_club_id", unique: true
   end
+
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "devlogs", "projects"
+  add_foreign_key "hackatime_projects", "users"
+  add_foreign_key "project_hackatime_projects", "hackatime_projects"
+  add_foreign_key "project_hackatime_projects", "projects"
+  add_foreign_key "projects", "users"
 end

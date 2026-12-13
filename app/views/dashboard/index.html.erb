@@ -1,2 +1,153 @@
-<h1>Dashboard#index</h1>
-<p>Find me in app/views/dashboard/index.html.erb</p>
+<%= stylesheet_link_tag "pages/dashboard/index" %>
+
+<div class="dashboard">
+  <header class="dashboard__header">
+    <div>
+      <p class="dashboard__eyebrow">Your dashboard</p>
+      <h1 class="dashboard__title">Welcome back, <%= current_user.display_name.split.first %></h1>
+      <p class="dashboard__subtitle">Here's what's happening with your projects.</p>
+    </div>
+    <div class="dashboard__header-actions">
+      <%= link_to "New project", new_project_path, class: "btn btn-primary" %>
+    </div>
+  </header>
+
+  <section class="dashboard__stats" aria-label="Your stats">
+    <% @stats.each do |stat| %>
+      <article class="stat-card">
+        <p class="stat-card__label"><%= stat[:label] %></p>
+        <p class="stat-card__value num"><%= stat[:value] %></p>
+        <p class="stat-card__note"><%= stat[:note] %></p>
+      </article>
+    <% end %>
+  </section>
+
+  <div class="dashboard__grid">
+    <section class="dash-panel dash-panel--projects" aria-labelledby="your-projects-heading">
+      <div class="dash-panel__header">
+        <div>
+          <p class="dash-panel__eyebrow">Build</p>
+          <h2 id="your-projects-heading" class="dash-panel__title">Your projects</h2>
+        </div>
+        <%= link_to "View all", "#", class: "btn btn-secondary btn--sm" %>
+      </div>
+
+      <div class="project-list">
+        <% @projects.each do |project| %>
+          <article class="project-card">
+            <div class="project-card__top">
+              <div>
+                <h3 class="project-card__name"><%= project[:name] %></h3>
+                <p class="project-card__desc"><%= project[:description] %></p>
+              </div>
+              <span class="status-badge <%= project[:status] == 'Shipped' ? 'status-badge--shipped' : 'status-badge--progress' %>">
+                <%= project[:status] %>
+              </span>
+            </div>
+            <div class="project-card__meta">
+              <span class="project-card__meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+                <span class="num"><%= project[:hours] %></span> hrs
+              </span>
+              <span class="project-card__meta-item">
+                <span class="project-card__dot" aria-hidden="true"></span>
+                Updated <%= project[:updated] %>
+              </span>
+            </div>
+          </article>
+        <% end %>
+      </div>
+
+      <div class="project-list__footer">
+        <p class="project-list__hint">Got an idea? Start a new project and log your hours as you build.</p>
+      </div>
+    </section>
+
+    <div class="dashboard__side">
+      <section class="dash-panel" aria-labelledby="next-steps-heading">
+        <div class="dash-panel__header">
+          <div>
+            <p class="dash-panel__eyebrow">Keep rolling</p>
+            <h2 id="next-steps-heading" class="dash-panel__title">Next steps</h2>
+          </div>
+        </div>
+
+        <ul class="next-steps">
+          <% @next_steps.each do |step| %>
+            <li class="next-steps__item <%= 'is-done' if step[:done] %>">
+              <span class="next-steps__check" aria-hidden="true">
+                <% if step[:done] %>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>
+                <% end %>
+              </span>
+              <span class="next-steps__text"><%= step[:text] %></span>
+              <% if step[:done] %>
+                <span class="sr-only">(done)</span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+
+      <section class="dash-panel" aria-labelledby="quick-links-heading">
+        <div class="dash-panel__header">
+          <div>
+            <p class="dash-panel__eyebrow">Shortcuts</p>
+            <h2 id="quick-links-heading" class="dash-panel__title">Quick links</h2>
+          </div>
+        </div>
+
+        <div class="quick-links">
+          <%= link_to "#", class: "quick-link" do %>
+            <span class="quick-link__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <span class="quick-link__body">
+              <span class="quick-link__label">Read the guide</span>
+              <span class="quick-link__desc">Learn Rails step by step</span>
+            </span>
+          <% end %>
+
+          <%= link_to "/shop", class: "quick-link" do %>
+            <span class="quick-link__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 6h16v3.5a2.5 2.5 0 0 0 0 5V18H4v-3.5a2.5 2.5 0 0 0 0-5Z"></path><path d="M14 6v12" stroke-dasharray="2 2"></path></svg>
+            </span>
+            <span class="quick-link__body">
+              <span class="quick-link__label">Visit the shop</span>
+              <span class="quick-link__desc">Spend your tickets on prizes</span>
+            </span>
+          <% end %>
+
+          <%= link_to "https://hackclub.slack.com", class: "quick-link", target: "_blank", rel: "noopener noreferrer" do %>
+            <span class="quick-link__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span class="quick-link__body">
+              <span class="quick-link__label">Ask in Slack</span>
+              <span class="quick-link__desc">Get help from the community</span>
+            </span>
+          <% end %>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="dash-panel dash-panel--activity" aria-labelledby="activity-heading">
+    <div class="dash-panel__header">
+      <div>
+        <p class="dash-panel__eyebrow">What's new</p>
+        <h2 id="activity-heading" class="dash-panel__title">Recent activity</h2>
+      </div>
+    </div>
+
+    <ul class="activity-list">
+      <% @activity.each do |item| %>
+        <li class="activity-list__item">
+          <span class="activity-list__dot" aria-hidden="true"></span>
+          <p class="activity-list__text"><%= sanitize(item[:text]) %></p>
+          <span class="activity-list__time"><%= item[:time] %></span>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+</div>
