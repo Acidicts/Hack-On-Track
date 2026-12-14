@@ -24,4 +24,14 @@ class ProjectHackatimeProject < ApplicationRecord
   belongs_to :hackatime_project
 
   validates :hackatime_project_id, uniqueness: true
+  validate :hackatime_project_belongs_to_same_user
+
+  private
+
+  def hackatime_project_belongs_to_same_user
+    return if project.blank? || hackatime_project.blank?
+    return if project.user_id == hackatime_project.user_id
+
+    errors.add(:hackatime_project, "must belong to the same user as the project")
+  end
 end

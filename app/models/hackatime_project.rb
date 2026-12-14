@@ -21,4 +21,7 @@ class HackatimeProject < ApplicationRecord
   belongs_to :user
   has_many :project_hackatime_projects, dependent: :destroy
   has_many :projects, through: :project_hackatime_projects
+
+  validates :name, presence: true, length: { maximum: 255 }, uniqueness: { scope: :user_id }
+  validates :seconds, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
 end

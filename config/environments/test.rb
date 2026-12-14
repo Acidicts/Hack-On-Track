@@ -42,4 +42,8 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # Host authorization is controlled by ALLOWED_HOSTS in application config;
+  # clear it in tests so request specs are not tied to deployment hosts.
+  config.hosts.clear
 end

@@ -51,8 +51,19 @@ class SessionsController < ApplicationController
       return
     end
 
-    token_data = exchange_code_for_token(params[:code])
-    identity = fetch_identity(token_data["access_token"])
+    code = params[:code].to_s
+    if code.blank?
+      redirect_to home_path, alert: "Authentication failed: missing authorization code."
+      return
+    end
+
+    token_data = exchange_code_for_token(code)
+    access_token = token_data["access_token"].to_s
+    if access_token.blank?
+      raise "Token exchange did not return an access token"
+    end
+
+    identity = fetch_identity(access_token)
     user = User.from_hack_club_identity(identity, token_data)
 
     reset_session

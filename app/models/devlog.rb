@@ -18,4 +18,8 @@
 #  fk_rails_...  (project_id => projects.id)
 #
 class Devlog < ApplicationRecord
+  belongs_to :project
+
+  validates :title, presence: true, length: { maximum: 200 }
+  validates :description, presence: true, length: { maximum: 10_000 }
 end

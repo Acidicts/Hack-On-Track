@@ -52,16 +52,29 @@ class HackatimeService
   private
 
   def sync_records(projects)
-    names = projects.filter_map { |p| p["name"].presence }
-    return @user.hackatime_projects.where(name: names).order(:name) if names.empty?
+    project_rows = projects.filter_map do |project|
+      next unless project.is_a?(Hash)
 
-    projects.each do |project|
-      name = project["name"].to_s
+      name = project["name"].to_s.strip
       next if name.blank?
 
-      record = HackatimeProject.find_or_initialize_by(user: @user, name: name)
-      record.seconds = project["total_seconds"].to_i if project.key?("total_seconds")
+      row = { name: name }
+      row[:seconds] = [ project["total_seconds"].to_i, 0 ].max if project.key?("total_seconds")
+      row
+    end
+
+    names = project_rows.map { |row| row[:name] }.uniq
+    return @user.hackatime_projects.none if names.empty?
+
+    project_rows.each do |row|
+      record = HackatimeProject.find_or_initialize_by(user: @user, name: row[:name])
+      record.seconds = row[:seconds] if row.key?(:seconds)
       record.save! if record.new_record? || record.changed?
+    rescue ActiveRecord::RecordNotUnique
+      record = HackatimeProject.find_by!(user: @user, name: row[:name])
+      if row.key?(:seconds) && record.seconds != row[:seconds]
+        record.update!(seconds: row[:seconds])
+      end
     end
 
     @user.hackatime_projects.where(name: names).order(:name)

@@ -28,8 +28,10 @@ class User < ApplicationRecord
   has_many :projects, dependent: :destroy
   has_many :hackatime_projects, dependent: :destroy
 
+  self.filter_attributes += %i[access_token refresh_token hackatime_token]
+
   def self.from_hack_club_identity(identity, token_data = {})
-    user = find_or_initialize_by(hack_club_id: identity.fetch("id"))
+    hack_club_id = identity.fetch("id")
 
     attrs = {
       email: identity["primary_email"],
@@ -39,20 +41,21 @@ class User < ApplicationRecord
       verification_status: identity["verification_status"]
     }
 
-    attrs[:name] = [identity["first_name"], identity["last_name"]].compact_blank.join(" ").presence
+    attrs[:name] = [ identity["first_name"], identity["last_name"] ].compact_blank.join(" ").presence
 
-    if token_data["access_token"].present?
-      attrs[:access_token] = token_data["access_token"]
-      attrs[:refresh_token] = token_data["refresh_token"] if token_data["refresh_token"].present?
-      attrs[:token_expires_at] = token_data["expires_in"].to_i.seconds.from_now if token_data["expires_in"].present?
-    end
-
+    # Do not persist Hack Club OAuth tokens: they are not used after sign-in and
+    # would unnecessarily increase sensitive data exposure.
+    user = find_or_initialize_by(hack_club_id: hack_club_id)
     user.assign_attributes(attrs)
     user.save!
+    user
+  rescue ActiveRecord::RecordNotUnique
+    user = find_by!(hack_club_id: hack_club_id)
+    user.update!(attrs)
     user
   end
 
   def display_name
-    name.presence || [first_name, last_name].compact_blank.join(" ").presence || email.presence || "Hack Clubber"
+    name.presence || [ first_name, last_name ].compact_blank.join(" ").presence || email.presence || "Hack Clubber"
   end
 end

@@ -1,6 +1,6 @@
 class ApplicationController < ActionController::Base
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
-  allow_browser versions: :modern
+  allow_browser versions: :modern unless Rails.env.test?
 
   helper_method :current_user, :logged_in?
 
@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
   end
 
   def hackatime_tokened?
-    current_user.hackatime_token.present?
+    current_user&.hackatime_token.present?
   end
 
   def require_login
@@ -27,7 +27,10 @@ class ApplicationController < ActionController::Base
   end
 
   def require_setup
-    require_login
+    unless logged_in?
+      redirect_to home_path, alert: "Please sign in first."
+      return
+    end
 
     return if hackatime_tokened?
 

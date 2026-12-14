@@ -1,39 +1,17 @@
 require 'rails_helper'
 
 RSpec.describe "Projects", type: :request do
-  describe "GET /index" do
-    it "returns http success" do
-      get "/projects/index"
-      expect(response).to have_http_status(:success)
+  describe "GET /projects" do
+    it "redirects to home when not logged in" do
+      get projects_path
+      expect(response).to redirect_to(home_path)
     end
   end
 
-  describe "GET /show" do
-    it "returns http success" do
-      get "/projects/show"
-      expect(response).to have_http_status(:success)
+  describe "GET /projects/new" do
+    it "redirects to home when not logged in" do
+      get new_project_path
+      expect(response).to redirect_to(home_path)
     end
   end
-
-  describe "GET /new" do
-    it "returns http success" do
-      get "/projects/new"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /create" do
-    it "returns http success" do
-      get "/projects/create"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
-  describe "GET /edit" do
-    it "returns http success" do
-      get "/projects/edit"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
 end

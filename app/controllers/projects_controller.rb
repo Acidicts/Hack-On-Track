@@ -22,6 +22,9 @@ class ProjectsController < ApplicationController
     else
       render :new, status: :unprocessable_entity
     end
+  rescue ActiveRecord::RecordNotUnique
+    @project.errors.add(:base, "One or more selected Hackatime projects are already linked to another project.")
+    render :new, status: :unprocessable_entity
   end
 
   def edit
@@ -33,6 +36,9 @@ class ProjectsController < ApplicationController
     else
       render :edit, status: :unprocessable_entity
     end
+  rescue ActiveRecord::RecordNotUnique
+    @project.errors.add(:base, "One or more selected Hackatime projects are already linked to another project.")
+    render :edit, status: :unprocessable_entity
   end
 
   def destroy

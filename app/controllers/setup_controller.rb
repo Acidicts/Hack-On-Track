@@ -50,7 +50,13 @@ class SetupController < ApplicationController
       return
     end
 
-    token_data = exchange_code_for_token(params[:code])
+    code = params[:code].to_s
+    if code.blank?
+      redirect_to setup_path, alert: "Hackatime connection failed: missing authorization code."
+      return
+    end
+
+    token_data = exchange_code_for_token(code)
     access_token = token_data["access_token"].to_s
 
     if access_token.blank?
