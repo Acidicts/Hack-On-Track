@@ -37,22 +37,31 @@
           <article class="project-card">
             <div class="project-card__top">
               <div>
-                <h3 class="project-card__name"><%= project[:name] %></h3>
+                <%= link_to project_path(project[:id]) do %>
+                  <h3 class="project-card__name"><%= project[:name] %></h3>
+                <% end %>
                 <p class="project-card__desc"><%= project[:description] %></p>
               </div>
-              <span class="status-badge <%= project[:status] == 'Shipped' ? 'status-badge--shipped' : 'status-badge--progress' %>">
+              <span class="status-badge <%= project[:shipped] ? 'status-badge--shipped' : 'status-badge--progress' %>">
                 <%= project[:status] %>
               </span>
             </div>
-            <div class="project-card__meta">
-              <span class="project-card__meta-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
-                <span class="num"><%= project[:hours] %></span> hrs
-              </span>
-              <span class="project-card__meta-item">
-                <span class="project-card__dot" aria-hidden="true"></span>
-                Updated <%= project[:updated] %>
-              </span>
+            <div class="project-card__meta-container">
+              <div class="project-card__meta">
+                <span class="project-card__meta-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+                  <span class="num"><%= project[:hours] %></span>
+                </span>
+                <span class="project-card__meta-item">
+                  <span class="project-card__dot" aria-hidden="true"></span>
+                  Updated <%= project[:updated] %>
+                </span>
+              </div>
+              <div class="project-card__meta">
+                <span class="project-card__meta-item">
+                  <%= link_to "Go To", project_path(project[:id]), class: "btn btn-secondary btn-small" %>
+                </span>
+              </div>
             </div>
           </article>
         <% end %>
@@ -64,30 +73,32 @@
     </section>
 
     <div class="dashboard__side">
-      <section class="dash-panel" aria-labelledby="next-steps-heading">
-        <div class="dash-panel__header">
-          <div>
-            <p class="dash-panel__eyebrow">Keep rolling</p>
-            <h2 id="next-steps-heading" class="dash-panel__title">Next steps</h2>
+      <% if @show_next_steps %>
+        <section class="dash-panel" aria-labelledby="next-steps-heading">
+          <div class="dash-panel__header">
+            <div>
+              <p class="dash-panel__eyebrow">Keep rolling</p>
+              <h2 id="next-steps-heading" class="dash-panel__title">Next steps</h2>
+            </div>
           </div>
-        </div>
 
-        <ul class="next-steps">
-          <% @next_steps.each do |step| %>
-            <li class="next-steps__item <%= 'is-done' if step[:done] %>">
-              <span class="next-steps__check" aria-hidden="true">
-                <% if step[:done] %>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>
-                <% end %>
-              </span>
-              <span class="next-steps__text"><%= step[:text] %></span>
-              <% if step[:done] %>
-                <span class="sr-only">(done)</span>
+          <ul class="next-steps">
+              <% @next_steps.each do |step| %>
+                <li class="next-steps__item <%= 'is-done' if step[:done] %>">
+                  <span class="next-steps__check" aria-hidden="true">
+                    <% if step[:done] %>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>
+                    <% end %>
+                  </span>
+                  <span class="next-steps__text"><%= step[:text] %></span>
+                  <% if step[:done] %>
+                    <span class="sr-only">(done)</span>
+                  <% end %>
+                </li>
               <% end %>
-            </li>
-          <% end %>
-        </ul>
-      </section>
+          </ul>
+        </section>
+      <% end %>
 
       <section class="dash-panel" aria-labelledby="quick-links-heading">
         <div class="dash-panel__header">
@@ -98,12 +109,12 @@
         </div>
 
         <div class="quick-links">
-          <%= link_to "#", class: "quick-link" do %>
+          <%= link_to guides_path, class: "quick-link" do %>
             <span class="quick-link__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
             <span class="quick-link__body">
-              <span class="quick-link__label">Read the guide</span>
+              <span class="quick-link__label">Read a guide</span>
               <span class="quick-link__desc">Learn Rails step by step</span>
             </span>
           <% end %>

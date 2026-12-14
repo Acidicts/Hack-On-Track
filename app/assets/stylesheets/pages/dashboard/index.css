@@ -153,15 +153,21 @@
   max-width: 56ch;
 }
 
+.project-card__meta-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-top: 1px solid var(--hairline);
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+}
+
 .project-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin-top: 0.9rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--hairline);
   font-size: 0.9rem;
   color: var(--text-muted);
+  gap: 1rem
 }
 
 .project-card__meta-item {

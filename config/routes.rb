@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   resources :projects, only: %i[index show new create edit update destroy]
+  resources :guides, only: %i[index show new create edit update destroy]
 
   get "dashboard", to: "dashboard#index", as: :dashboard
   root "home#index", as: :home

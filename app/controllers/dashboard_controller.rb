@@ -4,30 +4,37 @@ class DashboardController < ApplicationController
 
   def index
     # Filler data until real project/ticket models are wired up.
-    @tickets = 12
+    @tickets = current_user.balance
+
+    seconds = current_user.devlogs.joins(:project)
+                          .where(projects: { user_id: current_user.id })
+                          .where(devlogs: { created_at: Time.current.beginning_of_week.. })
+                          .sum(:seconds)
+                          .to_i
+
+    projects = current_user.projects.order(created_at: :desc).to_a
+    total_times = Devlog.where(project_id: projects.map(&:id)).group(:project_id).sum(:seconds)
+
+    @projects = projects.map do |project|
+      status = project.status.to_s
+      {
+        name: project.name,
+        description: project.description,
+        status: status.humanize,
+        shipped: status == "approved",
+        hours: helpers.format_duration(total_times[project.id].to_i),
+        updated: "#{helpers.time_ago_in_words(project.updated_at)} ago",
+        id: project.id
+      }
+    end
+
+    shipped_count = @projects.count { |project| project[:shipped] }
 
     @stats = [
       { label: "Tickets", value: @tickets, note: "ready to spend" },
-      { label: "Hours logged", value: 8.5, note: "this week" },
-      { label: "Projects", value: 2, note: "1 shipped" },
-      { label: "Streak", value: "3 days", note: "keep it going" }
-    ]
-
-    @projects = [
-      {
-        name: "Train Tracker",
-        description: "A simple app to log routes and arrivals for my model railway.",
-        status: "In progress",
-        hours: 5.0,
-        updated: "2 hours ago"
-      },
-      {
-        name: "Recipe Box",
-        description: "Collects family recipes with tags and a quick search.",
-        status: "Shipped",
-        hours: 3.5,
-        updated: "3 days ago"
-      }
+      { label: "Hours logged", value: (seconds / 3600.0).round(1), note: "this week" },
+      { label: "Projects", value: projects.size, note: "#{shipped_count} shipped" },
+      current_user.devlog_streak > 0 ? { label: "Streak", value: current_user.devlog_streak, note: "keep it going" } : { label: "Streak", value: "None", note: "start a new one" }
     ]
 
     @next_steps = [
@@ -37,11 +44,10 @@ class DashboardController < ApplicationController
       { text: "Redeem your tickets in the shop", done: false }
     ]
 
-    @activity = [
-      { text: "You logged 1.5 hours on <strong>Train Tracker</strong>.", time: "2 hours ago" },
-      { text: "You shipped <strong>Recipe Box</strong> for review.", time: "3 days ago" },
-      { text: "You earned <strong>5 tickets</strong>.", time: "3 days ago" },
-      { text: "Welcome to Hack On Track! Your account is ready.", time: "1 week ago" }
-    ]
+    @show_next_steps = @next_steps.any? { |step| !step[:done] }
+
+    @activity = current_user.activities.order(created_at: :desc).map do |activity|
+      { text: activity.content, time: activity.time_ago }
+    end
   end
 end

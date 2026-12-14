@@ -146,3 +146,39 @@
     transform: translateY(0) scale(1);
     box-shadow: 0 4px 12px rgb(20 2 5 / 0.24);
 }
+
+.btn-small {
+    gap: 0.3rem;
+
+    min-height: 32px;
+    padding: 0 1.05rem;
+
+    border-radius: 0.275rem;
+
+    font-size: 0.8rem;
+    line-height: 0.7;
+}
+
+.btn-medium {
+    gap: 0.5rem;
+
+    min-height: 44px;
+    padding: 0 1.25rem;
+
+    border-radius: 0.375rem;
+
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.btn-large {
+    gap: 0.65rem;
+
+    min-height: 50px;
+    padding: 0 1.45rem;
+
+    border-radius: 0.575rem;
+
+    font-size: 1.45rem;
+    line-height: 1.2;
+}

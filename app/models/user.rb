@@ -10,6 +10,7 @@
 #  last_name           :string
 #  name                :string
 #  refresh_token       :string
+#  role                :integer
 #  token_expires_at    :datetime
 #  verification_status :string
 #  created_at          :datetime         not null
@@ -25,8 +26,18 @@
 class User < ApplicationRecord
   validates :hack_club_id, presence: true, uniqueness: true
 
-  has_many :projects, dependent: :destroy
+  has_many :projects,           dependent: :destroy
+  has_many :devlogs,            through: :projects
   has_many :hackatime_projects, dependent: :destroy
+
+  has_many :activities,         dependent: :destroy
+  has_many :balance_events,     dependent: :destroy
+
+  attribute :role, :integer
+  enum :role, {
+    user:  0,
+    admin: 1
+  }, default: :user
 
   self.filter_attributes += %i[access_token refresh_token hackatime_token]
 
@@ -57,5 +68,34 @@ class User < ApplicationRecord
 
   def display_name
     name.presence || [ first_name, last_name ].compact_blank.join(" ").presence || email.presence || "Hack Clubber"
+  end
+
+  def devlog_streak(zone: Time.zone)
+    dates = devlogs
+            .pluck(:created_at)
+            .map { |t| t.in_time_zone(zone).to_date }
+            .uniq
+            .sort
+            .reverse
+
+    return 0 if dates.empty?
+
+    today = Time.current.in_time_zone(zone).to_date
+
+    # Streak is broken if the most recent log was before yesterday
+    return 0 if dates.first < today - 1.day
+
+    streak = 1
+    dates.each_cons(2) do |newer_date, older_date|
+      break unless newer_date - older_date == 1
+
+      streak += 1
+    end
+
+    streak
+  end
+
+  def balance
+    self.balance_events.where(status: :approved).sum(:change)
   end
 end

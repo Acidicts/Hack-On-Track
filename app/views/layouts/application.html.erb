@@ -27,8 +27,11 @@
 
         <nav class="app-nav" aria-label="Main">
           <%# Replace these paths with route helpers once the routes exist. %>
-          <%= link_to "Guide", "#", class: "app-nav__link" %>
-          <%= link_to "Projects", "/projects", class: "app-nav__link",
+          <%= link_to "Dashboard", dashboard_path, class: "app-nav__link",
+                aria: { current: (request.path.start_with?("/dashboard") ? "page" : nil) } %>
+          <%= link_to "Guides", guides_path, class: "app-nav__link",
+                aria: { current: (request.path.start_with?("/guides") ? "page" : nil) } %>
+          <%= link_to "Projects", projects_path, class: "app-nav__link",
                 aria: { current: (request.path.start_with?("/projects") ? "page" : nil) } %>
           <%= link_to "Shop", "/shop", class: "app-nav__link",
                 aria: { current: (request.path.start_with?("/shop") ? "page" : nil) } %>

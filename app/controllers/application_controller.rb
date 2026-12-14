@@ -16,6 +16,11 @@ class ApplicationController < ActionController::Base
     current_user.present?
   end
 
+  def admin?
+    return false unless logged_in?
+    current_user&.admin?
+  end
+
   def hackatime_tokened?
     current_user&.hackatime_token.present?
   end
@@ -24,6 +29,12 @@ class ApplicationController < ActionController::Base
     return if logged_in?
 
     redirect_to home_path, alert: "Please sign in first."
+  end
+
+  def require_admin
+    return if admin?
+
+    redirect_to home_path, alert: "You are not allowed to do this."
   end
 
   def require_setup

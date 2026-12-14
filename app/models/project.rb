@@ -25,6 +25,7 @@ class Project < ApplicationRecord
   has_one_attached :screenshot
 
   has_many :devlogs, dependent: :destroy
+  has_many :ships, dependent: :destroy
   has_many :project_hackatime_projects, dependent: :destroy
   has_many :hackatime_projects, through: :project_hackatime_projects
 
@@ -36,6 +37,29 @@ class Project < ApplicationRecord
   validate :code_url_must_be_http
   validate :playable_url_must_be_http
   validate :screenshot_must_be_image
+
+  def total_time
+    self.devlogs.sum(:seconds)
+  end
+
+  def total_approved_time
+    self.ships.where(status: :approved).sum(:approved_seconds)
+  end
+
+  def unclaimed_devlogs
+    self.devlogs.where(ship: nil)
+  end
+
+  def status
+    latest_devlog_at = devlogs.maximum(:created_at)
+    latest_ship = ships.order(created_at: :desc).first
+
+    return "in progress" if latest_devlog_at.nil? && latest_ship.nil?
+    return "in progress" if latest_ship.nil?
+    return latest_ship.status.to_s if latest_devlog_at.nil?
+
+    latest_devlog_at >= latest_ship.created_at ? "in progress" : latest_ship.status.to_s
+  end
 
   private
 

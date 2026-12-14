@@ -44,7 +44,7 @@ body.app {
     -webkit-tap-highlight-color: rgb(255 255 255 / 0.2);
 }
 
-.app a {
+.app a:not(.btn) {
     color: inherit;
 }
 
