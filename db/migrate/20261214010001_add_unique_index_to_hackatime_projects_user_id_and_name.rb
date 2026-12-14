@@ -18,7 +18,7 @@ class AddUniqueIndexToHackatimeProjectsUserIdAndName < ActiveRecord::Migration[8
 
       if conflicting.positive?
         raise ActiveRecord::IrreversibleMigration,
-          "Cannot deduplicate hackatime_projects automatically: \#{conflicting} (user_id, name) group(s) have multiple rows linked to projects. "           "Resolve these links manually so at most one row per (user_id, name) is linked, then rerun the migration."
+              "Cannot deduplicate hackatime_projects automatically: \#{conflicting} (user_id, name) group(s) have multiple rows linked to projects. "           "Resolve these links manually so at most one row per (user_id, name) is linked, then rerun the migration."
       end
 
       # Repoint a duplicate's project link to the keeper when the keeper has no link.
