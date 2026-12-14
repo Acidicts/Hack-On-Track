@@ -1,0 +1,39 @@
+# Git
+/.git
+/.gitignore
+
+# Environment / secrets
+/.env*
+/config/master.key
+
+# Docker
+/Dockerfile*
+/.dockerignore
+/docker-compose*
+
+# Dependencies / build artifacts
+/.bundle
+/vendor/bundle
+
+# Logs and temp files
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+!/tmp/pids/.keep
+
+# Storage
+/storage/*
+!/storage/.keep
+
+# Test / CI / dev tooling
+/spec
+/test
+/.github
+/.rubocop.yml
+/.ruby-lsp
+/coverage
+
+# Editor / OS files
+*.swp
+.DS_Store
