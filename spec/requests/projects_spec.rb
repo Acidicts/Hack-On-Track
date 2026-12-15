@@ -9,15 +9,18 @@ RSpec.describe "Projects", type: :request do
   end
 
   describe "GET /projects while logged in" do
+    let(:user) do
+      User.create!(hack_club_id: "projects-spec-#{SecureRandom.hex(4)}", email: "projects-spec@example.com")
+    end
+
     before do
-      user = User.create!(hack_club_id: "projects-spec-#{SecureRandom.hex(4)}", email: "projects-spec@example.com")
       create(:project, user: user, name: "Test Project", code_url: "https://github.com/example/test", playable_url: "")
-      allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(user)
     end
 
     it "renders the project list" do
-      get projects_path
+      get projects_path, headers: sign_in_headers(user)
       expect(response).to have_http_status(:success)
+      expect(response.body).to include("Test Project")
     end
   end
 
@@ -26,5 +29,15 @@ RSpec.describe "Projects", type: :request do
       get new_project_path
       expect(response).to redirect_to(home_path)
     end
+  end
+
+  private
+
+  def sign_in_headers(user)
+    get home_path
+    key = Rails.application.config.session_options[:key]
+    jar = request.cookie_jar
+    jar.encrypted[key] = { value: { "session_id" => SecureRandom.hex(16), "user_id" => user.id } }
+    { "Cookie" => "#{key}=#{CGI.escape(jar.to_hash[key])}" }
   end
 end

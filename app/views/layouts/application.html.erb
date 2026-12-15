@@ -16,8 +16,6 @@
   </head>
 
   <body class="app">
-    <a class="skip-link" href="#main">Skip to Content</a>
-
     <header class="app-header">
       <div class="app-header__inner">
         <%= link_to home_path, class: "app-brand" do %>
@@ -28,10 +26,10 @@
         <nav class="app-nav" aria-label="Main">
           <%= link_to "Dashboard", dashboard_path, class: "app-nav__link",
                 aria: { current: (request.path.start_with?("/dashboard") ? "page" : nil) } %>
-          <%= link_to "Guides", guides_path, class: "app-nav__link",
-                aria: { current: (request.path.start_with?("/guides") ? "page" : nil) } %>
           <%= link_to "Projects", projects_path, class: "app-nav__link",
                 aria: { current: (request.path.start_with?("/projects") ? "page" : nil) } %>
+          <%= link_to "Guides", guides_path, class: "app-nav__link",
+                aria: { current: (request.path.start_with?("/guides") ? "page" : nil) } %>
           <span class="app-nav__link app-nav__link--disabled" aria-disabled="true">Shop</span>
         </nav>
 

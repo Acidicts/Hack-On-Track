@@ -4,7 +4,9 @@ class ProjectsController < ApplicationController
   before_action :load_hackatime_projects, only: %i[new create edit update]
 
   def index
-    @projects = current_user.projects.order(created_at: :desc)
+    @projects = current_user.projects.with_attached_screenshot.order(created_at: :desc).to_a
+    @project_totals = current_user.devlogs.group(:project_id).sum(:seconds)
+    @total_time = @project_totals.values.sum
   end
 
   def show

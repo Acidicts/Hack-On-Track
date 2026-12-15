@@ -3,7 +3,7 @@
 <div class="projects-header">
     <div>
         <h1>Your Projects</h1>
-        <p>You have logged <%= format_duration(current_user.devlogs.sum(:seconds)) %> across <%= "#{current_user.projects.count} project#{current_user.projects.count > 1 ? "s" : ""}" %></p>
+        <p>You have logged <%= format_duration(@total_time) %> across <%= pluralize(@projects.size, "project") %></p>
     </div>
     <div>
         <%= link_to "New Project", new_project_path, class: "btn btn-primary" %>
@@ -11,5 +11,5 @@
 </div>
 
 <div class="projects">
-    <%= render partial: "projects/project", collection: @projects, as: :project %>
+    <%= render partial: "projects/project", collection: @projects, as: :project, locals: { project_totals: @project_totals } %>
 </div>

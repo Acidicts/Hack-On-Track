@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
-  get "devlog/create"
-  get "devlog/update"
+  resources :devlogs, only: %i[create update destroy]
   resources :projects, only: %i[index show new create edit update destroy]
   resources :guides, only: %i[index show new create edit update destroy]
 
