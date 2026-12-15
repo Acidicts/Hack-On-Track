@@ -1,0 +1,254 @@
+/* Project form refinement
+   Builds on components/form.css. */
+
+.project-form {
+    width: 100%;
+    max-width: 68rem;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    border-top: 3px solid var(--track-rail);
+}
+
+.project-form__header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.project-form__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 44rem;
+}
+
+.project-form__title {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.project-form .form-hint {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.project-form__errors {
+    margin: 1.25rem 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--error-text);
+    border-radius: 0.625rem;
+    background-color: var(--error-bg);
+    color: var(--error-text);
+}
+
+.project-form__errors-title {
+    margin: 0;
+    font-weight: 600;
+}
+
+.project-form__errors-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.project-form__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.85fr);
+}
+
+.project-form__main,
+.project-form__rail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.project-form__rail {
+    border-left: 1px solid var(--hairline);
+}
+
+.project-form__section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-width: 0;
+}
+
+.project-form__main .project-form__section + .project-form__section,
+.project-form__rail .project-form__section + .project-form__section {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+}
+
+.project-form__section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.project-form__section-title {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.project-form .field-hint {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+.project-form .form-group {
+    gap: 0.4rem;
+}
+
+/* Fields sit deeper than the card, with a clear boundary and focus ring */
+.project-form .input.textfield,
+.project-form .input.textarea {
+    border-radius: 0.625rem;
+    border-color: var(--border-strong);
+    background-color: var(--surface-sunken);
+}
+
+.project-form .input.textfield::placeholder,
+.project-form .input.textarea::placeholder {
+    opacity: 1;
+}
+
+.project-form .input.textfield:hover,
+.project-form .input.textarea:hover {
+    border-color: var(--white);
+}
+
+.project-form .input.textfield:focus,
+.project-form .input.textarea:focus {
+    border-color: var(--focus-ring);
+    box-shadow: none;
+}
+
+.project-form .input.textfield:focus-visible,
+.project-form .input.textarea:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* The preview is the dropzone, not a box nested inside another box */
+.project-form .screenshot-input {
+    gap: 0.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    transition: none;
+}
+
+.project-form .screenshot-input:hover,
+.project-form .screenshot-input.is-dragover {
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.project-form .screenshot-input__preview {
+    min-height: 11rem;
+    border: 1px dashed var(--border-strong);
+    background-color: var(--surface-sunken);
+    transition: border-color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.project-form .screenshot-input__preview.has-image {
+    min-height: 14rem;
+}
+
+.project-form .screenshot-input:hover .screenshot-input__preview,
+.project-form .screenshot-input.is-dragover .screenshot-input__preview {
+    border-color: var(--white);
+    background-color: var(--surface-card);
+}
+
+.project-form .screenshot-input.is-dragover .screenshot-input__preview {
+    border-style: solid;
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.14);
+}
+
+.project-form .screenshot-input__placeholder {
+    padding: 1.5rem;
+}
+
+.project-form .screenshot-input__button {
+    min-height: 44px;
+}
+
+/* Picker results unimpeded by raised panels */
+.project-form .hackatime-select__dropdown {
+    border-radius: 0.625rem;
+    border-color: var(--border-strong);
+    background-color: var(--surface-card);
+    box-shadow: var(--shadow);
+}
+
+.project-form .hackatime-select__option:hover:not(:disabled),
+.project-form .hackatime-select__option:focus-visible:not(:disabled) {
+    background-color: var(--surface-sunken);
+}
+
+.project-form .hackatime-select__option:focus-visible:not(:disabled) {
+    box-shadow: inset 0 0 0 2px var(--focus-ring);
+}
+
+.project-form__actions {
+    justify-content: stretch;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+}
+
+.project-form__submit {
+    width: 100%;
+    min-height: 48px;
+}
+
+@media (max-width: 860px) {
+    .project-form__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .project-form__rail {
+        border-left: 0;
+        border-top: 1px solid var(--hairline);
+    }
+}
+
+@media (max-width: 640px) {
+    .project-form__header,
+    .project-form__main,
+    .project-form__rail {
+        padding: 1rem;
+    }
+
+    .project-form__errors {
+        margin: 1rem 1rem 0;
+    }
+
+    .project-form .screenshot-input__button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-form .screenshot-input__preview {
+        transition: none;
+    }
+}
