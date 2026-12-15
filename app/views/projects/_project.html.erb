@@ -1,15 +1,15 @@
-<div class="project">
+<article class="project">
     <% screenshot = project.screenshot %>
     <% if screenshot.attached? %>
-        <%= image_tag screenshot, class: "screenshot" %>
+        <%= image_tag screenshot, class: "screenshot", alt: "" %>
     <% else %>
-        <%= image_tag "HackOnTrackBanner.jpeg", class: "screenshot" %>
+        <%= image_tag "HackOnTrackBanner.jpeg", class: "screenshot", alt: "" %>
     <% end %>
     <div class="project-meta">
-        <%= link_to project_path(project) do %>
-            <%= project.name.truncate(20, omission: "...") %>
+        <%= link_to project_path(project), class: "project__name" do %>
+            <%= project.name.truncate(28, omission: "...") %>
         <% end %>
 
-        <%= format_duration(project_totals.fetch(project.id, 0)) %>
+        <span class="project__time num"><%= format_duration(project_totals.fetch(project.id, 0)) %></span>
     </div>
-</div>
+</article>

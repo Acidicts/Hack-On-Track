@@ -1,15 +1,27 @@
 <%= stylesheet_link_tag "pages/projects/index" %>
 
-<div class="projects-header">
+<header class="projects-header">
     <div>
-        <h1>Your Projects</h1>
+        <h1>Your projects</h1>
         <p>You have logged <%= format_duration(@total_time) %> across <%= pluralize(@projects.size, "project") %></p>
     </div>
-    <div>
-        <%= link_to "New Project", new_project_path, class: "btn btn-primary" %>
-    </div>
-</div>
+</header>
 
 <div class="projects">
     <%= render partial: "projects/project", collection: @projects, as: :project, locals: { project_totals: @project_totals } %>
+
+    <%= link_to new_project_path, class: "new-project-link" do %>
+        <div class="project new-project">
+            <span class="new-project__media" aria-hidden="true">
+                <span class="new-project__plus">+</span>
+            </span>
+            <div class="project-meta new-project__meta">
+                <p class="new-project__label">Start a new project</p>
+                <svg class="new-project__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="m13 6 6 6-6 6"/>
+                </svg>
+            </div>
+        </div>
+    <% end %>
 </div>
