@@ -1,0 +1,15 @@
+<div class="project">
+    <% screenshot = project.screenshot %>
+    <% if screenshot.attached? %>
+        <%= image_tag project.screenshot, class: "screenshot" %>
+    <% else %>
+        <%= image_tag "HackOnTrackBanner.jpeg", class: "screenshot" %>
+    <% end %>
+    <div class="project-meta">
+        <%= link_to project_path(project.id) do %>
+            <%= project.name %>
+        <% end %>
+
+        <%= format_duration(project.total_time) %>
+    </div>
+</div>

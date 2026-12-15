@@ -1,0 +1,47 @@
+.projects-header {
+    display: flex;
+    flex-direction: row;
+    
+    justify-content: space-between;
+}
+
+.projects-header div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+}
+
+.projects-header h1 {
+    margin: 0.5rem 0;
+}
+
+.projects-header p {
+    margin: 0.5rem 0.35rem;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.project {
+    background-color: var(--surface-card);
+
+    border: var(--border) 1px solid;
+    border-radius: 1.5rem;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.project .screenshot {
+    border-radius: 0.75rem;
+}
+
+.project .project-meta {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: space-between;
+}

@@ -5,7 +5,7 @@
     <div>
       <p class="dashboard__eyebrow">Your dashboard</p>
       <h1 class="dashboard__title">Welcome back, <%= current_user.display_name.split.first %></h1>
-      <p class="dashboard__subtitle">Here's what's happening with your projects.</p>
+      <p class="dashboard__subtitle">Here's your projects and stats.</p>
     </div>
     <div class="dashboard__header-actions">
       <%= link_to "New project", new_project_path, class: "btn btn-primary" %>

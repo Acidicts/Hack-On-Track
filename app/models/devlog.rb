@@ -24,6 +24,7 @@
 class Devlog < ApplicationRecord
   belongs_to :project
   belongs_to :ship, optional: true
+  delegate :user, to: :project
 
   validates :title, presence: true, length: { maximum: 200 }
   validates :description, presence: true, length: { maximum: 10_000 }

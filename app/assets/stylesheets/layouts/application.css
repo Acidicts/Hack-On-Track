@@ -150,6 +150,14 @@ body.app {
     border-bottom-color: var(--track-rail);
 }
 
+.app-nav__link--disabled,
+.app-nav__link--disabled:hover {
+    background: none;
+    color: var(--disabled-text);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
 .app-header__actions {
     display: flex;
     align-items: center;
