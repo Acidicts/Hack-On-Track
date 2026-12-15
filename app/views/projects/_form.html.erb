@@ -14,23 +14,22 @@
       dropdown.querySelectorAll("[data-hackatime-option]")
     );
 
-    function selectedIds() {
+    function selectedNames() {
       return Array.prototype.slice
         .call(pills.querySelectorAll("[data-hackatime-pill]"))
         .map(function (pill) {
-          return String(pill.dataset.projectId);
+          return String(pill.dataset.projectName || "");
         });
     }
 
     function syncOptions() {
-      var selected = selectedIds();
+      var selected = selectedNames();
       var query = search.value.trim().toLowerCase();
 
       options.forEach(function (option) {
-        var id = String(option.dataset.projectId);
-        var name = String(option.dataset.projectName || "").toLowerCase();
-        var isSelected = selected.indexOf(id) !== -1;
-        var matches = query === "" || name.indexOf(query) !== -1;
+        var name = String(option.dataset.projectName || "");
+        var isSelected = selected.indexOf(name) !== -1;
+        var matches = query === "" || name.toLowerCase().indexOf(query) !== -1;
 
         option.disabled = isSelected;
         option.classList.toggle("is-selected", isSelected);
@@ -49,13 +48,14 @@
       dropdown.classList.toggle("is-open", document.activeElement === search || root.contains(document.activeElement));
     }
 
-    function addPill(id, name) {
-      if (selectedIds().indexOf(String(id)) !== -1) return;
+    function addPill(name) {
+      name = String(name || "");
+      if (!name || selectedNames().indexOf(name) !== -1) return;
 
       var pill = document.createElement("span");
       pill.className = "hackatime-pill";
       pill.dataset.hackatimePill = "true";
-      pill.dataset.projectId = String(id);
+      pill.dataset.projectName = name;
 
       var label = document.createElement("span");
       label.className = "hackatime-pill__label";
@@ -70,8 +70,8 @@
 
       var input = document.createElement("input");
       input.type = "hidden";
-      input.name = "project[hackatime_project_ids][]";
-      input.value = String(id);
+      input.name = "project[hackatime_project_names][]";
+      input.value = name;
 
       pill.appendChild(label);
       pill.appendChild(remove);
@@ -112,7 +112,7 @@
         });
         if (firstVisible) {
           event.preventDefault();
-          addPill(firstVisible.dataset.projectId, firstVisible.dataset.projectName);
+          addPill(firstVisible.dataset.projectName);
         }
       }
     });
@@ -127,7 +127,7 @@
     dropdown.addEventListener("click", function (event) {
       var option = event.target.closest("[data-hackatime-option]");
       if (!option || option.disabled || option.hidden) return;
-      addPill(option.dataset.projectId, option.dataset.projectName);
+      addPill(option.dataset.projectName);
     });
 
     pills.addEventListener("click", function (event) {
@@ -234,14 +234,14 @@
         <div class="hackatime-select" data-hackatime-select>
             <div class="hackatime-select__pills" data-hackatime-pills aria-live="polite" aria-label="Selected Hackatime projects">
                 <% selected_projects.each do |project| %>
-                    <span class="hackatime-pill" data-hackatime-pill data-project-id="<%= project.id %>">
+                    <span class="hackatime-pill" data-hackatime-pill data-project-name="<%= project.name %>">
                         <span class="hackatime-pill__label"><%= project.name %></span>
                         <button type="button" class="hackatime-pill__remove" data-hackatime-remove aria-label="Remove <%= project.name %>">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
                                 <path d="M18 6 6 18M6 6l12 12"></path>
                             </svg>
                         </button>
-                        <input type="hidden" name="project[hackatime_project_ids][]" value="<%= project.id %>">
+                        <input type="hidden" name="project[hackatime_project_names][]" value="<%= project.name %>">
                     </span>
                 <% end %>
             </div>
@@ -267,12 +267,11 @@
                 <% if available_projects.any? %>
                     <p class="hackatime-select__empty hackatime-select__no-matches" data-hackatime-no-matches hidden>No matching projects.</p>
                     <% available_projects.each do |project| %>
-                        <% selected = selected_projects.any? { |p| p.id == project.id } %>
+                        <% selected = selected_projects.any? { |p| p.name == project.name } %>
                         <button
                             type="button"
                             class="hackatime-select__option <%= "is-selected" if selected %>"
                             data-hackatime-option
-                            data-project-id="<%= project.id %>"
                             data-project-name="<%= project.name %>"
                             <%= "disabled" if selected %>
                         >
@@ -296,7 +295,7 @@
         </div>
 
         <%# Ensure an empty array is submitted when no projects are selected. %>
-        <input type="hidden" name="project[hackatime_project_ids][]" value="">
+        <input type="hidden" name="project[hackatime_project_names][]" value="">
     </div>
 
     <div class="form-actions">

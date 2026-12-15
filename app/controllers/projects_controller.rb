@@ -56,11 +56,15 @@ class ProjectsController < ApplicationController
 
   def load_hackatime_projects
     @hackatime_projects = []
+    @hackatime_rows = []
     @hackatime_error = nil
     return unless current_user.hackatime_token.present?
 
-    synced = HackatimeService.new(current_user).sync_projects!
-    @hackatime_projects = available_hackatime_projects(synced)
+    @hackatime_rows = HackatimeService.new(current_user).project_rows
+    options = @hackatime_rows.map do |row|
+      HackatimeProject.new(user: current_user, name: row[:name], seconds: row[:seconds])
+    end
+    @hackatime_projects = available_hackatime_projects(options)
   rescue HackatimeService::Error => e
     @hackatime_error = e.message
     @hackatime_projects = available_hackatime_projects(current_user.hackatime_projects.order(:name))
@@ -70,11 +74,14 @@ class ProjectsController < ApplicationController
     @hackatime_projects = available_hackatime_projects(current_user.hackatime_projects.order(:name))
   end
 
-  def available_hackatime_projects(scope)
-    linked = ProjectHackatimeProject.select(:hackatime_project_id)
-    linked = linked.where.not(project_id: @project.id) if @project&.persisted?
+  def available_hackatime_projects(options)
+    linked_names = ProjectHackatimeProject.joins(:hackatime_project)
+                                          .where(hackatime_projects: { user_id: current_user.id })
+                                          .pluck("hackatime_projects.name")
 
-    scope.where.not(id: linked).order(:name)
+    Array(options)
+      .reject { |project| linked_names.include?(project.name) }
+      .sort_by { |project| [ -project.seconds.to_i, project.name.to_s.downcase ] }
   end
 
   def project_params
@@ -84,16 +91,25 @@ class ProjectsController < ApplicationController
       :code_url,
       :playable_url,
       :screenshot,
-      hackatime_project_ids: []
+      hackatime_project_names: []
     )
 
-    selected_ids = Array(permitted[:hackatime_project_ids]).reject(&:blank?)
-    allowed = current_user.hackatime_projects.where(id: selected_ids)
-    allowed = allowed.where.not(
-      id: ProjectHackatimeProject.where.not(project_id: @project&.id).select(:hackatime_project_id)
+    permitted[:hackatime_project_ids] = selected_hackatime_project_ids(
+      permitted.delete(:hackatime_project_names)
     )
-
-    permitted[:hackatime_project_ids] = allowed.pluck(:id)
     permitted
+  end
+
+  def selected_hackatime_project_ids(names)
+    selected_names = Array(names).map { |name| name.to_s.strip }.reject(&:blank?).uniq
+    return [] if selected_names.empty?
+
+    allowed_names = (@hackatime_projects || []).map(&:name)
+    allowed_names |= @project.hackatime_projects.pluck(:name) if @project&.persisted?
+    selected_names &= allowed_names
+    return [] if selected_names.empty?
+
+    rows = (@hackatime_rows || []).select { |row| selected_names.include?(row[:name]) }
+    HackatimeService.new(current_user).sync_selected!(selected_names, rows).pluck(:id)
   end
 end

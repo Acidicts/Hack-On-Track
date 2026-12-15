@@ -12,23 +12,22 @@
       dropdown.querySelectorAll("[data-hackatime-option]")
     );
 
-    function selectedIds() {
+    function selectedNames() {
       return Array.prototype.slice
         .call(pills.querySelectorAll("[data-hackatime-pill]"))
         .map(function (pill) {
-          return String(pill.dataset.projectId);
+          return String(pill.dataset.projectName || "");
         });
     }
 
     function syncOptions() {
-      var selected = selectedIds();
+      var selected = selectedNames();
       var query = search.value.trim().toLowerCase();
 
       options.forEach(function (option) {
-        var id = String(option.dataset.projectId);
-        var name = String(option.dataset.projectName || "").toLowerCase();
-        var isSelected = selected.indexOf(id) !== -1;
-        var matches = query === "" || name.indexOf(query) !== -1;
+        var name = String(option.dataset.projectName || "");
+        var isSelected = selected.indexOf(name) !== -1;
+        var matches = query === "" || name.toLowerCase().indexOf(query) !== -1;
 
         option.disabled = isSelected;
         option.classList.toggle("is-selected", isSelected);
@@ -47,13 +46,14 @@
       dropdown.classList.toggle("is-open", document.activeElement === search || root.contains(document.activeElement));
     }
 
-    function addPill(id, name) {
-      if (selectedIds().indexOf(String(id)) !== -1) return;
+    function addPill(name) {
+      name = String(name || "");
+      if (!name || selectedNames().indexOf(name) !== -1) return;
 
       var pill = document.createElement("span");
       pill.className = "hackatime-pill";
       pill.dataset.hackatimePill = "true";
-      pill.dataset.projectId = String(id);
+      pill.dataset.projectName = name;
 
       var label = document.createElement("span");
       label.className = "hackatime-pill__label";
@@ -68,8 +68,8 @@
 
       var input = document.createElement("input");
       input.type = "hidden";
-      input.name = "project[hackatime_project_ids][]";
-      input.value = String(id);
+      input.name = "project[hackatime_project_names][]";
+      input.value = name;
 
       pill.appendChild(label);
       pill.appendChild(remove);
@@ -110,7 +110,7 @@
         });
         if (firstVisible) {
           event.preventDefault();
-          addPill(firstVisible.dataset.projectId, firstVisible.dataset.projectName);
+          addPill(firstVisible.dataset.projectName);
         }
       }
     });
@@ -125,7 +125,7 @@
     dropdown.addEventListener("click", function (event) {
       var option = event.target.closest("[data-hackatime-option]");
       if (!option || option.disabled || option.hidden) return;
-      addPill(option.dataset.projectId, option.dataset.projectName);
+      addPill(option.dataset.projectName);
     });
 
     pills.addEventListener("click", function (event) {

@@ -11,14 +11,7 @@ class HackatimeService
     @user = user
   end
 
-  # Fetches projects from Hackatime and syncs them to local HackatimeProject records.
-  # Returns an Array<HackatimeProject> for the user.
-  def sync_projects!
-    projects = fetch_projects
-    sync_records(projects)
-  end
-
-  # Fetches projects from the Hackatime API.
+  # Fetches projects from the Hackatime API without persisting anything.
   # Returns an Array of hashes with keys like "name", "total_seconds", etc.
   def fetch_projects
     token = @user.hackatime_token.to_s
@@ -49,10 +42,9 @@ class HackatimeService
     raise Error, "Invalid Hackatime API response: #{e.message}"
   end
 
-  private
-
-  def sync_records(projects)
-    project_rows = projects.filter_map do |project|
+  # Fetches projects from the Hackatime API and normalizes them into rows.
+  def project_rows(projects = fetch_projects)
+    projects.filter_map do |project|
       next unless project.is_a?(Hash)
 
       name = project["name"].to_s.strip
@@ -62,10 +54,21 @@ class HackatimeService
       row[:seconds] = [ project["total_seconds"].to_i, 0 ].max if project.key?("total_seconds")
       row
     end
+  end
 
-    names = project_rows.map { |row| row[:name] }.uniq
+  # Persists only the selected projects and returns the user's matching scope.
+  def sync_selected!(names, rows = nil)
+    names = Array(names).map { |name| name.to_s.strip }.reject(&:blank?).uniq
     return @user.hackatime_projects.none if names.empty?
 
+    rows = project_rows if rows.nil?
+    commit_rows(rows.select { |row| names.include?(row[:name]) })
+    @user.hackatime_projects.where(name: names).order(:name)
+  end
+
+  private
+
+  def commit_rows(project_rows)
     project_rows.each do |row|
       record = HackatimeProject.find_or_initialize_by(user: @user, name: row[:name])
       record.seconds = row[:seconds] if row.key?(:seconds)
@@ -76,7 +79,5 @@ class HackatimeService
         record.update!(seconds: row[:seconds])
       end
     end
-
-    @user.hackatime_projects.where(name: names).order(:name)
   end
 end
