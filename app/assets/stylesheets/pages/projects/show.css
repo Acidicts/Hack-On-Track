@@ -1,0 +1,118 @@
+.project {
+    --project-padding: clamp(0.75rem, 1.6vw, 1.75rem);
+
+    padding: var(--project-padding);
+    border-radius: 1.5rem;
+    background-color: var(--surface-card);
+    width: clamp(700px, 80vw, 100%);
+}
+
+.screenshot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(700px, 80vw, 100%);
+    height: min(400px, 50vh);
+    overflow: hidden;
+
+    background-color: var(--surface-raised);
+    padding: calc(var(--project-padding) / 2);
+    border: 2px solid var(--border);
+    border-radius: 0.75rem;
+    margin: 0 auto;
+}
+
+.screenshot img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.project-meta {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.project-meta__title > * {
+    margin: 0.25rem 0;
+}
+
+.project-meta__title h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.progress-pill {
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1;
+
+    border-radius: 1.2rem;
+    border: 2px var(--border) solid;
+
+    padding: 0.3rem 0.6rem;
+}
+
+.progress-pill-in-progress {
+    background-color: var(--pending-bg);
+    color: var(--pending-text);
+}
+
+.progress-pill-approved {
+    background-color: var(--approved-bg);
+    color: var(--approved-text);
+}
+
+.progress-pill-rejected {
+    background-color: var(--rejected-bg);
+    color: var(--rejected-text);
+}
+
+.project-meta__title h3 {
+    margin-left: 0.4rem;
+}
+
+.project__creator-by-span {
+    font-weight: 300;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.project-meta__pfp {
+    width:  32px;
+    height: 32px;
+    border-radius: 16px;
+
+    transform: translateX(-20%) translateY(30%);
+}
+
+.project-meta__actions {
+    display: flex;
+    flex-direction: column;
+
+    width: fit-content;
+    max-width: 200px;
+    
+    gap: 0.25rem;
+    margin: 1rem 0.1rem;
+}
+
+.project-meta__actions a {
+    width: 100%;
+}
+
+.project-ai-declaration {
+    padding: 0.5rem;
+    font-weight: 300;
+    font-size: 0.9rem;
+
+    border: 2px var(--border) dashed;
+    border-radius: 0.45rem;
+    background-color: var(--surface-raised);
+}

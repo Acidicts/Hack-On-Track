@@ -41,6 +41,10 @@ class User < ApplicationRecord
 
   self.filter_attributes += %i[access_token refresh_token hackatime_token]
 
+  def slack_pfp_url
+    SlackBotService.new().get_pfp_image(self.slack_id)
+  end
+
   def self.from_hack_club_identity(identity, token_data = {})
     hack_club_id = identity.fetch("id")
 

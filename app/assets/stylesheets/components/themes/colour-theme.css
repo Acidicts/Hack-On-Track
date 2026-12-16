@@ -64,4 +64,14 @@
   --error-text: #8C1010;
   --info-bg: #E6EFFA;
   --info-text: #17467F;
+
+  /* workflow status: same self-contained bg/text pairs */
+  --pending-bg: #FFEDD5;            /* orange */
+  --pending-text: #8A3B00;
+  --approved-bg: var(--success-bg); /* green */
+  --approved-text: var(--success-text);
+  --rejected-bg: var(--error-bg);   /* red */
+  --rejected-text: var(--error-text);
+  --awaiting-bg: #F0E8FB;           /* purple */
+  --awaiting-text: #5B2A9D;
 }

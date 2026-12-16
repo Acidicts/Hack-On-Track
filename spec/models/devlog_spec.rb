@@ -11,7 +11,7 @@ require 'rails_helper'
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
 #  project_id  :bigint           not null
-#  ship_id     :bigint
+#  ship_id     :bigint           not null
 #
 # Indexes
 #

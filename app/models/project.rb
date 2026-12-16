@@ -2,14 +2,15 @@
 #
 # Table name: projects
 #
-#  id           :bigint           not null, primary key
-#  code_url     :text
-#  description  :text
-#  name         :string
-#  playable_url :text
-#  created_at   :datetime         not null
-#  updated_at   :datetime         not null
-#  user_id      :bigint           not null
+#  id             :bigint           not null, primary key
+#  ai_declaration :text
+#  code_url       :text
+#  description    :text
+#  name           :string
+#  playable_url   :text
+#  created_at     :datetime         not null
+#  updated_at     :datetime         not null
+#  user_id        :bigint           not null
 #
 # Indexes
 #

@@ -10,6 +10,7 @@ class ProjectsController < ApplicationController
   end
 
   def show
+    @project_total = @project.devlogs.sum(:seconds)
   end
 
   def new

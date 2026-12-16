@@ -1,2 +1,38 @@
-<h1>Projects#show</h1>
-<p>Find me in app/views/projects/show.html.erb</p>
+<%= stylesheet_link_tag "pages/projects/show" %>
+
+<div class="project">
+    <div class="screenshot">
+        <% screenshot = @project.screenshot %>
+        <% if screenshot.attached? %>
+            <%= image_tag screenshot, alt: "" %>
+        <% else %>
+            <%= image_tag "HackOnTrackBanner.jpeg", alt: "" %>
+        <% end %>
+    </div>
+    <div class="project-meta">
+        <div class="project-meta__title">
+            <h1>
+                <%= @project.name %>
+                <% status =  @project.status %>
+                <span class="progress-pill progress-pill-<%= status.gsub(" ", "-") %>"><%= status.capitalize %></span>
+            </h1>
+
+            <h3><%= image_tag @project.user.slack_pfp_url, class: "project-meta__pfp" %><span class="project__creator-by-span">By</span> <strong><%= @project.user.name %></strong></h3>
+            <p><%= @project.description %></p>
+
+        </div>
+        <div class="project-meta__actions">
+            <%= link_to "Try Project", @project.playable_url, class: "btn btn-primary" %>
+            <%= link_to "See Source Code", @project.code_url, class: "btn btn-secondary" %>
+        </div>
+    </div>
+    <% if !@project.ai_declaration.blank? %>
+        <p class="project-ai-declaration"><%= info_icon(width: 16, height: 16, color: "#fff") %><%= @project.ai_declaration %></p>
+    <% end %>
+</div>
+
+<div class="projects-misc-stats">
+    <div class="projects-misc-stats__stat">
+        
+    </div>
+</div>
