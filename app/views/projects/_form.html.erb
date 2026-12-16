@@ -230,7 +230,6 @@
                         <p class="screenshot-input__filename" data-screenshot-filename>
                             <%= @project.screenshot.attached? ? @project.screenshot.filename.to_s : "No image selected" %>
                         </p>
-                        <button type="button" class="btn btn-secondary btn--sm screenshot-input__button" data-screenshot-browse aria-describedby="screenshot-hint">Choose image</button>
                     </div>
                 </div>
             </div>
@@ -323,6 +322,11 @@
                 <% else %>
                     <p class="hackatime-select__empty">No Hackatime projects found.</p>
                 <% end %>
+            </div>
+            
+            <div class="ai-declaration">
+              <h3>AI Declaration</h3>
+              <%= f.text_field :ai_declaration, placeholder: "Leave Empty for None", class: "input textfield"%>
             </div>
         </div>
 

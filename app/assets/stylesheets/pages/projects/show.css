@@ -37,6 +37,10 @@
     justify-content: space-between;
 }
 
+.project-meta__title {
+    width: 70%;
+}
+
 .project-meta__title > * {
     margin: 0.25rem 0;
 }
@@ -111,8 +115,19 @@
     padding: 0.5rem;
     font-weight: 300;
     font-size: 0.9rem;
-
+    
     border: 2px var(--border) dashed;
     border-radius: 0.45rem;
     background-color: var(--surface-raised);
+    
+    width: 100%;
+}
+
+.project-ai-declaration svg {
+    transform: translateY(25%);
+    margin-right: 0.5rem;
+}
+
+strong {
+    font-weight: 700;
 }

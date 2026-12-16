@@ -92,6 +92,7 @@ class ProjectsController < ApplicationController
       :code_url,
       :playable_url,
       :screenshot,
+      :ai_declaration,
       hackatime_project_names: []
     )
 
