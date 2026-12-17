@@ -13,7 +13,6 @@ class DevlogsController < ApplicationController
 
   private
   def set_devlog
-    devlog = Devlog.find_by(id: params.dig(:devlog, :id))
-    @devlog = current_user&.admin? || devlog.user == current_user ? devlog : nil
+    @project = current_user.devlogs.find(params[:id])
   end
 end

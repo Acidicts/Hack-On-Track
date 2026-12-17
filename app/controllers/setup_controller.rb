@@ -3,6 +3,8 @@ require "json"
 require "securerandom"
 
 class SetupController < ApplicationController
+  rate_limit to: 10, within: 3.minutes, only: %i[hackatime_start hackatime_callback]
+
   HACKATIME_AUTHORIZE_URL = "https://hackatime.hackclub.com/oauth/authorize"
   HACKATIME_TOKEN_URL = "https://hackatime.hackclub.com/oauth/token"
   HACKATIME_SCOPES = "profile read"

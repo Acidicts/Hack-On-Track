@@ -2,7 +2,7 @@
 <% if flashes.any? %>
   <div class="flash-container" aria-live="polite">
     <% flashes.each do |type, message| %>
-      <p class="flash flash-<%= type %>" data-flash style="visibility:hidden;opacity:0"><%= message %></p>
+      <p class="flash flash-<%= type %>" data-flash><%= message %></p>
     <% end %>
   </div>
   <%= javascript_tag nonce: true do %>

@@ -73,7 +73,7 @@
     <details class="faq-question">
       <summary class="faq-question-text">Who can join?</summary>
       <div class="faq-answer">
-        <p class="faq-answer-text">Any teen 13 - 18 (inclusive), join hackclub <button class="hackclub-join-btn" onclick="window.location.href='https://hackclub.com';">HERE</button></p>
+        <p class="faq-answer-text">Any teen 13 - 18 (inclusive), join hackclub <button type="button" class="hackclub-join-btn" data-hackclub-join>HERE</button></p>
       </div>
     </details>
     <details class="faq-question">
@@ -101,7 +101,7 @@
       </div>
     </details>
   </div>
-  <script>
+  <%= javascript_tag nonce: true do %>
     document.querySelectorAll(".faq-question").forEach((details) => {
       const summary = details.querySelector("summary");
       const answer = details.querySelector(".faq-answer");
@@ -133,7 +133,13 @@
         });
       });
     });
-  </script>
+
+    document.querySelectorAll("[data-hackclub-join]").forEach((button) => {
+      button.addEventListener("click", () => {
+        window.location.href = "https://hackclub.com";
+      });
+    });
+  <% end %>
 </section>
 
 <footer>

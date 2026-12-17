@@ -23,5 +23,5 @@ Rails.application.routes.draw do
   post "setup/hackatime/connect", to: "setup#hackatime_start", as: :hackatime_auth
   get "hackatime/callback", to: "setup#hackatime_callback", as: :hackatime_auth_callback
 
-  match "/logout", to: "sessions#destroy", via: %i[get delete], as: :logout
+  match "/logout", to: "sessions#destroy", via: %i[post delete], as: :logout
 end

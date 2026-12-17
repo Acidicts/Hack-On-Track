@@ -48,7 +48,7 @@ RUN gem install bundler -v 4.0.20 && \
 COPY . .
 
 # Precompile assets for production without requiring the real master key
-RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
+RUN SECRET_KEY_BASE_DUMMY=1 ALLOWED_HOSTS=localhost ./bin/rails assets:precompile
 
 # Final stage for app image
 FROM base

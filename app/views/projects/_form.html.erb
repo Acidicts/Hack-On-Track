@@ -1,6 +1,6 @@
 <%= stylesheet_link_tag "components/form" %>
 <%= stylesheet_link_tag "pages/projects/form" %>
-<script>
+<%= javascript_tag nonce: true do %>
 (function () {
   function initHackatimeSelect(root) {
     if (root.dataset.hackatimeInitialized === "true") return;
@@ -162,7 +162,7 @@
     init();
   }
 })();
-</script>
+<% end %>
 
 <%= form_with model: @project, class: "form-card project-form" do |f| %>
     <div class="project-form__header">
@@ -341,7 +341,7 @@
     </div>
 <% end %>
 
-<script>
+<%= javascript_tag nonce: true do %>
 (function () {
   function initScreenshotInput(root) {
     if (root.dataset.screenshotInitialized === "true") return;
@@ -469,4 +469,4 @@
     init();
   }
 })();
-</script>
+<% end %>

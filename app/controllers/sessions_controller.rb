@@ -3,6 +3,8 @@ require "json"
 require "securerandom"
 
 class SessionsController < ApplicationController
+  rate_limit to: 10, within: 3.minutes, only: %i[start create]
+
   HACK_CLUB_AUTHORIZE_URL = "https://auth.hackclub.com/oauth/authorize"
   HACK_CLUB_TOKEN_URL = "https://auth.hackclub.com/oauth/token"
   HACK_CLUB_ME_URL = "https://auth.hackclub.com/api/v1/me"
@@ -64,6 +66,13 @@ class SessionsController < ApplicationController
     end
 
     identity = fetch_identity(access_token)
+
+    unless identity["verification_status"] == "verified"
+      Rails.logger.warn("Hack Club login rejected for unverified identity (verification_status=#{identity["verification_status"].inspect})")
+      redirect_to home_path, alert: "Your Hack Club account must be verified to sign in."
+      return
+    end
+
     user = User.from_hack_club_identity(identity, token_data)
 
     reset_session
@@ -99,6 +108,10 @@ class SessionsController < ApplicationController
     path = path.to_s
     return nil unless path.start_with?("/") && !path.start_with?("//")
     return nil if path.include?("\\")
+    return nil if path.match?(/[\x00-\x1f\x7f]/)
+
+    decoded = URI::DEFAULT_PARSER.unescape(path)
+    return nil if decoded.start_with?("//") || decoded.include?("\\") || decoded.match?(/[\x00-\x1f\x7f]/)
 
     path
   end

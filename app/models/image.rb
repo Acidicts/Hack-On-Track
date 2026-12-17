@@ -19,4 +19,9 @@ class Image < ApplicationRecord
   belongs_to :devlog
 
   has_one_attached :image
+
+  validates :image,
+            attached: true,
+            content_type: [ "image/png", "image/jpeg", "image/webp", "image/gif" ],
+            size: { less_than: 10.megabytes }
 end

@@ -24,6 +24,11 @@ Rails.application.configure do
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   config.assume_ssl = true
 
+  # Fail fast if host authorization has no allowlist; an empty list disables it.
+  if config.hosts.empty?
+    raise "ALLOWED_HOSTS must be set in production"
+  end
+
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   config.force_ssl = true
 

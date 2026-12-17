@@ -37,7 +37,11 @@ class Project < ApplicationRecord
   validates :code_url, :playable_url, length: { maximum: 2_000 }, allow_blank: true
   validate :code_url_must_be_http
   validate :playable_url_must_be_http
-  validate :screenshot_must_be_image
+
+  validates :screenshot,
+            attached: true,
+            content_type: [ "image/png", "image/jpeg", "image/webp", "image/gif" ],
+            size: { less_than: 10.megabytes }
 
   def total_time
     self.devlogs.sum(:seconds)
@@ -83,17 +87,5 @@ class Project < ApplicationRecord
     uri.is_a?(URI::HTTP) && uri.host.present?
   rescue URI::InvalidURIError
     false
-  end
-
-  def screenshot_must_be_image
-    return unless screenshot.attached?
-
-    unless screenshot.content_type.in?(%w[image/png image/jpeg image/gif image/webp])
-      errors.add(:screenshot, "must be a PNG, JPG, GIF, or WEBP image")
-    end
-
-    if screenshot.byte_size > 10.megabytes
-      errors.add(:screenshot, "must be smaller than 10 MB")
-    end
   end
 end
