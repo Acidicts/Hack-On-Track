@@ -34,7 +34,6 @@ class User < ApplicationRecord
   has_many :balance_events,     dependent: :destroy
 
   attribute :hackatime_token, :string
-  encrypts :hackatime_token
 
   attribute :role, :integer
   enum :role, {

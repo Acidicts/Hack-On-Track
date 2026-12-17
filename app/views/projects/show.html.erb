@@ -85,3 +85,14 @@
         </p>
     </div>
 </div>
+
+<div class="devlogs-about-container">
+    <div class="devlogs-container">
+        <%= render "projects/devlogs/devlogs" %>
+    </div>
+    <div class="about-container">
+        <div class="about-container__ship">
+            <%= button_to "Ship", ship_project_path(@project), class: "btn btn-secondary", method: :post %>
+        </div>
+    </div>
+</div>

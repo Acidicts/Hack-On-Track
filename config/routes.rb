@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   resources :devlogs, only: %i[create update destroy]
-  resources :projects, only: %i[index show new create edit update destroy]
   resources :guides, only: %i[index show new create edit update destroy]
+  resources :projects, only: %i[index show new create edit update destroy] do
+    post :ship, on: :member
+  end
 
   get "dashboard", to: "dashboard#index", as: :dashboard
   root "home#index", as: :home

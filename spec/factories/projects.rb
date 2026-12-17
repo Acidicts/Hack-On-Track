@@ -25,5 +25,13 @@ FactoryBot.define do
     code_url { "MyText" }
     playable_url { "MyText" }
     description { "MyText" }
+
+    after(:build) do |project|
+      project.screenshot.attach(
+        io: File.open(Rails.root.join("public/icon.png")),
+        filename: "screenshot.png",
+        content_type: "image/png"
+      )
+    end
   end
 end

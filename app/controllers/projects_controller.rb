@@ -1,6 +1,6 @@
 class ProjectsController < ApplicationController
   before_action :require_login
-  before_action :set_project, only: %i[show edit update destroy]
+  before_action :set_project, only: %i[show edit update destroy ship]
   before_action :load_hackatime_projects, only: %i[new create edit update]
 
   def index
@@ -18,7 +18,7 @@ class ProjectsController < ApplicationController
       [ helpers.format_duration(@project.total_unshipped_time), @project.devlogs.where(ship: nil).count ],
       [ helpers.format_duration(@project.hackatime_projects.sum(:seconds), short: true), @project.hackatime_projects.count ] ]
 
-    @devlogs = @project.devlogs
+    @devlogs = (@project.devlogs + @project.ships).sort_by(&:created_at).reverse
   end
 
   def new
@@ -55,6 +55,24 @@ class ProjectsController < ApplicationController
   def destroy
     @project.destroy
     redirect_to projects_path, notice: "Project was deleted."
+  end
+
+  SHIP_REQUIREMENTS = {
+    "15-mins" => "at least 15 minutes of unshipped devlogs",
+    "no-pending": "no pending ships",
+    "valid-code-url": "a valid code URL",
+    "valid-playable-url": "a valid playable URL",
+    "1-devlog" => "at least one devlogs"
+  }.freeze
+
+  def ship
+    unless @project&.shippable[:overall]
+      unmet = @project.shippable[:breakdown].reject { |_, met| met }.keys
+      reasons = unmet.map { |key| SHIP_REQUIREMENTS.fetch(key.to_s, key.to_s) }
+      return redirect_to project_path(@project), alert: "Cannot ship yet. Missing: #{reasons.to_sentence}."
+    end
+    ship = @project.ships.create!(devlogs: @project.devlogs.where(ship: nil))
+    redirect_to project_path(@project), notice: "Successfully Shipped"
   end
 
   private

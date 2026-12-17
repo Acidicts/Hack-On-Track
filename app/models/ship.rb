@@ -32,4 +32,8 @@ class Ship < ApplicationRecord
   }, default: :pending
 
   attribute :approved_seconds, :integer, default: 0
+
+  def total_time
+    self.devlogs.sum(:seconds)
+  end
 end

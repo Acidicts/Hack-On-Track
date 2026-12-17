@@ -70,6 +70,36 @@ class Project < ApplicationRecord
     latest_devlog_at >= latest_ship.created_at ? "in progress" : latest_ship.status.to_s
   end
 
+  def shippable
+    breakdown = {
+      "15-mins": self.devlogs.where(ship: nil).sum(:seconds) >= 15 * 60,
+      "no-pending": !self.ships.where(status: :pending).any?,
+      "valid-code-url": validate_url(self.code_url),
+      "valid-playable-url": validate_url(self.playable_url),
+      "1-devlog": self.devlogs.where(ship: nil).count >= 1
+    }
+
+    {
+      overall: breakdown.values.all?,
+      breakdown: breakdown
+    }
+  end
+
+  def validate_url(url)
+    return false unless url.is_a?(String)
+
+    uri = URI.parse(url.strip)
+    return false unless uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS)
+    return false if uri.host.nil? || uri.host.empty?
+
+    # Require at least one dot in the host (blocks single-word hostnames like "http://localhost")
+    return false unless uri.host.include?(".")
+
+    true
+  rescue URI::InvalidURIError
+    false
+  end
+
   private
 
   def code_url_must_be_http
