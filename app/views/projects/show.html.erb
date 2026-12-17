@@ -92,7 +92,31 @@
     </div>
     <div class="about-container">
         <div class="about-container__ship">
-            <%= button_to "Ship", ship_project_path(@project), class: "btn btn-secondary", method: :post %>
+            <h3>Ready To Ship?</h3>
+            <div class="about-container__ship-requirements">
+                <% @project.shippable[:breakdown].each do |requirement, met| %>
+                    <label>
+                        <input type="checkbox" class="about-container__ship-requirements-checkbox" disabled <%= "checked" if met %>>
+                        <%= requirement.to_s.humanize %>
+                    </label>
+                <% end %>
+            </div>
+            <%= button_to "Ship", ship_project_path(@project), class: "btn btn-secondary", method: :post, disabled: !@project.shippable[:overall] %>
+        </div>
+        <div class="hackatime-stats-container">
+            <h3>Hackatime</h3>
+            <% if @project.hackatime_projects.any? %>
+                <ul class="about-container__hackatime-projects">
+                    <% @project.hackatime_projects.each do |project| %>
+                        <li>
+                            <span class="about-container__hackatime-name"><%= project.name %></span>
+                            <span class="about-container__hackatime-time num"><%= format_duration(project.seconds, short: true) %></span>
+                        </li>
+                    <% end %>
+                </ul>
+            <% else %>
+                <p class="about-container__hackatime-empty">No Hackatime projects linked yet.</p>
+            <% end %>
         </div>
     </div>
 </div>
