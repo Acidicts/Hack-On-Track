@@ -11,6 +11,14 @@ class ProjectsController < ApplicationController
 
   def show
     @project_total = @project.devlogs.sum(:seconds)
+
+    @project_stats = [
+      [ helpers.format_duration(@project.total_time), @project.devlogs.count ],
+      [ helpers.format_duration(@project.total_approved_time), @project.ships.where(status: :approved).count ],
+      [ helpers.format_duration(@project.total_unshipped_time), @project.devlogs.where(ship: nil).count ],
+      [ helpers.format_duration(@project.hackatime_projects.sum(:seconds), short: true), @project.hackatime_projects.count ] ]
+
+    @devlogs = @project.devlogs
   end
 
   def new

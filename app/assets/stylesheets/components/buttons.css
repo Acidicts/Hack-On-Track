@@ -102,26 +102,52 @@
     color: var(--disabled-text);
 }
 
-/* Tertiary: low emphasis, like Cancel or Learn more */
+/* Tertiary: low emphasis, like Cancel or Learn more *//* Quaternary: a quiet action on a card, like Edit Project */
 .btn-tertiary {
+    background: var(--button-4-bg);
+    border-color: var(--button-4-border);
+    color: var(--button-4-text);
+}
+
+.btn-tertiary:hover {
+    background: var(--button-4-hover);
+    border-color: var(--button-4-hover-border);
+}
+
+.btn-tertiary:active {
+    background: var(--button-4-active);
+}
+
+.btn-tertiary:disabled,
+.btn-tertiary[aria-disabled="true"] {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--disabled-text);
+}
+
+.btn-quaternary .icon {
+    flex: none;
+}
+/* Quaternary */
+.btn-quaternary {
     background: transparent;
     color: var(--button-3-text);
 }
 
-.btn-tertiary:hover {
+.btn-quaternary:hover {
     background: var(--button-3-hover);
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-.btn-tertiary:active {
+.btn-quaternary:active {
     background: var(--button-3-active);
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-.btn-tertiary:disabled,
-.btn-tertiary[aria-disabled="true"] {
+.btn-quaternary:disabled,
+.btn-quaternary[aria-disabled="true"] {
     background: transparent;
     color: var(--disabled-text);
     text-decoration: none;

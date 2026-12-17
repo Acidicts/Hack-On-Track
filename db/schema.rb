@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_183547) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_120254) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -99,6 +99,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_183547) do
     t.index ["user_id"], name: "index_hackatime_projects_on_user_id"
   end
 
+  create_table "images", force: :cascade do |t|
+    t.bigint "devlog_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["devlog_id"], name: "index_images_on_devlog_id"
+  end
+
   create_table "project_hackatime_projects", force: :cascade do |t|
     t.bigint "project_id", null: false
     t.bigint "hackatime_project_id", null: false
@@ -159,6 +166,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_183547) do
   add_foreign_key "devlogs", "ships"
   add_foreign_key "guide_steps", "guides"
   add_foreign_key "hackatime_projects", "users"
+  add_foreign_key "images", "devlogs"
   add_foreign_key "project_hackatime_projects", "hackatime_projects"
   add_foreign_key "project_hackatime_projects", "projects"
   add_foreign_key "projects", "users"

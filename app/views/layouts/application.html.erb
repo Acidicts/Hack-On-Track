@@ -42,7 +42,7 @@
             <% end %>
           <% end %>
 
-          <button type="button" class="btn btn-tertiary app-account" aria-label="Account">
+          <button type="button" class="btn btn-quaternary app-account" aria-label="Account">
             <% slack_id = current_user&.slack_id.presence %>
             <% image_src = SlackBotService.get_pfp_image(slack_id) if slack_id %>
             <% if image_src.present? %>

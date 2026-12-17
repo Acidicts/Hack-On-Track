@@ -47,6 +47,10 @@ class Project < ApplicationRecord
     self.ships.where(status: :approved).sum(:approved_seconds)
   end
 
+  def total_unshipped_time
+    self.devlogs.where(ship: nil).sum(:seconds)
+  end
+
   def unclaimed_devlogs
     self.devlogs.where(ship: nil)
   end

@@ -68,4 +68,31 @@ module IconsHelper
       safe_join(parts)
     end
   end
+
+  def pencil_icon(width: 16, height: 16, color: "currentColor", label: nil, **options)
+    attributes = {
+      xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24",
+      width: width, height: height, fill: "none", stroke: color,
+      "stroke-width" => 2, "stroke-linecap" => "round", "stroke-linejoin" => "round",
+      class: "icon icon--pencil"
+    }
+
+    if label.present?
+      attributes[:role] = "img"
+      attributes[:aria] = { label: label }
+    else
+      attributes[:aria] = { hidden: "true" }
+      attributes[:focusable] = "false"
+    end
+
+    attributes.merge!(options)
+
+    tag.svg(**attributes) do
+      safe_join([
+        (tag.title(label) if label.present?),
+        tag.path(d: "M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"),
+        tag.path(d: "M13.5 6.5l4 4")
+      ].compact)
+    end
+  end
 end

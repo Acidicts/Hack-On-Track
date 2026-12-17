@@ -74,4 +74,13 @@
   --rejected-text: var(--error-text);
   --awaiting-bg: #F0E8FB;           /* purple */
   --awaiting-text: #5B2A9D;
+
+  /* Quaternary Button */
+    /* quaternary button */
+  --button-4-bg: var(--surface-sunken);
+  --button-4-text: var(--text);
+  --button-4-border: rgb(255 255 255 / 0.45);
+  --button-4-hover: var(--surface-card);
+  --button-4-hover-border: var(--border-strong);
+  --button-4-active: var(--surface-footer);
 }
