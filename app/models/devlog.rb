@@ -22,6 +22,8 @@
 #  fk_rails_...  (ship_id => ships.id)
 #
 class Devlog < ApplicationRecord
+  MINIMUM_SECONDS = 15 * 60
+
   belongs_to :project
   belongs_to :ship, optional: true
   delegate :user, to: :project
@@ -29,5 +31,9 @@ class Devlog < ApplicationRecord
   validates :title, presence: true, length: { maximum: 200 }
   validates :description, presence: true, length: { maximum: 10_000 }
 
-  attribute :seconds, :integer, default: 0
+  attribute :seconds, :big_integer, default: MINIMUM_SECONDS
+  validates :seconds, numericality: {
+    only_integer: true,
+    greater_than_or_equal_to: MINIMUM_SECONDS
+  }
 end

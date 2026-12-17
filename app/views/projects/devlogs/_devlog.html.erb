@@ -1,5 +1,48 @@
 <% if devlog.is_a?(Devlog) %>
-    devlog
+    <article class="devlog">
+        <div class="timeline-entry__header">
+            <h3 class="timeline-entry__title"><%= devlog.title %></h3>
+            <span class="timeline-entry__duration num"><%= format_duration(devlog.seconds) %></span>
+        </div>
+        <p class="timeline-entry__body"><%= devlog.description %></p>
+        <div class="timeline-entry__meta">
+            <time datetime="<%= devlog.created_at.iso8601 %>"><%= devlog.created_at.strftime("%b %-d, %Y") %></time>
+        </div>
+    </article>
 <% elsif devlog.is_a?(Ship) %>
-    ship
+    <% ship_devlogs = devlog.devlogs.sort_by(&:created_at) %>
+    <% ship_total = ship_devlogs.sum { |d| d.seconds.to_i } %>
+    <article class="ship">
+        <div class="ship-header">
+            <div class="ship-header__title">
+                <h3 class="timeline-entry__title">Ship <%= ship_positions[devlog.id] %></h3>
+                <time datetime="<%= devlog.created_at.iso8601 %>"><%= devlog.created_at.strftime("%b %-d, %Y") %></time>
+            </div>
+            <span class="ship-header__review-status-pill ship-header__review-status-pill-<%= devlog.status.to_s.tr("_", "-") %>">
+                <%= devlog.status.to_s.humanize %>
+            </span>
+        </div>
+        <div class="ship-summary">
+            <span><span class="num"><%= ship_devlogs.size %></span> <%= "devlog".pluralize(ship_devlogs.size) %></span>
+            <span class="ship-summary__total">Total <span class="num"><%= format_duration(ship_total) %></span></span>
+        </div>
+        <% if ship_devlogs.any? %>
+            <ul class="ship-devlogs">
+                <% ship_devlogs.each do |d| %>
+                    <li class="ship-devlogs__row">
+                        <span class="ship-devlogs__title"><%= d.title %></span>
+                        <span class="ship-devlogs__time num"><%= format_duration(d.seconds) %></span>
+                    </li>
+                <% end %>
+            </ul>
+        <% else %>
+            <p class="ship-devlogs__empty">No devlogs are attached to this ship.</p>
+        <% end %>
+        <% if devlog.approved_seconds.to_i.positive? %>
+            <p class="ship-approved-time">
+                <span>Approved time</span>
+                <span class="num"><%= format_duration(devlog.approved_seconds) %></span>
+            </p>
+        <% end %>
+    </article>
 <% end %>

@@ -1,4 +1,14 @@
-<h2>Devlogs</h2>
-<div class="devlogs">
-    <%= render partial: "projects/devlogs/devlog", collection: @devlogs, as: :devlog %>
+<div data-controller="devlog-form">
+    <div class="devlogs-header">
+        <h2>Devlogs</h2>
+        <div class="center-contents">
+            <button class="btn btn-primary matcha-squishy" type="button" data-action="click->devlog-form#open">New Devlog</button>
+        </div>
+    </div>
+    <div class="devlogs">
+        <div class="new-devlog-form" data-devlog-form-target="form" hidden>
+            <%= render partial: "projects/devlogs/new", locals: { project: @project } %>
+        </div>
+        <%= render partial: "projects/devlogs/devlog", collection: @devlogs, as: :devlog, locals: { ship_positions: @ship_positions } %>
+    </div>
 </div>

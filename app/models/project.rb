@@ -59,6 +59,10 @@ class Project < ApplicationRecord
     self.devlogs.where(ship: nil)
   end
 
+  def unlogged_time
+    self.hackatime_projects.sum(:seconds) -self.total_time
+  end
+
   def status
     latest_devlog_at = devlogs.maximum(:created_at)
     latest_ship = ships.order(created_at: :desc).first

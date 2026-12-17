@@ -14,7 +14,7 @@
             <h1>
                 <%= @project.name %>
                 <% status =  @project.status %>
-                <span class="progress-pill progress-pill-<%= status.gsub(" ", "-") %>"><%= status.capitalize %></span>
+                <span class="progress-pill ship-header__review-status-pill-<%= status.gsub(" ", "-") %>"><%= status.humanize %></span>
             </h1>
 
             <h3><%= image_tag @project.user.slack_pfp_url, class: "project-meta__pfp" %><span class="project__creator-by-span">By</span> <strong><%= @project.user.name %></strong></h3>
@@ -27,7 +27,7 @@
         <div class="project-meta__actions">
             <div class="project-meta__actions-default">
                 <%= link_to "Try Project", @project.playable_url, class: "btn btn-primary" %>
-                <%= link_to "See Source Code", @project.code_url, class: "btn btn-secondary" %>
+                <%= link_to "Source Code", @project.code_url, class: "btn btn-secondary" %>
             </div>
             <div class="project-meta__actions-owner">
                 <%= link_to edit_project_path(@project), class: "btn btn-tertiary" do %>

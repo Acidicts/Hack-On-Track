@@ -16,9 +16,11 @@ class ProjectsController < ApplicationController
       [ helpers.format_duration(@project.total_time), @project.devlogs.count ],
       [ helpers.format_duration(@project.total_approved_time), @project.ships.where(status: :approved).count ],
       [ helpers.format_duration(@project.total_unshipped_time), @project.devlogs.where(ship: nil).count ],
-      [ helpers.format_duration(@project.hackatime_projects.sum(:seconds), short: true), @project.hackatime_projects.count ] ]
+      [ helpers.format_duration(@project.unlogged_time, short: true), @project.hackatime_projects.count ] ]
 
-    @devlogs = (@project.devlogs + @project.ships).sort_by(&:created_at).reverse
+    ships = @project.ships.includes(:devlogs).order(:created_at, :id).to_a
+    @ship_positions = ships.each_with_index.to_h { |ship, index| [ ship.id, index + 1 ] }
+    @devlogs = (@project.devlogs.to_a + ships).sort_by(&:created_at).reverse
   end
 
   def new
@@ -66,6 +68,10 @@ class ProjectsController < ApplicationController
   }.freeze
 
   def ship
+    unless ENV["SHIPS_ENABLED"] == "true"
+      return redirect_to project_path(@project), alert: "This YSWS has ships paused"
+    end
+
     shippable = @project.shippable
     unless shippable[:overall]
       return redirect_to project_path(@project), alert: unshippable_message(shippable)
