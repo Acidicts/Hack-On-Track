@@ -34,6 +34,6 @@ class Ship < ApplicationRecord
   attribute :approved_seconds, :integer, default: 0
 
   def total_time
-    self.devlogs.sum(:seconds)
+    devlogs.sum(:seconds)
   end
 end

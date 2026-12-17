@@ -22,13 +22,14 @@
 #
 FactoryBot.define do
   factory :project do
-    code_url { "MyText" }
-    playable_url { "MyText" }
+    name { "Test Project" }
+    code_url { "https://example.com/code" }
+    playable_url { "https://example.com/play" }
     description { "MyText" }
 
     after(:build) do |project|
       project.screenshot.attach(
-        io: File.open(Rails.root.join("public/icon.png")),
+        io: StringIO.new(File.binread(Rails.root.join("public/icon.png"))),
         filename: "screenshot.png",
         content_type: "image/png"
       )

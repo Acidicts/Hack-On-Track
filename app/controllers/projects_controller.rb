@@ -59,23 +59,43 @@ class ProjectsController < ApplicationController
 
   SHIP_REQUIREMENTS = {
     "15-mins" => "at least 15 minutes of unshipped devlogs",
-    "no-pending": "no pending ships",
-    "valid-code-url": "a valid code URL",
-    "valid-playable-url": "a valid playable URL",
-    "1-devlog" => "at least one devlogs"
+    "no-pending" => "no pending ships",
+    "valid-code-url" => "a valid code URL",
+    "valid-playable-url" => "a valid playable URL",
+    "1-devlog" => "at least one devlog"
   }.freeze
 
   def ship
-    unless @project&.shippable[:overall]
-      unmet = @project.shippable[:breakdown].reject { |_, met| met }.keys
-      reasons = unmet.map { |key| SHIP_REQUIREMENTS.fetch(key.to_s, key.to_s) }
-      return redirect_to project_path(@project), alert: "Cannot ship yet. Missing: #{reasons.to_sentence}."
+    shippable = @project.shippable
+    unless shippable[:overall]
+      return redirect_to project_path(@project), alert: unshippable_message(shippable)
     end
-    ship = @project.ships.create!(devlogs: @project.devlogs.where(ship: nil))
-    redirect_to project_path(@project), notice: "Successfully Shipped"
+
+    shipped = false
+    @project.with_lock do
+      shippable = @project.shippable
+      if shippable[:overall]
+        @project.ships.create!(devlogs: @project.devlogs.where(ship: nil))
+        shipped = true
+      end
+    end
+
+    if shipped
+      redirect_to project_path(@project), notice: "Successfully Shipped"
+    else
+      redirect_to project_path(@project), alert: unshippable_message(shippable)
+    end
+  rescue ActiveRecord::RecordInvalid => e
+    redirect_to project_path(@project), alert: "Could not ship: #{e.record.errors.full_messages.to_sentence}."
   end
 
   private
+
+  def unshippable_message(shippable)
+    unmet = shippable[:breakdown].reject { |_, met| met }.keys
+    reasons = unmet.map { |key| SHIP_REQUIREMENTS.fetch(key.to_s, key.to_s) }
+    "Cannot ship yet. Missing: #{reasons.to_sentence}."
+  end
 
   def set_project
     @project = current_user.projects.find(params[:id])

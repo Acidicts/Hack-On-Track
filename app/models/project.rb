@@ -71,12 +71,13 @@ class Project < ApplicationRecord
   end
 
   def shippable
+    unshipped_devlogs = devlogs.where(ship: nil)
     breakdown = {
-      "15-mins": self.devlogs.where(ship: nil).sum(:seconds) >= 15 * 60,
-      "no-pending": !self.ships.where(status: :pending).any?,
-      "valid-code-url": validate_url(self.code_url),
-      "valid-playable-url": validate_url(self.playable_url),
-      "1-devlog": self.devlogs.where(ship: nil).count >= 1
+      "15-mins": unshipped_devlogs.sum(:seconds) >= 15 * 60,
+      "no-pending": ships.where(status: :pending).none?,
+      "valid-code-url": valid_url?(code_url),
+      "valid-playable-url": valid_url?(playable_url),
+      "1-devlog": unshipped_devlogs.exists?
     }
 
     {
@@ -85,36 +86,24 @@ class Project < ApplicationRecord
     }
   end
 
-  def validate_url(url)
-    return false unless url.is_a?(String)
-
-    uri = URI.parse(url.strip)
-    return false unless uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS)
-    return false if uri.host.nil? || uri.host.empty?
-
-    # Require at least one dot in the host (blocks single-word hostnames like "http://localhost")
-    return false unless uri.host.include?(".")
-
-    true
-  rescue URI::InvalidURIError
-    false
-  end
-
   private
 
   def code_url_must_be_http
-    errors.add(:code_url, "must be a valid http(s) URL") unless valid_http_url?(code_url)
+    errors.add(:code_url, "must be a valid http(s) URL") unless code_url.blank? || valid_url?(code_url)
   end
 
   def playable_url_must_be_http
-    errors.add(:playable_url, "must be a valid http(s) URL") unless valid_http_url?(playable_url)
+    errors.add(:playable_url, "must be a valid http(s) URL") unless playable_url.blank? || valid_url?(playable_url)
   end
 
-  def valid_http_url?(value)
-    return true if value.blank?
+  def valid_url?(value)
+    return false unless value.is_a?(String)
 
-    uri = URI.parse(value)
-    uri.is_a?(URI::HTTP) && uri.host.present?
+    uri = URI.parse(value.strip)
+    return false unless uri.is_a?(URI::HTTP) || uri.is_a?(URI::HTTPS)
+    return false if uri.host.nil? || uri.host.empty?
+
+    uri.host.include?(".")
   rescue URI::InvalidURIError
     false
   end
