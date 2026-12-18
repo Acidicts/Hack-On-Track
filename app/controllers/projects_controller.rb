@@ -1,6 +1,6 @@
 class ProjectsController < ApplicationController
   before_action :require_login
-  before_action :set_project, only: %i[show edit update destroy ship]
+  before_action :set_project, only: %i[show edit update destroy ship new_ship]
   before_action :load_hackatime_projects, only: %i[new create edit update]
 
   def index
@@ -41,6 +41,7 @@ class ProjectsController < ApplicationController
   end
 
   def edit
+    redirect_to project_path(@project), alert: "You cannot do this"
   end
 
   def update
@@ -67,6 +68,10 @@ class ProjectsController < ApplicationController
     "1-devlog" => "at least one devlog"
   }.freeze
 
+  def new_ship
+    @ship = Ship.new
+  end
+
   def ship
     unless ENV["SHIPS_ENABLED"] == "true"
       return redirect_to project_path(@project), alert: "This YSWS has ships paused"
@@ -81,7 +86,7 @@ class ProjectsController < ApplicationController
     @project.with_lock do
       shippable = @project.shippable
       if shippable[:overall]
-        @project.ships.create!(devlogs: @project.devlogs.where(ship: nil))
+        @project.ships.create!(ship_params.merge(devlogs: @project.devlogs.where(ship: nil)))
         shipped = true
       end
     end
@@ -96,6 +101,13 @@ class ProjectsController < ApplicationController
   end
 
   private
+
+  def ship_params
+    ship = params[:ship]
+    return {} unless ship.respond_to?(:permit)
+
+    ship.permit(:name, :description).to_h.symbolize_keys
+  end
 
   def unshippable_message(shippable)
     unmet = shippable[:breakdown].reject { |_, met| met }.keys

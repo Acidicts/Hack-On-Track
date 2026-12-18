@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   resources :guides, only: %i[index show new create edit update destroy]
   resources :projects, only: %i[index show new create edit update destroy] do
     post :ship, on: :member
+    get  :new_ship, on: :member
   end
 
   get "dashboard", to: "dashboard#index", as: :dashboard

@@ -1,0 +1,97 @@
+<%= stylesheet_link_tag "components/form" %>
+<%= stylesheet_link_tag "pages/projects/new_ship" %>
+
+<% shippable = @project.shippable %>
+<% requirement_labels = {
+     "15-mins" => "At least 15 minutes of unshipped devlogs",
+     "no-pending" => "No pending ships",
+     "valid-code-url" => "A valid code URL",
+     "valid-playable-url" => "A valid playable URL",
+     "1-devlog" => "At least one devlog"
+   } %>
+
+<div class="ship-page">
+    <header class="ship-page__header">
+        <p class="ship-page__eyebrow">Ship project</p>
+        <h1 class="ship-page__title">Ship <%= @project.name %></h1>
+        <p class="form-hint">Name this ship and add a description for reviewers. Every unshipped devlog will be attached to it.</p>
+    </header>
+
+    <%= form_with model: @ship, url: ship_project_path(@project), method: :post, class: "form-card ship-form" do |f| %>
+        <div class="ship-form__layout">
+            <div class="ship-form__main">
+                <div class="ship-form__section">
+                    <div class="ship-form__section-head">
+                        <h2 class="ship-form__section-title">Ship details</h2>
+                        <p class="field-hint">These are shown on the project timeline when the ship is reviewed.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <%= f.label :name, class: "label" %>
+                        <%= f.text_field :name,
+                              class: "input textfield",
+                              value: @ship.name.presence || @project.name,
+                              maxlength: 120,
+                              required: true,
+                              autocomplete: "off",
+                              placeholder: "What are you shipping?" %>
+                    </div>
+
+                    <div class="form-group">
+                        <%= f.label :description, class: "label" %>
+                        <%= f.text_area :description,
+                              class: "input textarea",
+                              value: @ship.description.presence || @project.description,
+                              rows: 6,
+                              maxlength: 5_000,
+                              required: true,
+                              placeholder: "What changed since the last ship?" %>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="ship-form__rail">
+                <div class="ship-form__section">
+                    <div class="ship-form__section-head">
+                        <h2 class="ship-form__section-title">Ship checklist</h2>
+                        <p class="field-hint">All requirements must be met before this project can ship.</p>
+                    </div>
+
+                    <ul class="ship-checklist">
+                        <% shippable[:breakdown].each do |requirement, met| %>
+                            <li class="ship-checklist__item <%= "is-met" if met %>">
+                                <span class="ship-checklist__icon" aria-hidden="true">
+                                    <% if met %>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    <% else %>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" focusable="false">
+                                            <path d="M12 5v9"></path>
+                                            <path d="M12 19h.01"></path>
+                                        </svg>
+                                    <% end %>
+                                </span>
+                                <span class="ship-checklist__label">
+                                    <%= requirement_labels.fetch(requirement.to_s, requirement.to_s.humanize) %>
+                                </span>
+                                <span class="ship-checklist__status"><%= met ? "Met" : "Missing" %></span>
+                            </li>
+                        <% end %>
+                    </ul>
+
+                    <% unless shippable[:overall] %>
+                        <p class="ship-form__notice">
+                            Some requirements are still missing. Finish those before you ship this project.
+                        </p>
+                    <% end %>
+                </div>
+            </aside>
+        </div>
+
+        <div class="form-actions ship-form__actions">
+            <%= link_to "Cancel", project_path(@project), class: "btn btn-tertiary" %>
+            <%= f.submit "Ship project", class: "btn btn-primary", disabled: !shippable[:overall] %>
+        </div>
+    <% end %>
+</div>

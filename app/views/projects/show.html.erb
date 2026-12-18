@@ -101,7 +101,7 @@
                     </label>
                 <% end %>
             </div>
-            <%= button_to "Ship", ship_project_path(@project), class: "btn btn-secondary", method: :post, disabled: !@project.shippable[:overall] %>
+            <%= link_to "Ship", new_ship_project_path(@project), class: "btn btn-secondary", disabled: !@project.shippable[:overall] %>
         </div>
         <div class="hackatime-stats-container">
             <h3>Hackatime</h3>
