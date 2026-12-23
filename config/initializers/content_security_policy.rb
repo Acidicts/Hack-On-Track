@@ -9,7 +9,7 @@ Rails.application.configure do
     policy.default_src :self
     policy.base_uri :self
     policy.font_src :self, :https, :data
-    policy.form_action :self
+    policy.form_action :self, "https://auth.hackclub.com", "https://hackatime.hackclub.com"
     policy.frame_ancestors :none
     policy.img_src :self, :https, :data
     policy.object_src :none
