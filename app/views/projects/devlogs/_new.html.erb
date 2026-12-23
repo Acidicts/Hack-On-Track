@@ -1,5 +1,5 @@
 <div class="new-devlog-form-header">
-    <h3 data-action="click->devlog-form#toggle">New Devlog <span style="color: var(--text-muted)">(For <%= format_duration(project.unlogged_time) %>)</span></h3>
+    <h3 data-action="click->devlog-form#toggle">New Devlog <span class="new-devlog-form-header__duration">(For <%= format_duration(project.unlogged_time) %>)</span></h3>
     <button type="button" data-devlog-form-target="closeButton" data-action="click->devlog-form#close:stop" class="btn btn-quaternary">x</button>
 </div>
 <%= render "projects/devlogs/form", devlog: Devlog.new, project: project %>

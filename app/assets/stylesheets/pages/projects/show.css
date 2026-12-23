@@ -326,6 +326,10 @@ strong {
     justify-content: space-between;
 }
 
+.new-devlog-form-header__duration {
+    color: var(--text-muted);
+}
+
 .new-devlog-form-header button {
     border-radius: 50%;
     width: fit-content;

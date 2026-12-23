@@ -3,13 +3,11 @@
 # Table name: users
 #
 #  id                  :bigint           not null, primary key
-#  access_token        :string
 #  email               :string
 #  first_name          :string
 #  hackatime_token     :string
 #  last_name           :string
 #  name                :string
-#  refresh_token       :string
 #  role                :integer
 #  token_expires_at    :datetime
 #  verification_status :string
@@ -42,7 +40,7 @@ class User < ApplicationRecord
     admin: 1
   }, default: :user
 
-  self.filter_attributes += %i[access_token refresh_token hackatime_token]
+  self.filter_attributes += %i[hackatime_token]
 
   def slack_pfp_url
     SlackBotService.new().get_pfp_image(self.slack_id)

@@ -22,5 +22,21 @@ require 'rails_helper'
 #  fk_rails_...  (project_id => projects.id)
 #
 RSpec.describe Ship, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  let(:project) { create(:project, user: create(:user)) }
+
+  it "requires a name and description" do
+    ship = build(:ship, project: project, name: " ", description: " ")
+
+    expect(ship).not_to be_valid
+    expect(ship.errors[:name]).to be_present
+    expect(ship.errors[:description]).to be_present
+  end
+
+  it "enforces name and description length limits" do
+    ship = build(:ship, project: project, name: "a" * 121, description: "b" * 5_001)
+
+    expect(ship).not_to be_valid
+    expect(ship.errors[:name]).to be_present
+    expect(ship.errors[:description]).to be_present
+  end
 end

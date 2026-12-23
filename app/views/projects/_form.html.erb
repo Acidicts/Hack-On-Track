@@ -205,7 +205,7 @@
                     <p class="field-hint" id="screenshot-hint">Paste, drag and drop, or click to upload an image.</p>
                 </div>
 
-                <div class="screenshot-input" data-screenshot-input>
+                <div class="screenshot-input" data-screenshot-input tabindex="0" role="button" aria-label="Upload screenshot">
                     <%= f.file_field :screenshot, accept: "image/*", class: "screenshot-input__field", data: { screenshot_field: true }, tabindex: -1, aria: { hidden: true } %>
 
                     <div class="screenshot-input__preview <%= "has-image" if @project.screenshot.attached? %>" data-screenshot-preview>

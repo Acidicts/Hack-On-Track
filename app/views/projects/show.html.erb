@@ -26,8 +26,12 @@
         </div>
         <div class="project-meta__actions">
             <div class="project-meta__actions-default">
-                <%= link_to "Try Project", @project.playable_url, class: "btn btn-primary" %>
-                <%= link_to "Source Code", @project.code_url, class: "btn btn-secondary" %>
+                <% if @project.playable_url.present? %>
+                    <%= link_to "Try Project", @project.playable_url, class: "btn btn-primary" %>
+                <% end %>
+                <% if @project.code_url.present? %>
+                    <%= link_to "Source Code", @project.code_url, class: "btn btn-secondary" %>
+                <% end %>
             </div>
             <div class="project-meta__actions-owner">
                 <%= link_to edit_project_path(@project), class: "btn btn-tertiary" do %>

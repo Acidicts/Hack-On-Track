@@ -24,6 +24,35 @@ RSpec.describe "Projects", type: :request do
     end
   end
 
+  describe "GET /projects/:id" do
+    let(:user) { create(:user) }
+
+    before do
+      allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(user)
+      allow_any_instance_of(SlackBotService).to receive(:get_pfp_image).and_return("https://example.com/pfp.png")
+    end
+
+    it "does not render optional links when URLs are blank" do
+      project = create(:project, user: user, code_url: "", playable_url: "")
+
+      get project_path(project)
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).not_to include("Try Project")
+      expect(response.body).not_to include("Source Code")
+    end
+
+    it "renders optional links when URLs are present" do
+      project = create(:project, user: user, code_url: "https://example.com/code", playable_url: "https://example.com/demo")
+
+      get project_path(project)
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("Try Project")
+      expect(response.body).to include("Source Code")
+    end
+  end
+
   describe "GET /projects/new" do
     it "redirects to home when not logged in" do
       get new_project_path

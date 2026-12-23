@@ -33,6 +33,11 @@ class Ship < ApplicationRecord
 
   attribute :approved_seconds, :integer, default: 0
 
+  normalizes :name, :description, with: ->(value) { value.is_a?(String) ? value.strip.presence : value }
+
+  validates :name, presence: true, length: { maximum: 120 }
+  validates :description, presence: true, length: { maximum: 5_000 }
+
   def total_time
     devlogs.sum(:seconds)
   end

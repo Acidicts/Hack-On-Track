@@ -3,13 +3,11 @@
 # Table name: users
 #
 #  id                  :bigint           not null, primary key
-#  access_token        :string
 #  email               :string
 #  first_name          :string
 #  hackatime_token     :string
 #  last_name           :string
 #  name                :string
-#  refresh_token       :string
 #  role                :integer
 #  token_expires_at    :datetime
 #  verification_status :string
