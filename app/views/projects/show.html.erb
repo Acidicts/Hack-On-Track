@@ -94,10 +94,11 @@
         <div class="about-container__ship">
             <h3>Ready To Ship?</h3>
             <div class="about-container__ship-requirements">
+                <% ship_key = ProjectsController::SHIP_REQUIREMENTS %>
                 <% @project.shippable[:breakdown].each do |requirement, met| %>
                     <label>
                         <input type="checkbox" class="about-container__ship-requirements-checkbox" disabled <%= "checked" if met %>>
-                        <%= requirement.to_s.humanize %>
+                        <%= ship_key[requirement.to_s].to_s.humanize %>
                     </label>
                 <% end %>
             </div>

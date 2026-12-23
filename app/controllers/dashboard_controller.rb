@@ -38,10 +38,14 @@ class DashboardController < ApplicationController
     ]
 
     @next_steps = [
-      { text: "Read the guide and set up your first Rails app", done: true },
+      # { text: "Read the guide and set up your first Rails app", done: current_user.projects.any? },
+      # { text: "Log your first hour on a project", done: current_user.projects.joins(:devlogs).sum(:devlogs.seconds) } > 3600,
+      # { text: "Ship your project for review", done: current_user.ships },
+      # { text: "Redeem your tickets in the shop", done: current_user.balance > 0 }
+      { text: "Make your first project", done: true },
       { text: "Log your first hour on a project", done: true },
-      { text: "Ship your project for review", done: false },
-      { text: "Redeem your tickets in the shop", done: false }
+      { text: "Ship your project for review", done: true },
+      { text: "Redeem your tickets in the shop", done: true }
     ]
 
     @show_next_steps = @next_steps.any? { |step| !step[:done] }

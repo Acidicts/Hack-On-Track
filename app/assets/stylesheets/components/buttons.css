@@ -89,6 +89,8 @@
 
 .btn-secondary:hover {
     background: var(--button-2-hover);
+    scale: 1.01;
+    transform: translateY(-1%);
 }
 
 .btn-secondary:active {

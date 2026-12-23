@@ -63,6 +63,10 @@ class Project < ApplicationRecord
     self.hackatime_projects.sum(:seconds) -self.total_time
   end
 
+  def sync_hackatime_projects
+    self.hackatime_projects
+  end
+
   def status
     latest_devlog_at = devlogs.maximum(:created_at)
     latest_ship = ships.order(created_at: :desc).first
@@ -81,7 +85,8 @@ class Project < ApplicationRecord
       "no-pending": ships.where(status: :pending).none?,
       "valid-code-url": valid_url?(code_url),
       "valid-playable-url": valid_url?(playable_url),
-      "1-devlog": unshipped_devlogs.exists?
+      "1-devlog": unshipped_devlogs.exists?,
+      "shipping-enabled": ENV["SHIPS_ENABLED"].to_s == "true"
     }
 
     {

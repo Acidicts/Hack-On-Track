@@ -10,6 +10,7 @@ class ProjectsController < ApplicationController
   end
 
   def show
+    HackatimeService.new(current_user).sync_selected!(@project.hackatime_projects.pluck(:name))
     @project_total = @project.devlogs.sum(:seconds)
 
     @project_stats = [
@@ -41,7 +42,6 @@ class ProjectsController < ApplicationController
   end
 
   def edit
-    redirect_to project_path(@project), alert: "You cannot do this"
   end
 
   def update
@@ -65,7 +65,8 @@ class ProjectsController < ApplicationController
     "no-pending" => "no pending ships",
     "valid-code-url" => "a valid code URL",
     "valid-playable-url" => "a valid playable URL",
-    "1-devlog" => "at least one devlog"
+    "1-devlog" => "at least one devlog",
+    "shipping-enabled" => "shipping is enabled for ysws"
   }.freeze
 
   def new_ship

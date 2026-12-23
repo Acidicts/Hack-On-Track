@@ -27,6 +27,7 @@ class User < ApplicationRecord
   validates :hack_club_id, presence: true, uniqueness: true
 
   has_many :projects,           dependent: :destroy
+  has_many :ships,              through: :projects
   has_many :devlogs,            through: :projects
   has_many :hackatime_projects, dependent: :destroy
 
@@ -34,7 +35,6 @@ class User < ApplicationRecord
   has_many :balance_events,     dependent: :destroy
 
   attribute :hackatime_token, :string
-  encrypts :hackatime_token
 
   attribute :role, :integer
   enum :role, {

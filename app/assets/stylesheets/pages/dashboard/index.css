@@ -292,6 +292,20 @@
   border-color: var(--border);
 }
 
+.quick-link--disabled,
+.quick-link--disabled:hover {
+  background: rgb(255 255 255 / 0.03);
+  border-color: var(--hairline);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.quick-link--disabled .quick-link__label,
+.quick-link--disabled .quick-link__desc {
+  color: var(--disabled-text);
+}
+
 .quick-link__icon {
   display: inline-flex;
   align-items: center;

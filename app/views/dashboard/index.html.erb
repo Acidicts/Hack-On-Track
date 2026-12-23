@@ -26,7 +26,6 @@
     <section class="dash-panel dash-panel--projects" aria-labelledby="your-projects-heading">
       <div class="dash-panel__header">
         <div>
-          <p class="dash-panel__eyebrow">Build</p>
           <h2 id="your-projects-heading" class="dash-panel__title">Your projects</h2>
         </div>
         <%= link_to "View all", "#", class: "btn btn-secondary btn--sm" %>
@@ -119,7 +118,7 @@
             </span>
           <% end %>
 
-          <%= link_to "/shop", class: "quick-link" do %>
+          <span class="quick-link quick-link--disabled" aria-disabled="true">
             <span class="quick-link__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 6h16v3.5a2.5 2.5 0 0 0 0 5V18H4v-3.5a2.5 2.5 0 0 0 0-5Z"></path><path d="M14 6v12" stroke-dasharray="2 2"></path></svg>
             </span>
@@ -127,9 +126,9 @@
               <span class="quick-link__label">Visit the shop</span>
               <span class="quick-link__desc">Spend your tickets on prizes</span>
             </span>
-          <% end %>
+          </span>
 
-          <%= link_to "https://hackclub.slack.com", class: "quick-link", target: "_blank", rel: "noopener noreferrer" do %>
+          <%= link_to "https://hackclub.enterprise.slack.com/archives/C0CN4M9GJEN", class: "quick-link", target: "_blank", rel: "noopener noreferrer" do %>
             <span class="quick-link__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </span>
