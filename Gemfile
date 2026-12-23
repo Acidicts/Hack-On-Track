@@ -79,3 +79,4 @@ gem "bcrypt", "~> 3.1"
 gem "simplecov", "~> 1.3", group: :test
 
 gem "active_storage_validations", "~> 4.1"
+gem "aws-sdk-s3", require: false

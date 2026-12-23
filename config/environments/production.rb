@@ -54,8 +54,8 @@ Rails.application.configure do
      namespace: ENV.fetch("REDIS_NAMESPACE", "hack_on_track")
     }
 
-  # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = :local
+  # Store uploaded files in a Cloudflare R2 bucket (see config/storage.yml for options).
+  config.active_storage.service = :r2
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).

@@ -21,6 +21,10 @@ Copy `.env.example` to `.env` and fill it in.
 | `RUNNING`                 | `true` or `false`. Sign-in only works when `true` | Yes      |
 | `SLACK_BOT_OAUTH_TOKEN`   | Slack bot OAuth token (profile pictures)          | Yes      |
 | `MISSION_CONTROL_HTTP_BASIC_AUTH_USER` / `_PASSWORD` | Basic auth for the jobs dashboard | No |
+| `R2_ACCOUNT_ID` | Cloudflare account ID (for the R2 S3 endpoint) | Yes in production |
+| `R2_ACCESS_KEY_ID` | R2 API token access key ID (Object Read & Write) | Yes in production |
+| `R2_SECRET_ACCESS_KEY` | R2 API token secret | Yes in production |
+| `R2_BUCKET` | R2 bucket name | Yes in production |
 | `PORT`                    | Server port, defaults to `3000`                   | No       |
 | `RAILS_LOG_LEVEL`         | Production log level, defaults to `info`          | No       |
 
@@ -52,6 +56,8 @@ To start the server again later, run `bin/dev`.
 The app is built to deploy with Railpack (see `railpack.json`). Provide
 PostgreSQL and Redis, set the environment variables above, set
 `RAILS_ENV=production`, and run `bin/rails db:prepare` before the first start.
+Production also requires the four `R2_*` variables so screenshots are stored in
+Cloudflare R2 instead of the container disk.
 
 
 ## Credits
