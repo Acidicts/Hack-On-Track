@@ -43,7 +43,7 @@ class ApplicationController < ActionController::Base
       return
     end
 
-    if current_user&.hackatime_token.present? && current_user&.token_expires_at < Time.current
+    if current_user&.hackatime_token.present? && current_user&.token_expires_at.present? && current_user.token_expires_at < Time.current
       current_user.update!(hackatime_token: nil)
     end
 
