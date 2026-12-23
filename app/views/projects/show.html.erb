@@ -17,7 +17,7 @@
                 <span class="progress-pill ship-header__review-status-pill-<%= status.gsub(" ", "-") %>"><%= status.humanize %></span>
             </h1>
 
-            <h3><%= image_tag @project.user.slack_pfp_url, class: "project-meta__pfp" %><span class="project__creator-by-span">By</span> <strong><%= @project.user.name %></strong></h3>
+            <h3><% if (pfp_url = @project.user.slack_pfp_url).present? %><%= image_tag pfp_url, class: "project-meta__pfp" %><% end %><span class="project__creator-by-span">By</span> <strong><%= @project.user.name %></strong></h3>
             <p><%= @project.description %></p>
 
             <% if !@project.ai_declaration.blank? %>
