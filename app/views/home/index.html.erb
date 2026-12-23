@@ -25,7 +25,7 @@
           <%= link_to "Dashboard", dashboard_path, class: "btn btn-primary btn-login" %>
         <% else %>
           <% if ENV["RUNNING"] == "true" %>
-            <%= button_to "Get Started", hack_club_auth_path(redirect_path: dashboard_path), method: :post, class: "btn btn-primary btn-login" %>
+            <%= button_to "Get Started", hack_club_auth_path(redirect_path: dashboard_path), method: :post, class: "btn btn-primary btn-login", data: { turbo: false } %>
           <% else %>
             <%= link_to "RSVP", "https://rsvp.hackclub.community/hack-on-track", class: "btn btn-primary btn-login" %>
           <% end %>
