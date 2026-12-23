@@ -4,5 +4,5 @@
   <h2>Set up Hackatime</h2>
   <p>Connect your Hackatime account so we can track your coding time.</p>
 
-  <%= button_to "Connect Hackatime", hackatime_auth_path, method: :post, class: "btn btn-primary", data: { turbo: false } %>
+  <%= button_to "Connect Hackatime", hackatime_auth_path, method: :post, class: "btn btn-primary", form: { data: { turbo: false } } %>
 </div>
