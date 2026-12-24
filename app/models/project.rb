@@ -39,7 +39,6 @@ class Project < ApplicationRecord
   validate :playable_url_must_be_http
 
   validates :screenshot,
-            attached: true,
             content_type: [ "image/png", "image/jpeg", "image/webp", "image/gif" ],
             size: { less_than: 10.megabytes }
 

@@ -13,7 +13,6 @@ r2:
   region: <%= ENV["R2_DEFAULT_REGION"] %>
   bucket: <%= ENV["R2_BUCKET"] %>
   endpoint: <%= ENV["R2_ENDPOINT_URL_S3"] %>
-  
   force_path_style: true
   # R2 implements MD5 but not the CRC32 checksums newer SDKs volunteer by
   # default, which would fail every multipart upload with NotImplemented.
