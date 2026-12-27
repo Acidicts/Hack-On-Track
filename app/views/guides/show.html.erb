@@ -5,7 +5,11 @@
 <% section_parts = sections.each_with_index.map { |section, index| [ section, index, *render_guide_section(section, index) ] } %>
 <% total_steps = section_parts.sum { |_section, _index, _body, outline| outline.size } %>
 
-<div class="guide-page" data-controller="guide-chapter">
+<div class="guide-page"
+     data-controller="guide-chapter"
+     data-guide-chapter-progress-url-value="<%= progress_guide_path(@guide_name) %>"
+     data-guide-chapter-saved-chapter-value="<%= @resume_chapter_index %>"
+     data-guide-chapter-saved-step-value="<%= @resume_step_anchor %>">
   <header class="guide-hero">
     <div class="guide-hero__main">
       <nav class="guide-crumb" aria-label="Breadcrumb">
@@ -37,7 +41,6 @@
   </header>
 
   <nav class="guide-chapters" aria-label="Guide chapters">
-    <span class="guide-chapters__label">Chapters</span>
     <div class="guide-chapter-tags">
       <% sections.each_with_index do |section, index| %>
         <a href="#<%= guide_chapter_anchor(section, index) %>"
@@ -46,7 +49,7 @@
            data-guide-chapter-target="tab"
            data-guide-chapter-index-param="<%= index %>"
            data-action="click->guide-chapter#select keydown->guide-chapter#keydown"
-           <% if index.zero? %>aria-current="true"<% end %>>
+           <% if index == @resume_chapter_index %>aria-current="true"<% end %>>
           <span class="guide-chapter-tag__num"><%= guide_chapter_number(index) %></span>
           <span class="guide-chapter-tag__name"><%= section.name %></span>
         </a>
@@ -59,16 +62,13 @@
       <% next_section = sections[index + 1] %>
 
       <section id="<%= guide_chapter_anchor(section, index) %>"
-               class="guide-chapter-panel<%= " guide-chapter-panel--solo" if outline.empty? %><%= " is-active" if index.zero? %>"
+               class="guide-chapter-panel<%= " guide-chapter-panel--solo" if outline.empty? %><%= " is-active" if index == @resume_chapter_index %>"
                aria-labelledby="guide-chapter-tab-<%= index %>"
                data-guide-chapter-target="panel">
         <div class="guide-chapter-panel__main">
           <header class="guide-chapter-head">
             <p class="guide-chapter-eyebrow">
               Chapter <%= guide_chapter_number(index) %>
-              <% unless outline.empty? %>
-                · <%= pluralize(outline.size, "step") %>
-              <% end %>
             </p>
             <h2><%= section.name %></h2>
           </header>
@@ -108,15 +108,13 @@
               <% outline.each_with_index do |heading, heading_index| %>
                 <li>
                   <a href="#<%= heading[:anchor] %>"
-                     class="guide-outline__link<%= " guide-outline__link--nested" if heading[:level] == 2 %>">
-                    <span class="guide-outline__index" aria-hidden="true"><%= heading_index + 1 %></span>
+                     class="guide-outline__link">
+                    <span class="guide-outline__index" aria-hidden="true"><%= heading[:number] %></span>
                     <span class="guide-outline__label"><%= heading[:title] %></span>
                   </a>
                 </li>
               <% end %>
             </ol>
-
-            <p class="guide-chapter-aside__note">Pick a step to jump straight to it.</p>
           </aside>
         <% end %>
       </section>

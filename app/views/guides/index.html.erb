@@ -1,8 +1,15 @@
-<% if @guides.any? %>
-    <h1>Guides</h1>
-    <% @guides.each do |guide| %>
+<%= stylesheet_link_tag "pages/guides/index" %>
+
+<div class="guides-index">
+  <h1 class="guides-index__title">Guides</h1>
+
+  <% if @guides.any? %>
+    <div class="guides-index__list">
+      <% @guides.each do |guide| %>
         <%= render "guides/guide", guide: guide %>
-    <% end %>
-<% else %>
-    <h1>No Guides are made yet</h1>
-<% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="guides-index__empty">No guides are published yet.</p>
+  <% end %>
+</div>

@@ -8,10 +8,12 @@ RSpec.describe Guide do
 
         Intro copy.
 
-        #-- Setup --#
+        ## Setup
+
         First body.
 
-        #-- Routes & controllers --#
+        ## Routes & controllers
+
         Second body.
       MARKDOWN
 
@@ -23,7 +25,7 @@ RSpec.describe Guide do
     end
 
     it "accepts surrounding whitespace and Windows line endings on markers" do
-      guide = described_class.new("Intro\r\n#-- Setup \t--#\r\nBody\r\n")
+      guide = described_class.new("Intro\r\n## Setup \t\r\nBody\r\n")
 
       expect(guide.sections.first.name).to eq("Setup")
       expect(guide.sections.first.body).to eq("Body")
@@ -32,8 +34,9 @@ RSpec.describe Guide do
 
   describe ".find" do
     it "loads an allowlisted guide from app/assets/guides" do
-      guide = described_class.find("getting_started")
+      guide = described_class.find("blog")
 
+      expect(guide.name).to eq("blog")
       expect(guide.sections.map(&:name)).to eq([
                                                  "Setup",
         "Routes & controllers",
@@ -41,10 +44,11 @@ RSpec.describe Guide do
         "Models & database",
         "Ship it"
                                                ])
+      expect(guide.step_count).to eq(14)
     end
 
     it "raises NotFound for a guide outside the allowlist" do
-      expect { described_class.find("../getting_started") }.to raise_error(Guide::NotFound)
+      expect { described_class.find("../blog") }.to raise_error(Guide::NotFound)
     end
   end
 end

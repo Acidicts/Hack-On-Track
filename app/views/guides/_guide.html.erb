@@ -1,1 +1,46 @@
-<%= link_to guide.humanize, guide_path(guide) %>
+<% guide_title = guide_page_title(guide, guide.name) %>
+<% summary = guide_summary(guide) %>
+<% chapter_count = guide.sections.size %>
+<% step_count = guide.step_count %>
+
+<article class="guide-card<%= " guide-card--solo" if chapter_count.zero? %>">
+  <div class="guide-card__main">
+    <p class="guide-card__meta">
+      <span><b class="num"><%= chapter_count %></b> <%= "chapter".pluralize(chapter_count) %></span>
+      <span aria-hidden="true">·</span>
+      <span><b class="num"><%= step_count %></b> <%= "step".pluralize(step_count) %></span>
+    </p>
+
+    <h2 class="guide-card__title">
+      <%= link_to guide_title, guide_path(guide.name) %>
+    </h2>
+
+    <% if summary.present? %>
+      <p class="guide-card__summary"><%= summary %></p>
+    <% end %>
+
+    <%= link_to guide_path(guide.name), class: "btn btn-primary guide-card__cta" do %>
+      <span>Start the guide</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"></path>
+        <path d="m13 6 6 6-6 6"></path>
+      </svg>
+    <% end %>
+  </div>
+
+  <% if chapter_count.positive? %>
+    <div class="guide-card__chapters-wrap">
+      <p class="guide-card__chapters-title">Chapters</p>
+      <ol class="guide-card__chapters">
+        <% guide.sections.each_with_index do |section, index| %>
+          <li>
+            <%= link_to guide_path(guide.name, anchor: guide_chapter_anchor(section, index)) do %>
+              <span class="guide-card__chapter-num" aria-hidden="true"><%= guide_chapter_number(index) %></span>
+              <span class="guide-card__chapter-name"><%= section.name %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+  <% end %>
+</article>

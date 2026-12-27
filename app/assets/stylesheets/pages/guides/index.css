@@ -1,0 +1,209 @@
+/* Guides index, built on the shared Hack On Track space theme. */
+
+.guides-index {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.guides-index__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--text);
+}
+
+.guides-index__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.guides-index__empty {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* Guide card */
+
+.guide-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 0.85fr);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background-color: var(--surface-card);
+}
+
+.guide-card--solo {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.guide-card__main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    min-width: 0;
+    padding: clamp(1.15rem, 2.4vw, 1.85rem);
+}
+
+.guide-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.55rem;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.guide-card__meta b {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--text);
+}
+
+.guide-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+    font-weight: 400;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+.guide-card__title a {
+    color: var(--text);
+    text-decoration: none;
+    text-underline-offset: 4px;
+    transition: color 0.15s ease-out;
+}
+
+.guide-card__title a:hover {
+    color: var(--orbit-pink-soft);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+.guide-card__summary {
+    margin: 0;
+    max-width: 58ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    text-wrap: pretty;
+}
+
+.guide-card__cta {
+    margin-top: 0.35rem;
+    padding: 0 1.05rem;
+    font-size: 1rem;
+}
+
+.guide-card__chapters-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: clamp(1.15rem, 2.4vw, 1.6rem);
+    border-left: 1px solid var(--hairline);
+}
+
+.guide-card__chapters-title {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.guide-card__chapters {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-card__chapters li {
+    border-bottom: 1px solid var(--hairline);
+}
+
+.guide-card__chapters li:last-child {
+    border-bottom: 0;
+}
+
+.guide-card__chapters a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    padding: 0.4rem 0.45rem;
+    border-radius: 0.5rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color 0.15s ease-out;
+}
+
+.guide-card__chapters a:hover {
+    background-color: rgb(255 255 255 / 0.08);
+}
+
+.guide-card__chapter-num {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.guide-card__chapter-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+
+@media (max-width: 800px) {
+    .guide-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .guide-card__chapters-wrap {
+        border-top: 1px solid var(--hairline);
+        border-left: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .guide-card {
+        border-radius: 0.75rem;
+    }
+
+    .guide-card__main,
+    .guide-card__chapters-wrap {
+        padding: 1rem;
+    }
+
+    .guide-card__title {
+        font-size: clamp(1.6rem, 8vw, 2rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guide-card__title a,
+    .guide-card__chapters a {
+        transition: none;
+    }
+}

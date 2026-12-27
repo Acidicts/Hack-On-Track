@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_175657) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_220055) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -70,6 +70,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_175657) do
     t.bigint "ship_id"
     t.index ["project_id"], name: "index_devlogs_on_project_id"
     t.index ["ship_id"], name: "index_devlogs_on_ship_id"
+  end
+
+  create_table "guide_progresses", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "guide_name", null: false
+    t.integer "chapter_index", default: 0, null: false
+    t.string "step_anchor"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "guide_name"], name: "index_guide_progresses_on_user_id_and_guide_name", unique: true
   end
 
   create_table "guides", force: :cascade do |t|
@@ -145,6 +155,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_175657) do
   add_foreign_key "balance_events", "users"
   add_foreign_key "devlogs", "projects"
   add_foreign_key "devlogs", "ships"
+  add_foreign_key "guide_progresses", "users"
   add_foreign_key "hackatime_projects", "users"
   add_foreign_key "project_hackatime_projects", "hackatime_projects"
   add_foreign_key "project_hackatime_projects", "projects"

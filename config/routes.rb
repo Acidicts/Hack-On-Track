@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   resources :devlogs, only: %i[create update destroy]
-  resources :guides, only: %i[index show]
+  resources :guides, only: %i[index show] do
+    patch :progress, on: :member
+  end
   resources :projects, only: %i[index show new create edit update destroy] do
     post :ship, on: :member
     get  :new_ship, on: :member

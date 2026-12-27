@@ -11,6 +11,11 @@ module GuideHelper
     markdown(text)
   end
 
+  def guide_summary(guide)
+    fragment = Nokogiri::HTML::DocumentFragment.parse(render_guide_intro(guide))
+    fragment.at_css("p")&.text.to_s.strip
+  end
+
   def guide_chapter_anchor(section, index)
     "chapter-#{index + 1}-#{section.name.parameterize}"
   end
@@ -23,14 +28,34 @@ module GuideHelper
     fragment = Nokogiri::HTML::DocumentFragment.parse(markdown(section.body))
 
     outline = fragment.css("h2, h3").each_with_index.map do |heading, heading_index|
-      slug = heading.text.parameterize.presence || "section"
+      title = heading.text.strip
+      step_number = title[/\AStep\s+(\d+)\s*·\s*/, 1]
+      label = step_number ? title.sub(/\AStep\s+\d+\s*·\s*/, "") : title
+      slug = title.parameterize.presence || "section"
       anchor = "#{guide_chapter_anchor(section, index)}-#{slug}-#{heading_index + 1}"
       heading["id"] = anchor
       {
         level: heading.name == "h3" ? 2 : 1,
-        title: heading.text,
+        title: label,
+        number: step_number ? step_number.to_i : heading_index + 1,
         anchor: anchor
       }
+    end
+
+    first = fragment.element_children.first
+    if first&.name == "p" && first.children.length == 1 && first.element_children.first&.name == "em"
+      first["class"] = "guide-chapter-status"
+    end
+
+    fragment.css("input[type='checkbox']").each do |checkbox|
+      item = checkbox.parent
+      item["class"] = [ item["class"], "guide-task" ].compact.join(" ")
+      list = item.parent
+      if list&.name == "ul" && !list["class"].to_s.split.include?("guide-tasklist")
+        list["class"] = [ list["class"], "guide-tasklist" ].compact.join(" ")
+      end
+      label = item.text.strip
+      checkbox["aria-label"] = label if label.present?
     end
 
     fragment.css("pre > code").each do |code|
@@ -42,6 +67,6 @@ module GuideHelper
   end
 
   def markdown(text)
-    Commonmarker.to_html(text.to_s).html_safe
+    Commonmarker.to_html(text.to_s, options: { extension: { tasklist: true } }).html_safe
   end
 end

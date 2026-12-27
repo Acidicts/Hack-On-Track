@@ -7,7 +7,7 @@ RSpec.describe GuideHelper, type: :helper do
 
       Take an idea from an empty folder to a running app.
 
-      #-- Setup --#
+      ## Setup
       Body.
     MARKDOWN
   end
@@ -33,6 +33,12 @@ RSpec.describe GuideHelper, type: :helper do
     end
   end
 
+  describe "#guide_summary" do
+    it "returns the first intro paragraph as plain text" do
+      expect(helper.guide_summary(guide)).to eq("Take an idea from an empty folder to a running app.")
+    end
+  end
+
   describe "#render_guide_section" do
     let(:section) do
       Guide::Section.new("Routes & controllers", <<~MARKDOWN)
@@ -53,7 +59,8 @@ RSpec.describe GuideHelper, type: :helper do
     it "renders section markdown with heading anchors and an outline" do
       html, outline = helper.render_guide_section(section, 1)
 
-      expect(outline.map { |heading| heading[:title] }).to eq([ "Step 4 · Add a route", "Deep dive" ])
+      expect(outline.map { |heading| heading[:title] }).to eq([ "Add a route", "Deep dive" ])
+      expect(outline.map { |heading| heading[:number] }).to eq([ 4, 2 ])
       expect(outline.map { |heading| heading[:level] }).to eq([ 2, 1 ])
       expect(outline.first[:anchor]).to eq("chapter-2-routes-controllers-step-4-add-a-route-1")
       expect(html).to include(%(id="#{outline.first[:anchor]}"))

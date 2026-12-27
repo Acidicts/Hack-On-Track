@@ -31,6 +31,7 @@ class User < ApplicationRecord
 
   has_many :activities,         dependent: :destroy
   has_many :balance_events,     dependent: :destroy
+  has_many :guide_progresses,   dependent: :destroy
 
   attribute :hackatime_token, :string
 

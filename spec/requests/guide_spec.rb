@@ -12,18 +12,23 @@ RSpec.describe "Guides", type: :request do
       get guides_path
 
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("Getting started")
-      expect(response.body).to include(guide_path("getting_started"))
+      expect(response.body).to include("Build your first Rails app")
+      expect(response.body).to include("Take an idea from an empty folder to a running app")
+      expect(response.body).to include("5")
+      expect(response.body).to include("14")
+      expect(response.body).to include("Start the guide")
+      expect(response.body).to include(guide_path("blog"))
+      expect(response.body).to include("#chapter-1-setup")
     end
   end
 
   describe "GET /guides/:id" do
     it "renders the guide with chapter tags built from its markdown sections" do
-      get guide_path("getting_started")
+      get guide_path("blog")
 
       expect(response).to have_http_status(:success)
       expect(response.body).to include("Build your first Rails app")
-      expect(response.body).to include("Chapters")
+      expect(response.body).to include("Guide chapters")
       expect(response.body).to include("chapter-1-setup")
       expect(response.body).to include("Routes &amp; controllers")
       expect(response.body).to include("Ship it")
@@ -35,7 +40,7 @@ RSpec.describe "Guides", type: :request do
     it "redirects visitors who are not signed in" do
       allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(nil)
 
-      get guide_path("getting_started")
+      get guide_path("blog")
 
       expect(response).to redirect_to(home_path)
       expect(flash[:alert]).to eq("Please sign in first.")
