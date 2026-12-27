@@ -71,7 +71,7 @@
 
 .ship-form__rail {
     border-left: 1px solid var(--hairline);
-    background-color: rgb(59 7 16 / 0.18);
+    background-color: rgb(5 7 27 / 0.24);
 }
 
 .ship-form__section {
@@ -209,7 +209,7 @@
 .ship-form__actions {
     padding: 1.25rem 1.5rem;
     border-top: 1px solid var(--hairline);
-    background-color: rgb(59 7 16 / 0.18);
+    background-color: rgb(5 7 27 / 0.24);
 }
 
 .ship-form__actions .btn {

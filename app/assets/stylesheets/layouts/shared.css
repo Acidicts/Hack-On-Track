@@ -16,7 +16,7 @@
     box-sizing: border-box;
 }
 
-:root { color-scheme: only light; }
+:root { color-scheme: dark; }
 
 body {
     margin: 0;
@@ -40,29 +40,31 @@ canvas {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 2px solid #7a4e2d;
-  border-radius: 8px;
+  background: rgb(20 28 74 / 0.94);
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
   font-family: "MatchaSquishy", sans-serif;
   font-size: 16px;
+  color: var(--text);
+  box-shadow: var(--shadow);
 }
 
 .auth-user {
-  color: #3b2a1a;
+  color: var(--text);
 }
 
 .auth-btn {
-  background: #7a4e2d;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: 2px solid var(--garnet);
+  border-radius: 999px;
   padding: 8px 14px;
   font: inherit;
   cursor: pointer;
 }
 
 .auth-btn:hover {
-  background: #5f3b20;
+  background: var(--button-hover);
 }
 
 .auth-bar form {
@@ -87,15 +89,15 @@ canvas {
 }
 
 .flash-notice {
-  background: #e8f5e9;
-  color: #1b5e20;
-  border: 2px solid #66bb6a;
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 2px solid var(--moon-lime);
 }
 
 .flash-alert {
-  background: #ffebee;
-  color: #b71c1c;
-  border: 2px solid #ef5350;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 2px solid var(--ruby);
 }
 
 /* Footer links */

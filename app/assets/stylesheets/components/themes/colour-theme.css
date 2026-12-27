@@ -1,85 +1,104 @@
-/* Back On Track theme
-    Cheer claude */
+/* Hack On Track space theme
+   Colours drawn from the Hack On Track banner: deep navy and purple space,
+   red lettering, orange planet, lime moon, and pink orbit highlights. */
 
 :root {
+  color-scheme: dark;
+
   /* brand */
-  --ruby: #A80F1F;
-  --garnet: #3B0710;
-  --rail-silver: #C7CBD1;
+  --ruby: #D92739;
+  --garnet: #3B0D1E;
+  --rail-silver: #C7CDE6;
   --white: #FFFFFF;
 
+  /* space palette */
+  --space-950: #05071B;
+  --space-900: #080C26;
+  --space-800: #0B1234;
+  --space-700: #111A47;
+  --space-600: #1A2459;
+  --nebula-purple: #2E1A5C;
+  --nebula-deep: #1B1140;
+  --planet-orange: #EE6A2B;
+  --planet-orange-light: #FF9A4D;
+  --planet-orange-dark: #A63C15;
+  --moon-lime: #86D45C;
+  --moon-lime-dark: #2E8A3D;
+  --orbit-pink: #FF7B8F;
+  --orbit-pink-soft: #FFB3BF;
+  --star-white: #F6F8FF;
+
   /* surfaces */
-  --surface-page: #A80F1F;
-  --surface-card: #8A0C19;
-  --surface-raised: #BB1C2E;
-  --surface-sunken: #6E0914;
-  --surface-footer: #3B0710;
+  --surface-page: #0B1234;
+  --surface-card: #141C4A;
+  --surface-raised: #1D2760;
+  --surface-sunken: #0A1030;
+  --surface-footer: #070B22;
   --footer-text: #FFFFFF; /* use for text and links in the footer */
-  --overlay: rgb(20 2 5 / 0.65);
+  --overlay: rgb(5 7 27 / 0.72);
 
   /* text */
-  --text: #FFFFFF;
-  --text-muted: #F6D5D9;
+  --text: #F6F8FF;
+  --text-muted: #B9C3EE;
 
   /* borders */
-  --border: rgb(255 255 255 / 0.25);
-  --border-strong: #E8B4BA;
+  --border: rgb(160 178 255 / 0.24);
+  --border-strong: #8E9CE8;
 
   /* primary button */
-  --button-bg: #FFFFFF;
-  --button-text: #A80F1F;
-  --button-hover: #FBE9EB;
-  --button-active: #F6D5D9;
+  --button-bg: #E12D3D;
+  --button-text: #FFFFFF;
+  --button-hover: #F24454;
+  --button-active: #C41F2E;
 
   /* secondary button */
   --button-2-bg: transparent;
-  --button-2-text: #FFFFFF;
-  --button-2-border: #FFFFFF;
-  --button-2-hover: #8A0C19;
+  --button-2-text: #F6F8FF;
+  --button-2-border: #B9C3EE;
+  --button-2-hover: rgb(255 123 143 / 0.16);
 
   /* disabled */
-  --disabled-bg: #8A0C19;
-  --disabled-text: #D9A0A7;
+  --disabled-bg: #1A2459;
+  --disabled-text: #7F8ABD;
 
   /* links and focus */
-  --link: #FFFFFF;
-  --link-hover: #F6D5D9;
-  --focus-ring: #FFFFFF;
+  --link: #FF8A9A;
+  --link-hover: #FFC1C9;
+  --focus-ring: #FF8A9A;
 
   /* selection and shadow */
-  --selection-bg: #FFFFFF;
-  --selection-text: #3B0710;
-  --shadow: 0 4px 14px rgb(20 2 5 / 0.3);
+  --selection-bg: #FF7B8F;
+  --selection-text: #080C26;
+  --shadow: 0 4px 14px rgb(2 4 16 / 0.45);
 
-  /* track */
-  --track-rail: #C7CBD1;
-  --track-sleeper: #3B0710;
+  /* track (used for active rails, accents, and dividers) */
+  --track-rail: #FF7B8F;
+  --track-sleeper: #111A47;
 
   /* status: each pair is self-contained, so it works in both themes */
-  --success-bg: #E5F4EA;
-  --success-text: #17592F;
-  --warning-bg: #FFF2CC;
-  --warning-text: #6B4500;
-  --error-bg: #FDE7E7;
+  --success-bg: #E4F7D9;
+  --success-text: #1E6116;
+  --warning-bg: #FFE7D6;
+  --warning-text: #7A3208;
+  --error-bg: #FDE3E5;
   --error-text: #8C1010;
-  --info-bg: #E6EFFA;
-  --info-text: #17467F;
+  --info-bg: #DFEAFF;
+  --info-text: #1B3B8A;
 
   /* workflow status: same self-contained bg/text pairs */
-  --pending-bg: #FFEDD5;            /* orange */
-  --pending-text: #8A3B00;
+  --pending-bg: #FFE7D6;            /* orange */
+  --pending-text: #7A3208;
   --approved-bg: var(--success-bg); /* green */
   --approved-text: var(--success-text);
   --rejected-bg: var(--error-bg);   /* red */
   --rejected-text: var(--error-text);
-  --awaiting-bg: #F0E8FB;           /* purple */
-  --awaiting-text: #5B2A9D;
+  --awaiting-bg: #EAE1FF;           /* purple */
+  --awaiting-text: #4B2AA3;
 
   /* Quaternary Button */
-    /* quaternary button */
   --button-4-bg: var(--surface-sunken);
   --button-4-text: var(--text);
-  --button-4-border: rgb(255 255 255 / 0.45);
+  --button-4-border: rgb(160 178 255 / 0.35);
   --button-4-hover: var(--surface-card);
   --button-4-hover-border: var(--border-strong);
   --button-4-active: var(--surface-footer);

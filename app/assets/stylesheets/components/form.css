@@ -230,7 +230,7 @@
     border-radius: 0.75rem;
     border: 1px solid var(--border-strong);
     background-color: var(--surface-raised);
-    box-shadow: 0 10px 24px rgb(20 2 5 / 0.22);
+    box-shadow: 0 10px 24px rgb(2 4 16 / 0.35);
 }
 
 .hackatime-select__dropdown.is-open {
@@ -312,14 +312,14 @@
     padding: 1rem;
     border: 1px dashed var(--border-strong);
     border-radius: 0.9rem;
-    background-color: rgb(59 7 16 / 0.18);
+    background-color: rgb(5 7 27 / 0.22);
     cursor: pointer;
     transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 .screenshot-input:hover {
     border-color: var(--white);
-    background-color: rgb(59 7 16 / 0.28);
+    background-color: rgb(5 7 27 / 0.34);
 }
 
 .screenshot-input:focus-visible {

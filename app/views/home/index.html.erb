@@ -4,151 +4,177 @@
     <%= image_tag "https://assets.hackclub.com/flag-orpheus-top.svg", alt: "Hack Club flag" %>
 <% end %>
 
-<section class="view_height-100">
-    <div class="home-title">
-        Hack On Track
-    </div>
+<section class="hero" aria-labelledby="hero-title">
+    <%= image_tag "doodles.svg", alt: "", class: "hero__sky", width: 2541, height: 1852 %>
 
-    <svg class="track" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <defs>
-            <!-- start 2/3 down the left, curve up to (3/5 across, 2/5 from top), then inflect and run off the right edge -->
-            <path id="curve" d="M 0 66.667 C 20 66.667 40 40 60 40 C 80 40 100 30 120 15" vector-effect="non-scaling-stroke" />
-        </defs>
+    <%= image_tag "green-planet.svg", alt: "", class: "hero__moon", width: 696, height: 670 %>
 
-        <use href="#curve" stroke="#7a4e2d" stroke-width="48" stroke-dasharray="12 20" vector-effect="non-scaling-stroke" />
-        <use href="#curve" y="-1.8" stroke="var(--rail-silver)" stroke-width="4" vector-effect="non-scaling-stroke" />
-        <use href="#curve" y="1.8" stroke="var(--rail-silver)" stroke-width="4" vector-effect="non-scaling-stroke" />
-    </svg>
+    <div class="hero__inner">
+        <div class="hero__art">
+            <%= image_tag "red-planet-cat.svg", alt: "", class: "hero__art-image", width: 776, height: 1376 %>
+        </div>
 
-    <div class="start-btn">
-        <% if logged_in? %>
-          <%= link_to "Dashboard", dashboard_path, class: "btn btn-primary btn-login" %>
-        <% else %>
-          <% if ENV["RUNNING"] == "true" %>
-            <%= button_to "Get Started", hack_club_auth_path(redirect_path: dashboard_path), method: :post, class: "btn btn-primary btn-login", form: { data: { turbo: false } } %>
-          <% else %>
-            <%= link_to "RSVP", "https://rsvp.hackclub.community/hack-on-track", class: "btn btn-primary btn-login" %>
-          <% end %>
-        <% end %>
-        <p class="start-btn__sponsor">Sponsored by @Rudy</p>
-    </div>
+        <div class="hero__stage">
+            <p class="hero__eyebrow">A Hack Club YSWS · Learn Ruby on Rails</p>
 
-    <div class="home-about">
-        <p>
-            Make Ruby On Rails projects
-        </p>
-        <p>
-            Get Prizes
-        </p>
+            <h1 id="hero-title" class="hero__title">
+                <%= image_tag "title.svg", alt: "Hack on Track", class: "hero__title-art", width: 1572, height: 868 %>
+            </h1>
+
+            <p class="hero__lede">
+                Make Ruby on Rails projects, log your time, ship for review, and trade your tickets for prizes. Everything from first commit to lift-off.
+            </p>
+
+            <div class="hero__actions">
+                <% if logged_in? %>
+                  <%= link_to "Dashboard", dashboard_path, class: "btn btn-primary btn-login" %>
+                <% else %>
+                  <% if ENV["RUNNING"] == "true" %>
+                    <%= button_to "Get Started", hack_club_auth_path(redirect_path: dashboard_path), method: :post, class: "btn btn-primary btn-login", form: { data: { turbo: false } } %>
+                  <% else %>
+                    <%= link_to "RSVP", "https://rsvp.hackclub.community/hack-on-track", class: "btn btn-primary btn-login" %>
+                  <% end %>
+                <% end %>
+                <%= link_to "See the flight path", "#flight-path", class: "btn btn-secondary btn-login" %>
+            </div>
+
+            <p class="start-btn__sponsor">Sponsored by @Rudy</p>
+        </div>
     </div>
 </section>
 
-<section class="view_height-100 stops-progress">
-  <svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50 L1440,100 L0,100 Z"/>
-  </svg>
-  <ol class="route">
-    <li class="stop current">
-      <div class="sign"><small>Stop 1</small><h2>Open The Guide</h2><p>Open the guide and start learning</p></div>
-    </li>
-    <li class="stop">
-      <div class="sign"><small>Stop 2</small><h2>Set up Rails</h2><p>Follow the guide to make a basic rails app</p></div>
-    </li>
-    <li class="stop">
-      <div class="sign"><small>Stop 3</small><h2>Build your webapp</h2><p>Expand on your project and make it yours</p></div>
-    </li>
-    <li class="stop">
-      <div class="sign"><small>Stop 4</small><h2>Ship it</h2><p>Submit it for me to review and award <strong>Tickets</strong></p></div>
-    </li>
-    <li class="stop">
-      <div class="sign"><small>Stop 5</small><h2>Redeem your prize</h2><p>Exchange those miles for cool prizes</p></div>
-    </li>
-  </ol>
+<section id="flight-path" class="flight-path">
+    <header class="section-head">
+        <p class="section-eyebrow">The flight path</p>
+        <h2 class="section-title">Five stops to launch your first app</h2>
+        <p class="section-lede">Follow the route from your first Rails command to prizes from the shop.</p>
+    </header>
+
+    <ol class="route">
+        <li class="stop current">
+            <div class="sign"><small>Stop 1</small><h3>Open The Guide</h3><p>Open the guide and start learning</p></div>
+        </li>
+        <li class="stop">
+            <div class="sign"><small>Stop 2</small><h3>Set up Rails</h3><p>Follow the guide to make a basic rails app</p></div>
+        </li>
+        <li class="stop">
+            <div class="sign"><small>Stop 3</small><h3>Build your webapp</h3><p>Expand on your project and make it yours</p></div>
+        </li>
+        <li class="stop">
+            <div class="sign"><small>Stop 4</small><h3>Ship it</h3><p>Submit it for me to review and award <strong>Tickets</strong></p></div>
+        </li>
+        <li class="stop">
+            <div class="sign"><small>Stop 5</small><h3>Redeem your prize</h3><p>Exchange those miles for cool prizes</p></div>
+        </li>
+    </ol>
 </section>
 
-<section class="faq-section">
-  <svg class="wave-2 wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,50 C240,100 480,0 720,50 C960,100 1200,0 1440,50 L1440,100 L0,100 Z"/>
-  </svg>
-  <div class="faq-questions">
-    <details class="faq-question">
-      <summary class="faq-question-text">Who can join?</summary>
-      <div class="faq-answer">
-        <p class="faq-answer-text">Any teen 13 - 18 (inclusive), join hackclub <button type="button" class="hackclub-join-btn" data-hackclub-join>HERE</button></p>
-      </div>
-    </details>
-    <details class="faq-question">
-      <summary class="faq-question-text">What is Hack Club?</summary>
-      <div class="faq-answer">
-        <p class="faq-answer-text">Hack Club is the world's largest nonprofit movement of teenagers making cool projects.</p>
-      </div>
-    </details>
-    <details class="faq-question">
-      <summary class="faq-question-text">Is this Free?</summary>
-      <div class="faq-answer">
-        <p class="faq-answer-text">Yes! HackClub programs are all free to participate in!</p>
-      </div>
-    </details>
-    <details class="faq-question">
-      <summary class="faq-question-text">What if I have never coded in ruby and/or with ruby on rails?</summary>
-      <div class="faq-answer">
-        <p class="faq-answer-text">Now is the time to learn, as this ysws will be tailored to helping begginers learn and make ruby on rails apps from scratch!</p>
-      </div>
-    </details>
-    <details class="faq-question">
-      <summary class="faq-question-text">What is Ruby On Rails?</summary>
-      <div class="faq-answer">
-        <p class="faq-answer-text">Ruby on Rails is a full stack web app frame work, full-stack means: it has both Frontend and Backend managed by it. Ruby on Rails has been used by many companies such as github and spotify; and is used by many hackclub programs such as flavortown and stardance!</p>
-      </div>
-    </details>
-  </div>
-  <%= javascript_tag nonce: true do %>
-    document.querySelectorAll(".faq-question").forEach((details) => {
-      const summary = details.querySelector("summary");
-      const answer = details.querySelector(".faq-answer");
-      if (!summary || !answer) return;
+<section id="faq" class="faq-section">
+    <header class="section-head section-head--center">
+        <p class="section-eyebrow">Ground control</p>
+        <h2 class="section-title">Questions before lift-off?</h2>
+    </header>
 
-      summary.addEventListener("click", (event) => {
-        event.preventDefault();
+    <div class="faq-questions">
+        <details class="faq-question">
+            <summary class="faq-question-text">Who can join?</summary>
+            <div class="faq-answer">
+                <p class="faq-answer-text">Any teen 13 - 18 (inclusive), join hackclub <button type="button" class="hackclub-join-btn" data-hackclub-join>HERE</button></p>
+            </div>
+        </details>
+        <details class="faq-question">
+            <summary class="faq-question-text">What is Hack Club?</summary>
+            <div class="faq-answer">
+                <p class="faq-answer-text">Hack Club is the world's largest nonprofit movement of teenagers making cool projects.</p>
+            </div>
+        </details>
+        <details class="faq-question">
+            <summary class="faq-question-text">Is this Free?</summary>
+            <div class="faq-answer">
+                <p class="faq-answer-text">Yes! HackClub programs are all free to participate in!</p>
+            </div>
+        </details>
+        <details class="faq-question">
+            <summary class="faq-question-text">What if I have never coded in ruby and/or with ruby on rails?</summary>
+            <div class="faq-answer">
+                <p class="faq-answer-text">Now is the time to learn, as this ysws will be tailored to helping begginers learn and make ruby on rails apps from scratch!</p>
+            </div>
+        </details>
+        <details class="faq-question">
+            <summary class="faq-question-text">What is Ruby On Rails?</summary>
+            <div class="faq-answer">
+                <p class="faq-answer-text">Ruby on Rails is a full stack web app frame work, full-stack means: it has both Frontend and Backend managed by it. Ruby on Rails has been used by many companies such as github and spotify; and is used by many hackclub programs such as flavortown and stardance!</p>
+            </div>
+        </details>
+    </div>
+    <%= javascript_tag nonce: true do %>
+      document.querySelectorAll(".faq-question").forEach((details) => {
+        const summary = details.querySelector("summary");
+        const answer = details.querySelector(".faq-answer");
+        if (!summary || !answer) return;
 
-        if (details.classList.contains("closing")) {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let closeTimer;
+
+        const finishClose = () => {
+          clearTimeout(closeTimer);
+          answer.removeEventListener("transitionend", onCloseTransition);
+          details.open = false;
           details.classList.remove("closing");
-          return;
-        }
+        };
 
-        if (details.open) {
+        const onCloseTransition = (transitionEvent) => {
+          if (transitionEvent.target === answer) finishClose();
+        };
+
+        const cancelClose = () => {
+          clearTimeout(closeTimer);
+          answer.removeEventListener("transitionend", onCloseTransition);
+          details.classList.remove("closing");
+        };
+
+        summary.addEventListener("click", (event) => {
+          event.preventDefault();
+
+          if (details.classList.contains("closing")) {
+            cancelClose();
+            return;
+          }
+
+          if (details.open) {
+            if (reduceMotion.matches) {
+              details.open = false;
+              return;
+            }
+
+            details.classList.add("closing");
+            answer.addEventListener("transitionend", onCloseTransition);
+            closeTimer = setTimeout(finishClose, 300);
+            return;
+          }
+
           details.classList.add("closing");
-          answer.addEventListener("transitionend", () => {
-            details.open = false;
-            details.classList.remove("closing");
-          }, { once: true });
-          return;
-        }
-
-        details.open = true;
-        answer.style.gridTemplateRows = "0fr";
-        answer.style.opacity = "0";
-        requestAnimationFrame(() => {
-          answer.style.gridTemplateRows = "";
-          answer.style.opacity = "";
+          details.open = true;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => details.classList.remove("closing"));
+          });
         });
       });
-    });
 
-    document.querySelectorAll("[data-hackclub-join]").forEach((button) => {
-      button.addEventListener("click", () => {
-        window.location.href = "https://hackclub.com";
+      document.querySelectorAll("[data-hackclub-join]").forEach((button) => {
+        button.addEventListener("click", () => {
+          window.location.href = "https://hackclub.com";
+        });
       });
-    });
-  <% end %>
+    <% end %>
 </section>
 
-<footer>
-  Made by Teens for Teens 💖
-  <div class="hackclub-links">
-    <a href="https://hackclub.com/">Hack Club</a>
-    <a href="https://hackclub.com/privacy-and-terms">Terms & Privacy Policy</a>
-    <a href="https://forms.hackclub.com/bounty">Fufillment Bounty</a>
-    <a href="https://security.hackclub.com/">Security</a>
-  </div>
+<footer class="home-footer">
+    <p class="home-footer__tagline">Made by Teens for Teens 💖</p>
+    <div class="hackclub-links">
+        <a href="https://hackclub.com/">Hack Club</a>
+        <a href="https://hackclub.com/privacy-and-terms">Terms & Privacy Policy</a>
+        <a href="https://forms.hackclub.com/bounty">Fufillment Bounty</a>
+        <a href="https://security.hackclub.com/">Security</a>
+    </div>
 </footer>

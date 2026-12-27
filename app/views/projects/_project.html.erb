@@ -3,7 +3,7 @@
     <% if screenshot.attached? %>
         <%= image_tag screenshot, class: "screenshot", alt: "" %>
     <% else %>
-        <%= image_tag "HackOnTrackBanner.jpeg", class: "screenshot", alt: "" %>
+        <%= image_tag "full-scene.svg", class: "screenshot", alt: "" %>
     <% end %>
     <div class="project-meta">
         <%= link_to project_path(project), class: "project__name" do %>
