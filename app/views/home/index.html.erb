@@ -1,25 +1,25 @@
 <%= stylesheet_link_tag "pages/home/index" %>
 
 <%= link_to "https://hackclub.com", class: "orpheus-flag", target: "_blank", rel: "noopener noreferrer", aria: { label: "Hack Club" } do %>
-    <%= image_tag "https://assets.hackclub.com/flag-orpheus-top.svg", alt: "Hack Club flag" %>
+    <%= image_tag "https://assets.hackclub.com/flag-orpheus-top.svg", alt: "Hack Club flag", draggable: false %>
 <% end %>
 
 <section class="hero" aria-labelledby="hero-title">
-    <%= image_tag "doodles.svg", alt: "", class: "hero__sky", width: 2541, height: 1852 %>
+    <%= image_tag "doodles.svg", alt: "", class: "hero__sky", width: 2541, height: 1852, draggable: false %>
 
-    <%= image_tag "green-planet.svg", alt: "", class: "hero__moon", width: 696, height: 670 %>
+    <%= image_tag "green-planet.svg", alt: "", class: "hero__moon", width: 696, height: 670, draggable: false %>
 
     <div class="hero__inner">
         <div class="hero__art">
             <div class="hero__art-stack">
-                <%= image_tag "red-planet.svg", alt: "", class: "hero__art-image", width: 776, height: 686 %>
-                <%= image_tag "cat.svg", alt: "", class: "hero__art-cat", width: 603, height: 983, id: "clickable-cat" %>
+                <%= image_tag "red-planet.svg", alt: "", class: "hero__art-image", width: 776, height: 686, draggable: false %>
+                <%= image_tag "cat.svg", alt: "", class: "hero__art-cat", width: 603, height: 983, id: "clickable-cat", draggable: false %>
             </div>
         </div>
 
         <div class="hero__stage">
             <h1 id="hero-title" class="hero__title">
-                <%= image_tag "title.svg", alt: "Hack on Track", class: "hero__title-art", width: 1572, height: 868 %>
+                <%= image_tag "title.svg", alt: "Hack on Track", class: "hero__title-art", width: 1572, height: 868, draggable: false %>
             </h1>
 
             <p class="hero__lede">
