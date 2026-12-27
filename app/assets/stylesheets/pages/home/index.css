@@ -31,10 +31,11 @@ h3 {
     min-height: 100svh;
     padding: clamp(5.5rem, 9vh, 7rem) clamp(1.25rem, 5vw, 4rem) clamp(2.5rem, 5vh, 3.5rem);
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at 80% -10%, rgb(104 65 196 / 0.55), transparent 55%),
-        radial-gradient(ellipse at 8% 105%, rgb(238 106 43 / 0.25), transparent 48%),
-        linear-gradient(140deg, #2A1652 0%, #0B1234 48%, #071A3D 100%);
+    background-color: #0F1B2E;
+    background-image: url("../../space-backdrop.svg");
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .hero__sky {
@@ -45,8 +46,8 @@ h3 {
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 85%);
-    mask-image: linear-gradient(to bottom, #000 65%, transparent 85%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
     pointer-events: none;
 }
 
@@ -114,7 +115,7 @@ h3 {
 .hero__actions .btn-login {
     min-height: 52px;
     padding: 0 1.6rem;
-    font-family: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    font-family: "MatchaSquishy";
     font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: 0.01em;
