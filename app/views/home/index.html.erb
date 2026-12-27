@@ -12,7 +12,7 @@
     <div class="hero__inner">
         <div class="hero__art">
             <div class="hero__art-stack">
-                <%= image_tag "red-planet-cat.svg", alt: "", class: "hero__art-image", width: 776, height: 1376 %>
+                <%= image_tag "red-planet.svg", alt: "", class: "hero__art-image", width: 776, height: 686 %>
                 <%= image_tag "cat.svg", alt: "", class: "hero__art-cat", width: 603, height: 983, id: "clickable-cat" %>
             </div>
         </div>
@@ -107,10 +107,55 @@
         </details>
     </div>
     <%= javascript_tag nonce: true do %>
-        document.findElementById("clickable-cat").addEventListener(click) {
-            
-        }
-    <%= end %>
+      const cat = document.getElementById("clickable-cat");
+      if (cat) {
+        const stack = cat.closest(".hero__art-stack");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const symbols = ["#", "!", "#", "!", "#", "!"];
+        const colors = ["var(--ruby)", "#999999"];
+
+        const spawnSymbols = () => {
+          if (!stack) return;
+
+          for (let i = 0; i < 6; i++) {
+            const symbol = document.createElement("span");
+            symbol.className = "cat-symbol";
+            symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            symbol.setAttribute("aria-hidden", "true");
+
+            const x = cat.offsetLeft + cat.offsetWidth * (0.12 + Math.random() * 0.76);
+            const y = cat.offsetTop + cat.offsetHeight * (0.08 + Math.random() * 0.5);
+            const baseSize = Math.max(18, Math.min(32, cat.offsetWidth * 0.14));
+
+            symbol.style.left = `${x}px`;
+            symbol.style.top = `${y}px`;
+            symbol.style.fontSize = `${Math.round(baseSize * (0.8 + Math.random() * 0.5))}px`;
+            symbol.style.color = colors[i % colors.length];
+            symbol.style.setProperty("--drift-x", `${Math.round((Math.random() - 0.5) * 70)}px`);
+            symbol.style.setProperty("--drift-y", `${Math.round(-30 - Math.random() * 55)}px`);
+            symbol.style.setProperty("--tilt", `${Math.round((Math.random() - 0.5) * 50)}deg`);
+            symbol.style.animationDelay = `${Math.round(i * 45 + Math.random() * 60)}ms`;
+
+            symbol.addEventListener("animationend", () => symbol.remove(), { once: true });
+            stack.appendChild(symbol);
+          }
+        };
+
+        cat.addEventListener("animationend", (event) => {
+          if (event.target === cat) cat.classList.remove("is-shaking");
+        });
+
+        cat.addEventListener("click", () => {
+          if (!reduceMotion.matches) {
+            cat.classList.remove("is-shaking");
+            void cat.offsetWidth;
+            cat.classList.add("is-shaking");
+          }
+
+          spawnSymbols();
+        });
+      }
+    <% end %>
     <%= javascript_tag nonce: true do %>
       document.querySelectorAll(".faq-question").forEach((details) => {
         const summary = details.querySelector("summary");
