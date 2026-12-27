@@ -13,6 +13,8 @@ class Guide
     raise NotFound, name unless NAMES.include?(name)
 
     new(DIR.join("#{name}.md").read(encoding: "UTF-8"), name: name)
+  rescue Errno::ENOENT
+    raise NotFound, name
   end
 
   def initialize(source, name: nil)

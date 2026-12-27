@@ -74,5 +74,31 @@ RSpec.describe GuideHelper, type: :helper do
       expect(outline).to be_empty
       expect(html).to include("<p>Plain body.</p>")
     end
+
+    it "marks task list items with classes and checkbox labels" do
+      markdown = <<~MARKDOWN
+        - [x] Working app and repo link
+        - [ ] Screenshot uploaded
+      MARKDOWN
+
+      html, _outline = helper.render_guide_section(Guide::Section.new("Ship it", markdown), 4)
+
+      expect(html).to include('class="guide-tasklist"')
+      expect(html).to include('class="guide-task"')
+      expect(html).to include('aria-label="Working app and repo link"')
+      expect(html).to include('aria-label="Screenshot uploaded"')
+    end
+
+    it "styles a leading italic paragraph as a chapter status" do
+      markdown = <<~MARKDOWN
+        *Progress: 4 of 14 steps done*
+
+        Body.
+      MARKDOWN
+
+      html, _outline = helper.render_guide_section(Guide::Section.new("Setup", markdown), 0)
+
+      expect(html).to include('<p class="guide-chapter-status"><em>Progress: 4 of 14 steps done</em></p>')
+    end
   end
 end

@@ -12,20 +12,25 @@ export default class extends Controller {
     this.onPopState = () => this.selectFromHash({ scroll: true, persist: true })
     this.onScroll = () => this.queueVisibleSectionSave()
     this.onOutlineClick = (event) => this.rememberOutlineClick(event)
+    this.onPageHide = () => this.flushOnPageHide()
 
     window.addEventListener("popstate", this.onPopState)
     window.addEventListener("scroll", this.onScroll, { passive: true })
+    window.addEventListener("pagehide", this.onPageHide)
     this.element.addEventListener("click", this.onOutlineClick)
 
-    this.element.classList.add("is-chapter-tabs-ready")
     if (!this.selectFromHash({ scroll: true, persist: true })) {
       if (!this.resumeFromProgress()) this.show(0)
     }
+    this.element.classList.add("is-chapter-tabs-ready")
   }
 
   disconnect() {
+    this.flushOnPageHide()
+    clearTimeout(this.saveTimer)
     window.removeEventListener("popstate", this.onPopState)
     window.removeEventListener("scroll", this.onScroll)
+    window.removeEventListener("pagehide", this.onPageHide)
     this.element.removeEventListener("click", this.onOutlineClick)
     if (this.scrollFrame) cancelAnimationFrame(this.scrollFrame)
   }
@@ -175,7 +180,7 @@ export default class extends Controller {
     const key = this.progressKey(chapter, step)
     if (key !== this.lastSavedKey) {
       this.lastSavedKey = key
-      this.saveProgress(chapter, step)
+      this.queueSaveProgress(chapter, step)
     }
 
     if (hashId && window.location.hash !== `#${hashId}`) {
@@ -187,14 +192,46 @@ export default class extends Controller {
     return `${chapter}:${step || ""}`
   }
 
+  queueSaveProgress(chapter, step) {
+    this.pendingSave = { chapter, step }
+    clearTimeout(this.saveTimer)
+    this.saveTimer = setTimeout(() => this.flushPendingSave(), 200)
+  }
+
+  flushPendingSave() {
+    if (this.saveInFlight || !this.pendingSave) return
+
+    clearTimeout(this.saveTimer)
+    this.saveTimer = null
+
+    const { chapter, step } = this.pendingSave
+    this.pendingSave = null
+    this.saveInFlight = true
+
+    this.saveProgress(chapter, step).finally(() => {
+      this.saveInFlight = false
+      if (this.pendingSave) this.flushPendingSave()
+    })
+  }
+
+  flushOnPageHide() {
+    clearTimeout(this.saveTimer)
+    this.saveTimer = null
+    if (!this.pendingSave) return
+
+    const { chapter, step } = this.pendingSave
+    this.pendingSave = null
+    this.saveProgress(chapter, step)
+  }
+
   saveProgress(chapter, step) {
-    if (!this.hasProgressUrlValue) return
+    if (!this.hasProgressUrlValue) return Promise.resolve()
 
     const token = document.querySelector('meta[name="csrf-token"]')?.content
     const headers = { "Content-Type": "application/json", "Accept": "application/json" }
     if (token) headers["X-CSRF-Token"] = token
 
-    fetch(this.progressUrlValue, {
+    return fetch(this.progressUrlValue, {
       method: "PATCH",
       headers,
       body: JSON.stringify({ chapter, step }),

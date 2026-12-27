@@ -1,0 +1,23 @@
+<%= stylesheet_link_tag "pages/guides/show" %>
+
+<div class="guide-page">
+  <header class="guide-hero">
+    <div class="guide-hero__main">
+      <nav class="guide-crumb" aria-label="Breadcrumb">
+        <%= link_to "Guides", guides_path %>
+        <span aria-hidden="true">/</span>
+        <span>Guide not found</span>
+      </nav>
+
+      <h1 class="guide-hero__title">Guide not found</h1>
+
+      <p class="guide-hero__intro">
+        We couldn't find that guide. It may have been renamed or removed.
+      </p>
+
+      <p class="guide-hero__intro">
+        <%= link_to "Back to guides", guides_path, class: "btn btn-secondary" %>
+      </p>
+    </div>
+  </header>
+</div>

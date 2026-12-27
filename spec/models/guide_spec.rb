@@ -1,4 +1,5 @@
 require "rails_helper"
+require "tmpdir"
 
 RSpec.describe Guide do
   describe "#initialize" do
@@ -49,6 +50,14 @@ RSpec.describe Guide do
 
     it "raises NotFound for a guide outside the allowlist" do
       expect { described_class.find("../blog") }.to raise_error(Guide::NotFound)
+    end
+
+    it "raises NotFound when the guide file is missing" do
+      Dir.mktmpdir do |dir|
+        stub_const("Guide::DIR", Pathname.new(dir))
+
+        expect { described_class.find("blog") }.to raise_error(Guide::NotFound)
+      end
     end
   end
 end

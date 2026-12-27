@@ -21,8 +21,7 @@ class GuidesController < ApplicationController
       return head :unprocessable_entity
     end
 
-    progress = current_user.guide_progresses.find_or_initialize_by(guide_name: @guide_name)
-    progress.update!(chapter_index: chapter_index, step_anchor: step_anchor)
+    save_progress(chapter_index, step_anchor)
     head :no_content
   end
 
@@ -58,7 +57,18 @@ class GuidesController < ApplicationController
     anchor.nil? || (anchor.length <= 255 && anchor.match?(/\A[A-Za-z0-9_-]+\z/))
   end
 
+  def save_progress(chapter_index, step_anchor)
+    progress = current_user.guide_progresses.find_or_initialize_by(guide_name: @guide_name)
+    progress.update!(chapter_index: chapter_index, step_anchor: step_anchor)
+  rescue ActiveRecord::RecordNotUnique
+    progress = current_user.guide_progresses.find_by!(guide_name: @guide_name)
+    progress.update!(chapter_index: chapter_index, step_anchor: step_anchor)
+  end
+
   def guide_not_found
-    head :not_found
+    respond_to do |format|
+      format.html { render "guides/not_found", status: :not_found }
+      format.any { head :not_found }
+    end
   end
 end
