@@ -118,7 +118,7 @@ class ProjectsController < ApplicationController
 
   def set_project
     if current_user.admin?
-      @project = Projects.find(params[:id])
+      @project = Project.find(params[:id])
     else
       @project = current_user.projects.find(params[:id])
     end
