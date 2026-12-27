@@ -1,8 +1,18 @@
 body {
     margin: 0;
-    font-family: "MatchaSquishy", sans-serif;
+    font-family: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
     background-color: var(--space-900);
     color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+    font-family: "MatchaSquishy", "Barlow", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    text-wrap: balance;
 }
 
 ::selection {
@@ -64,21 +74,14 @@ body {
     z-index: 1;
     grid-column: 1;
     justify-self: center;
-    width: min(100%, max(34rem, clamp(22rem, 38vw, 40rem), 52vh));
+    width: min(100%, clamp(28rem, 56vw, 60rem), 70vh);
     min-width: 0;
-}
-
-.hero__eyebrow {
-    display: block;
-    margin: 0 0 1rem;
-    color: var(--orbit-pink-soft);
-    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
-    letter-spacing: 0.01em;
+    top: -10%
 }
 
 .hero__title {
     margin: 0;
-    width: min(100%, clamp(22rem, 38vw, 40rem), 52vh);
+    width: min(100%, clamp(28rem, 56vw, 60rem), 70vh);
 }
 
 .hero__title-art {
@@ -88,11 +91,11 @@ body {
 }
 
 .hero__lede {
-    max-width: 34rem;
-    margin: 1.5rem 0 0;
-    color: #D8DEF8;
-    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-    line-height: 1.45;
+    max-width: 30rem;
+    margin: 1.75rem 0 0;
+    color: var(--text-muted);
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.55;
     text-wrap: pretty;
 }
 
@@ -101,14 +104,23 @@ body {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.9rem;
-    margin-top: 1.75rem;
+    margin-top: 1.5rem;
 }
 
 .hero__actions form {
     margin: 0;
 }
 
-.start-btn__sponsor {
+.hero__actions .btn-login {
+    min-height: 52px;
+    padding: 0 1.6rem;
+    font-family: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.hero__sponsor {
     width: fit-content;
     margin: 1.1rem 0 0;
     color: var(--text-muted);
@@ -152,31 +164,24 @@ body {
 .section-head {
     position: relative;
     z-index: 1;
-    max-width: 48rem;
+    max-width: 44rem;
     margin: 0 auto clamp(2rem, 5vw, 3.25rem);
-    text-align: center;
-}
-
-.section-eyebrow {
-    margin: 0 0 0.35rem;
-    color: var(--planet-orange-light);
-    font-size: clamp(1rem, 1.5vw, 1.15rem);
-    letter-spacing: 0.01em;
+    text-align: left;
 }
 
 .section-title {
     margin: 0;
     color: var(--text);
     font-size: clamp(2rem, 4.5vw, 3.25rem);
-    font-weight: 400;
     line-height: 1.05;
 }
 
 .section-lede {
     max-width: 34rem;
-    margin: 0.85rem auto 0;
+    margin: 0.85rem 0 0;
     color: var(--text-muted);
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.5;
     text-wrap: pretty;
 }
 
@@ -215,7 +220,7 @@ body {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 620px;
+    max-width: 44rem;
     margin: 0 auto;
     padding: 0;
     list-style: none;
@@ -298,10 +303,6 @@ body {
     content: "5";
 }
 
-.current::before {
-    transform: scale(1.16);
-}
-
 .sign {
     padding: 1.1rem 1.3rem;
     border: 2px solid rgb(160 178 255 / 0.22);
@@ -319,34 +320,33 @@ body {
     display: inline-block;
     margin-bottom: 0.3rem;
     color: var(--orbit-pink-soft);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
 }
 
 .sign h3 {
     margin: 0 0 0.25rem;
     color: var(--text);
     font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-    font-weight: 400;
     line-height: 1.15;
 }
 
 .sign p {
     margin: 0;
+    font-size: 1rem;
+    line-height: 1.45;
     color: var(--text-muted);
     transition: color 0.3s ease;
 }
 
 .sign strong {
     color: var(--moon-lime);
+    font-weight: 600;
 }
 
 .sign:hover p {
     color: var(--text);
-}
-
-.current .sign {
-    border-color: var(--orbit-pink);
-    background: #232C6B;
 }
 
 /* FAQ */
@@ -396,9 +396,11 @@ body {
     justify-content: space-between;
     gap: 1rem;
     cursor: pointer;
+    font-family: "MatchaSquishy", "Barlow", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
     color: var(--text);
-    font-size: clamp(1.05rem, 2vw, 1.2rem);
-    font-weight: 700;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    line-height: 1.2;
     list-style: none;
 }
 
@@ -446,43 +448,25 @@ body {
     margin: 0;
     padding-top: 0.6rem;
     color: var(--text-muted);
-    line-height: 1.55;
+    font-size: 1rem;
+    line-height: 1.6;
     text-wrap: pretty;
 }
 
-.hackclub-join-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 0.25rem;
-    padding: 0.25rem 0.75rem;
-    border: 2px solid var(--garnet);
-    border-radius: 0.5rem;
-    background: var(--button-bg);
-    color: var(--button-text);
-    font: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    box-shadow: 0 3px 0 var(--garnet);
-    cursor: pointer;
-    transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
+.faq-answer-text a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
-.hackclub-join-btn:hover {
-    background: var(--button-hover);
-    box-shadow: 0 4px 0 var(--garnet);
-    transform: translateY(-1px);
+.faq-answer-text a:hover {
+    color: var(--link-hover);
 }
 
-.hackclub-join-btn:active {
-    background: var(--button-active);
-    box-shadow: 0 1px 0 var(--garnet);
-    transform: translateY(2px);
-}
-
-.hackclub-join-btn:focus-visible {
+.faq-answer-text a:focus-visible {
     outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
+    border-radius: 2px;
 }
 
 /* Footer */
@@ -525,19 +509,18 @@ body {
     .sign,
     .faq-question,
     .faq-question-text::after,
-    .faq-answer,
-    .hackclub-join-btn {
+    .faq-answer {
         transition: none;
     }
 }
 
 @media (max-width: 1180px) {
     .hero__title {
-        width: min(100%, 26rem, 52vh);
+        width: min(100%, 44rem, 72vh);
     }
 
     .hero__stage {
-        width: min(100%, 34rem);
+        width: min(100%, 44rem, 72vh);
     }
 
     .hero__moon {
@@ -623,15 +606,11 @@ body {
     }
 
     .hero__title {
-        width: min(100%, 22rem);
+        width: min(100%, 32rem);
     }
 
     .hero__moon {
         width: 11rem;
-    }
-
-    .route {
-        max-width: 34rem;
     }
 
     .stop {
@@ -656,25 +635,13 @@ body {
 }
 
 @media (max-width: 520px) {
-    .hero__eyebrow {
-        line-height: 1.35;
-    }
-
     .hero__actions .btn {
         width: 100%;
         max-width: 22rem;
     }
 
-    .start-btn__sponsor {
+    .hero__sponsor {
         white-space: normal;
-    }
-
-    .section-head {
-        text-align: left;
-    }
-
-    .section-lede {
-        margin-left: 0;
     }
 
     .faq-question {

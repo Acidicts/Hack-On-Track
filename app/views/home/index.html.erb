@@ -15,14 +15,12 @@
         </div>
 
         <div class="hero__stage">
-            <p class="hero__eyebrow">A Hack Club YSWS · Learn Ruby on Rails</p>
-
             <h1 id="hero-title" class="hero__title">
                 <%= image_tag "title.svg", alt: "Hack on Track", class: "hero__title-art", width: 1572, height: 868 %>
             </h1>
 
             <p class="hero__lede">
-                Make Ruby on Rails projects, log your time, ship for review, and trade your tickets for prizes. Everything from first commit to lift-off.
+                A Hack Club YSWS: build Ruby on Rails projects, log your time, ship for review, and trade your tickets for prizes. Everything from your first commit to lift-off.
             </p>
 
             <div class="hero__actions">
@@ -30,56 +28,54 @@
                   <%= link_to "Dashboard", dashboard_path, class: "btn btn-primary btn-login" %>
                 <% else %>
                   <% if ENV["RUNNING"] == "true" %>
-                    <%= button_to "Get Started", hack_club_auth_path(redirect_path: dashboard_path), method: :post, class: "btn btn-primary btn-login", form: { data: { turbo: false } } %>
+                    <%= button_to "Get started", hack_club_auth_path(redirect_path: dashboard_path), method: :post, class: "btn btn-primary btn-login", form: { data: { turbo: false } } %>
                   <% else %>
                     <%= link_to "RSVP", "https://rsvp.hackclub.community/hack-on-track", class: "btn btn-primary btn-login" %>
                   <% end %>
                 <% end %>
-                <%= link_to "See the flight path", "#flight-path", class: "btn btn-secondary btn-login" %>
+                <%= link_to "See your path", "#flight-path", class: "btn btn-secondary btn-login" %>
             </div>
 
-            <p class="start-btn__sponsor">Sponsored by @Rudy</p>
+            <p class="hero__sponsor">Sponsored by @Rudy</p>
         </div>
     </div>
 </section>
 
 <section id="flight-path" class="flight-path">
     <header class="section-head">
-        <p class="section-eyebrow">The flight path</p>
         <h2 class="section-title">Five stops to launch your first app</h2>
         <p class="section-lede">Follow the route from your first Rails command to prizes from the shop.</p>
     </header>
 
     <ol class="route">
-        <li class="stop current">
-            <div class="sign"><small>Stop 1</small><h3>Open The Guide</h3><p>Open the guide and start learning</p></div>
+        <li class="stop">
+            <div class="sign"><small>Stop 1</small><h3>Open the guide</h3><p>Start with the Rails lessons in the guide.</p></div>
         </li>
         <li class="stop">
-            <div class="sign"><small>Stop 2</small><h3>Set up Rails</h3><p>Follow the guide to make a basic rails app</p></div>
+            <div class="sign"><small>Stop 2</small><h3>Set up Rails</h3><p>Follow the guide to create a basic Rails app.</p></div>
         </li>
         <li class="stop">
-            <div class="sign"><small>Stop 3</small><h3>Build your webapp</h3><p>Expand on your project and make it yours</p></div>
+            <div class="sign"><small>Stop 3</small><h3>Build your web app</h3><p>Expand on your project and make it yours.</p></div>
         </li>
         <li class="stop">
-            <div class="sign"><small>Stop 4</small><h3>Ship it</h3><p>Submit it for me to review and award <strong>Tickets</strong></p></div>
+            <div class="sign"><small>Stop 4</small><h3>Ship it</h3><p>Submit it for review and earn <strong>Tickets</strong>.</p></div>
         </li>
         <li class="stop">
-            <div class="sign"><small>Stop 5</small><h3>Redeem your prize</h3><p>Exchange those miles for cool prizes</p></div>
+            <div class="sign"><small>Stop 5</small><h3>Redeem your prize</h3><p>Exchange your Tickets for prizes in the shop.</p></div>
         </li>
     </ol>
 </section>
 
 <section id="faq" class="faq-section">
-    <header class="section-head section-head--center">
-        <p class="section-eyebrow">Ground control</p>
-        <h2 class="section-title">Questions before lift-off?</h2>
+    <header class="section-head">
+        <h2 class="section-title">Questions before launch?</h2>
     </header>
 
     <div class="faq-questions">
         <details class="faq-question">
             <summary class="faq-question-text">Who can join?</summary>
             <div class="faq-answer">
-                <p class="faq-answer-text">Any teen 13 - 18 (inclusive), join hackclub <button type="button" class="hackclub-join-btn" data-hackclub-join>HERE</button></p>
+                <p class="faq-answer-text">Anyone aged 13 to 18, inclusive. Join <%= link_to "Hack Club", "https://hackclub.com", target: "_blank", rel: "noopener noreferrer" %> first, then come back to start the guide.</p>
             </div>
         </details>
         <details class="faq-question">
@@ -89,21 +85,21 @@
             </div>
         </details>
         <details class="faq-question">
-            <summary class="faq-question-text">Is this Free?</summary>
+            <summary class="faq-question-text">Is it free?</summary>
             <div class="faq-answer">
-                <p class="faq-answer-text">Yes! HackClub programs are all free to participate in!</p>
+                <p class="faq-answer-text">Yes. Every Hack Club program is free to join.</p>
             </div>
         </details>
         <details class="faq-question">
-            <summary class="faq-question-text">What if I have never coded in ruby and/or with ruby on rails?</summary>
+            <summary class="faq-question-text">What if I have never written Ruby or Rails code?</summary>
             <div class="faq-answer">
-                <p class="faq-answer-text">Now is the time to learn, as this ysws will be tailored to helping begginers learn and make ruby on rails apps from scratch!</p>
+                <p class="faq-answer-text">That is who this is for. The guide starts from scratch and walks you through building Rails apps step by step.</p>
             </div>
         </details>
         <details class="faq-question">
-            <summary class="faq-question-text">What is Ruby On Rails?</summary>
+            <summary class="faq-question-text">What is Ruby on Rails?</summary>
             <div class="faq-answer">
-                <p class="faq-answer-text">Ruby on Rails is a full stack web app frame work, full-stack means: it has both Frontend and Backend managed by it. Ruby on Rails has been used by many companies such as github and spotify; and is used by many hackclub programs such as flavortown and stardance!</p>
+                <p class="faq-answer-text">Ruby on Rails is a full-stack web app framework, which means it handles both the front end and the back end. Companies like GitHub and Spotify use it, along with Hack Club programs like Flavortown and Stardance.</p>
             </div>
         </details>
     </div>
@@ -160,21 +156,15 @@
           });
         });
       });
-
-      document.querySelectorAll("[data-hackclub-join]").forEach((button) => {
-        button.addEventListener("click", () => {
-          window.location.href = "https://hackclub.com";
-        });
-      });
     <% end %>
 </section>
 
 <footer class="home-footer">
-    <p class="home-footer__tagline">Made by Teens for Teens 💖</p>
+    <p class="home-footer__tagline">Made by teens for teens</p>
     <div class="hackclub-links">
         <a href="https://hackclub.com/">Hack Club</a>
         <a href="https://hackclub.com/privacy-and-terms">Terms & Privacy Policy</a>
-        <a href="https://forms.hackclub.com/bounty">Fufillment Bounty</a>
+        <a href="https://forms.hackclub.com/bounty">Fulfillment Bounty</a>
         <a href="https://security.hackclub.com/">Security</a>
     </div>
 </footer>
