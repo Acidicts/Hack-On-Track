@@ -1,1 +1,8 @@
-<h1>No Guides are made yet</h1>
+<% if @guides.any? %>
+    <h1>Guides</h1>
+    <% @guides.each do |guide| %>
+        <%= render "guides/guide", guide: guide %>
+    <% end %>
+<% else %>
+    <h1>No Guides are made yet</h1>
+<% end %>

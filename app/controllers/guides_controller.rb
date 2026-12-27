@@ -3,15 +3,16 @@ class GuidesController < ApplicationController
   before_action :set_guide, only: %i[show]
 
   def index
-    @guides = Guide.order(created_at: :desc)
+    @guides = Guide::NAMES
   end
 
   def show
+    @guide_render = helpers.render_guide(guide: @guide)
   end
 
   private
 
   def set_guide
-    @guide = Guide.find(params[:id])
+    @guide = params[:id]
   end
 end
