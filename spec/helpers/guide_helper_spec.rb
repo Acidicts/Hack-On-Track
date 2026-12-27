@@ -1,15 +1,71 @@
-require 'rails_helper'
+require "rails_helper"
 
-# Specs in this file have access to a helper object that includes
-# the GuideHelper. For example:
-#
-# describe GuideHelper do
-#   describe "string concat" do
-#     it "concats two strings with spaces" do
-#       expect(helper.concat_strings("this","that")).to eq("this that")
-#     end
-#   end
-# end
 RSpec.describe GuideHelper, type: :helper do
-  pending "add some examples to (or delete) #{__FILE__}"
+  let(:guide) do
+    Guide.new(<<~MARKDOWN)
+      # Build your first Rails app
+
+      Take an idea from an empty folder to a running app.
+
+      #-- Setup --#
+      Body.
+    MARKDOWN
+  end
+
+  describe "#guide_page_title" do
+    it "uses the first markdown heading as the guide title" do
+      expect(helper.guide_page_title(guide, "getting_started")).to eq("Build your first Rails app")
+    end
+
+    it "falls back to the humanized guide name without a heading" do
+      plain = Guide.new("Just an intro paragraph.")
+      expect(helper.guide_page_title(plain, "getting_started")).to eq("Getting started")
+    end
+  end
+
+  describe "#render_guide_intro" do
+    it "renders the intro markdown without repeating the title heading" do
+      html = helper.render_guide_intro(guide)
+
+      expect(html).to include("<p>Take an idea from an empty folder")
+      expect(html).not_to include("Build your first Rails app")
+      expect(html).not_to include("<h1>")
+    end
+  end
+
+  describe "#render_guide_section" do
+    let(:section) do
+      Guide::Section.new("Routes & controllers", <<~MARKDOWN)
+        ### Step 4 · Add a route
+
+        Edit routes.
+
+        ```ruby
+        root "welcome#index"
+        ```
+
+        ## Deep dive
+
+        More detail.
+      MARKDOWN
+    end
+
+    it "renders section markdown with heading anchors and an outline" do
+      html, outline = helper.render_guide_section(section, 1)
+
+      expect(outline.map { |heading| heading[:title] }).to eq([ "Step 4 · Add a route", "Deep dive" ])
+      expect(outline.map { |heading| heading[:level] }).to eq([ 2, 1 ])
+      expect(outline.first[:anchor]).to eq("chapter-2-routes-controllers-step-4-add-a-route-1")
+      expect(html).to include(%(id="#{outline.first[:anchor]}"))
+      expect(html).to include('data-language="ruby"')
+      expect(html).to include("<p>Edit routes.</p>")
+    end
+
+    it "returns an empty outline when the section has no headings" do
+      html, outline = helper.render_guide_section(Guide::Section.new("Setup", "Plain body."), 0)
+
+      expect(outline).to be_empty
+      expect(html).to include("<p>Plain body.</p>")
+    end
+  end
 end

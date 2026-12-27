@@ -1,3 +1,125 @@
-<h1>Guide#show</h1>
-<p>Find me in app/views/guide/show.html.erb</p>
-<%= @guide_render %>
+<%= stylesheet_link_tag "pages/guides/show" %>
+
+<% guide_title = guide_page_title(@guide, @guide_name) %>
+<% sections = @guide.sections %>
+<% section_parts = sections.each_with_index.map { |section, index| [ section, index, *render_guide_section(section, index) ] } %>
+<% total_steps = section_parts.sum { |_section, _index, _body, outline| outline.size } %>
+
+<div class="guide-page" data-controller="guide-chapter">
+  <header class="guide-hero">
+    <div class="guide-hero__main">
+      <nav class="guide-crumb" aria-label="Breadcrumb">
+        <%= link_to "Guides", guides_path %>
+        <span aria-hidden="true">/</span>
+        <span><%= guide_title %></span>
+      </nav>
+
+      <h1 class="guide-hero__title"><%= guide_title %></h1>
+
+      <div class="guide-hero__intro guide-prose">
+        <%= render_guide_intro(@guide) %>
+      </div>
+    </div>
+
+    <aside class="guide-overview" aria-label="Guide overview">
+      <p class="guide-overview__count">
+        <b class="num"><%= sections.size %></b>
+        <%= "chapter".pluralize(sections.size) %>
+      </p>
+      <p class="guide-overview__meta">
+        <% if total_steps.positive? %>
+          <%= pluralize(total_steps, "step") %> to work through.
+        <% else %>
+          Pick a chapter tag to jump straight in, or read through in order.
+        <% end %>
+      </p>
+    </aside>
+  </header>
+
+  <nav class="guide-chapters" aria-label="Guide chapters">
+    <span class="guide-chapters__label">Chapters</span>
+    <div class="guide-chapter-tags">
+      <% sections.each_with_index do |section, index| %>
+        <a href="#<%= guide_chapter_anchor(section, index) %>"
+           id="guide-chapter-tab-<%= index %>"
+           class="guide-chapter-tag"
+           data-guide-chapter-target="tab"
+           data-guide-chapter-index-param="<%= index %>"
+           data-action="click->guide-chapter#select keydown->guide-chapter#keydown"
+           <% if index.zero? %>aria-current="true"<% end %>>
+          <span class="guide-chapter-tag__num"><%= guide_chapter_number(index) %></span>
+          <span class="guide-chapter-tag__name"><%= section.name %></span>
+        </a>
+      <% end %>
+    </div>
+  </nav>
+
+  <div class="guide-chapter-panels">
+    <% section_parts.each do |section, index, body_html, outline| %>
+      <% next_section = sections[index + 1] %>
+
+      <section id="<%= guide_chapter_anchor(section, index) %>"
+               class="guide-chapter-panel<%= " guide-chapter-panel--solo" if outline.empty? %><%= " is-active" if index.zero? %>"
+               aria-labelledby="guide-chapter-tab-<%= index %>"
+               data-guide-chapter-target="panel">
+        <div class="guide-chapter-panel__main">
+          <header class="guide-chapter-head">
+            <p class="guide-chapter-eyebrow">
+              Chapter <%= guide_chapter_number(index) %>
+              <% unless outline.empty? %>
+                · <%= pluralize(outline.size, "step") %>
+              <% end %>
+            </p>
+            <h2><%= section.name %></h2>
+          </header>
+
+          <article class="guide-prose guide-prose--chapter">
+            <%= body_html %>
+          </article>
+
+          <footer class="guide-chapter-foot">
+            <% if next_section %>
+              <a href="#<%= guide_chapter_anchor(next_section, index + 1) %>"
+                 class="btn btn-primary guide-chapter-foot__next"
+                 data-guide-chapter-index-param="<%= index + 1 %>"
+                 data-guide-chapter-scroll-param="true"
+                 data-action="click->guide-chapter#select"
+                 aria-label="Next chapter: <%= next_section.name %>">
+                <span>Next chapter</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </a>
+            <% else %>
+              <%= link_to "Back to guides", guides_path, class: "btn btn-secondary" %>
+            <% end %>
+          </footer>
+        </div>
+
+        <% unless outline.empty? %>
+          <aside class="guide-chapter-aside" aria-label="Steps in this chapter">
+            <div class="guide-chapter-aside__head">
+              <p class="guide-chapter-aside__title">In this chapter</p>
+              <span class="guide-chapter-aside__count num"><%= pluralize(outline.size, "step") %></span>
+            </div>
+
+            <ol class="guide-outline">
+              <% outline.each_with_index do |heading, heading_index| %>
+                <li>
+                  <a href="#<%= heading[:anchor] %>"
+                     class="guide-outline__link<%= " guide-outline__link--nested" if heading[:level] == 2 %>">
+                    <span class="guide-outline__index" aria-hidden="true"><%= heading_index + 1 %></span>
+                    <span class="guide-outline__label"><%= heading[:title] %></span>
+                  </a>
+                </li>
+              <% end %>
+            </ol>
+
+            <p class="guide-chapter-aside__note">Pick a step to jump straight to it.</p>
+          </aside>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+</div>

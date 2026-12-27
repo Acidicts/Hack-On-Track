@@ -7,12 +7,12 @@ class GuidesController < ApplicationController
   end
 
   def show
-    @guide_render = helpers.render_guide(guide: @guide)
   end
 
   private
 
   def set_guide
-    @guide = params[:id]
+    @guide_name = params[:id]
+    @guide = Guide.find(@guide_name)
   end
 end

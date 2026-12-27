@@ -1,15 +1,50 @@
-require 'rails_helper'
+require "rails_helper"
 
-# == Schema Information
-#
-# Table name: guides
-#
-#  id          :bigint           not null, primary key
-#  description :text
-#  name        :string
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
-#
-RSpec.describe Guide, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+RSpec.describe Guide do
+  describe "#initialize" do
+    it "splits the intro and sections at section markers" do
+      source = <<~MARKDOWN
+        # Build your first Rails app
+
+        Intro copy.
+
+        #-- Setup --#
+        First body.
+
+        #-- Routes & controllers --#
+        Second body.
+      MARKDOWN
+
+      guide = described_class.new(source)
+
+      expect(guide.intro).to eq("# Build your first Rails app\n\nIntro copy.")
+      expect(guide.sections.map(&:name)).to eq([ "Setup", "Routes & controllers" ])
+      expect(guide.sections.map(&:body)).to eq([ "First body.", "Second body." ])
+    end
+
+    it "accepts surrounding whitespace and Windows line endings on markers" do
+      guide = described_class.new("Intro\r\n#-- Setup \t--#\r\nBody\r\n")
+
+      expect(guide.sections.first.name).to eq("Setup")
+      expect(guide.sections.first.body).to eq("Body")
+    end
+  end
+
+  describe ".find" do
+    it "loads an allowlisted guide from app/assets/guides" do
+      guide = described_class.find("getting_started")
+
+      expect(guide.sections.map(&:name)).to eq([
+                                                 "Setup",
+        "Routes & controllers",
+        "Views",
+        "Models & database",
+        "Ship it"
+                                               ])
+    end
+
+    it "raises NotFound for a guide outside the allowlist" do
+      expect { described_class.find("../getting_started") }.to raise_error(Guide::NotFound)
+    end
+  end
 end
