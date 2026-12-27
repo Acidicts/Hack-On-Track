@@ -3,8 +3,8 @@ class Guide
   Section = Data.define(:name, :body)
 
   DIR = Rails.root.join("app/assets/guides")
-  NAMES = %w[getting_started].freeze # page order, and the allowlist
-  MARKER = /^#--[ \t]*(.+?)[ \t]*--#[ \t]*\r?$\n?/
+  NAMES = %w[].freeze # page order, and the allowlist
+  MARKER = /^##[ \t]+(.+?)[ \t]*\r?$\n?/
 
   attr_reader :intro, :sections
 
