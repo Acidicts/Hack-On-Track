@@ -10,7 +10,7 @@ class ProjectsController < ApplicationController
   end
 
   def show
-    HackatimeService.new(current_user).sync_selected!(@project.hackatime_projects.pluck(:name))
+    HackatimeService.new(@project.user).sync_selected!(@project.hackatime_projects.pluck(:name))
     @project_total = @project.devlogs.sum(:seconds)
 
     @project_stats = [
@@ -117,7 +117,11 @@ class ProjectsController < ApplicationController
   end
 
   def set_project
-    @project = current_user.projects.find(params[:id])
+    if current_user.admin?
+      @project = Projects.find(params[:id])
+    else
+      @project = current_user.projects.find(params[:id])
+    end
   end
 
   def load_hackatime_projects
