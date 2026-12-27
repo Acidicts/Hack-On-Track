@@ -143,10 +143,25 @@ h3 {
     pointer-events: none;
 }
 
+.hero__art-stack {
+    position: relative;
+    width: 100%;
+}
+
 .hero__art-image {
     display: block;
     width: 100%;
     height: auto;
+}
+
+.hero__art-cat {
+    position: absolute;
+    top: 0;
+    left: 2.1907%;
+    display: block;
+    width: 77.7062%;
+    height: auto;
+    pointer-events: none;
 }
 
 .orpheus-flag {
@@ -587,7 +602,7 @@ h3 {
         pointer-events: auto;
     }
 
-    .hero__art-image {
+    .hero__art-stack {
         width: min(64vw, 16rem);
     }
 

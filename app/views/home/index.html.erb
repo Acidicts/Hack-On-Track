@@ -11,7 +11,10 @@
 
     <div class="hero__inner">
         <div class="hero__art">
-            <%= image_tag "red-planet-cat.svg", alt: "", class: "hero__art-image", width: 776, height: 1376 %>
+            <div class="hero__art-stack">
+                <%= image_tag "red-planet-cat.svg", alt: "", class: "hero__art-image", width: 776, height: 1376 %>
+                <%= image_tag "cat.svg", alt: "", class: "hero__art-cat", width: 603, height: 983, id: "clickable-cat" %>
+            </div>
         </div>
 
         <div class="hero__stage">
@@ -103,6 +106,11 @@
             </div>
         </details>
     </div>
+    <%= javascript_tag nonce: true do %>
+        document.findElementById("clickable-cat").addEventListener(click) {
+            
+        }
+    <%= end %>
     <%= javascript_tag nonce: true do %>
       document.querySelectorAll(".faq-question").forEach((details) => {
         const summary = details.querySelector("summary");
