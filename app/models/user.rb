@@ -35,6 +35,9 @@ class User < ApplicationRecord
   has_many :guide_progresses,   dependent: :destroy
 
   attribute :hackatime_token, :string
+  attribute :hackclub_auth_token, :string
+
+  encrypts :hackclub_auth_token
 
   attribute :role, :integer
   enum :role, {
