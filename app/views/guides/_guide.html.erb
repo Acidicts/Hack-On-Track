@@ -5,22 +5,39 @@
 
 <article class="guide-card<%= " guide-card--solo" if chapter_count.zero? %>">
   <div class="guide-card__main">
-    <p class="guide-card__meta">
-      <span><b class="num"><%= chapter_count %></b> <%= "chapter".pluralize(chapter_count) %></span>
-      <span aria-hidden="true">·</span>
-      <span><b class="num"><%= step_count %></b> <%= "step".pluralize(step_count) %></span>
-    </p>
+    <header class="guide-card__head">
+      <h2 class="guide-card__title">
+        <%= link_to guide_title, guide_path(guide.name) %>
+      </h2>
 
-    <h2 class="guide-card__title">
-      <%= link_to guide_title, guide_path(guide.name) %>
-    </h2>
+      <% unless guide.metadata[:finished] %>
+        <span class="guide-card__status">Guide Incomplete</span>
+      <% end %>
+    </header>
 
-    <% if summary.present? %>
-      <p class="guide-card__summary"><%= summary %></p>
+    <% if guide.metadata[:description].present? %>
+      <p class="guide-card__summary"><%= guide.metadata[:description] %></p>
     <% end %>
 
+    <ul class="guide-card__facts">
+      <% if guide.metadata[:difficulty].present? %>
+        <li><%= guide.metadata[:difficulty].to_s.humanize %></li>
+      <% end %>
+      <% if guide.metadata[:time_estimate].present? %>
+        <li><%= stopwatch_icon(width: 16, height: 16) %><%= guide.metadata[:time_estimate] %></li>
+      <% end %>
+      <li><b class="num"><%= chapter_count %></b> <%= "chapter".pluralize(chapter_count) %></li>
+      <li><b class="num"><%= step_count %></b> <%= "step".pluralize(step_count) %></li>
+    </ul>
+
     <%= link_to guide_path(guide.name), class: "btn btn-primary guide-card__cta" do %>
-      <span>Start the guide</span>
+      <% user_guide_progresses = current_user.guide_progresses.where(guide_name: guide.name) %>
+      <% if user_guide_progresses.empty? %>
+        <span>Start the guide</span>
+      <% else %>
+        <% user_guide_progress = user_guide_progresses.first %>
+        <span>Continue from <%= "Chapter #{user_guide_progress.chapter_index} #{"Step" if user_guide_progress.step_anchor.present?} #{user_guide_progress.step_anchor}" %></span>
+      <% end %>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14"></path>
         <path d="m13 6 6 6-6 6"></path>

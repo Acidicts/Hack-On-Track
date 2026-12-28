@@ -25,6 +25,31 @@ RSpec.describe Guide do
       expect(guide.sections.map(&:body)).to eq([ "First body.", "Second body." ])
     end
 
+    it "parses a guide-level meta block into symbol-keyed metadata and strips it from the content" do
+      source = <<~MARKDOWN
+        ```meta
+        {
+          "difficulty": "beginner",
+          "tags": ["ruby", "rails"]
+        }
+        ```
+
+        # Make a Blog
+
+        Intro copy.
+
+        ## Setup
+
+        Body.
+      MARKDOWN
+
+      guide = described_class.new(source)
+
+      expect(guide.metadata).to eq({ difficulty: "beginner", tags: [ "ruby", "rails" ] })
+      expect(guide.intro).to eq("# Make a Blog\n\nIntro copy.")
+      expect(guide.sections.first.body).to eq("Body.")
+    end
+
     it "accepts surrounding whitespace and Windows line endings on markers" do
       guide = described_class.new("Intro\r\n## Setup \t\r\nBody\r\n")
 

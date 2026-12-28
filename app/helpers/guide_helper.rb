@@ -61,12 +61,33 @@ module GuideHelper
     fragment.css("pre > code").each do |code|
       language = code["class"].to_s[/language-([\w-]+)/, 1]
       code.parent["data-language"] = language if language.present?
+
+      wrap_shell_prompts(code)
     end
 
     [ fragment.to_html.html_safe, outline ]
   end
 
   def markdown(text)
-    Commonmarker.to_html(text.to_s, options: { extension: { tasklist: true } }).html_safe
+    Commonmarker.to_html(text.to_s, options: { render: { unsafe: true }, extension: { tasklist: true } }).html_safe
+  end
+
+  def wrap_shell_prompts(code)
+    lines = code.text.split("\n", -1)
+    code.inner_html = ""
+
+    lines.each_with_index do |line, index|
+      code.add_child(Nokogiri::XML::Text.new("\n", code.document)) if index.positive?
+
+      if (prompt = line[/\A\$\s?/])
+        span = Nokogiri::XML::Node.new("span", code.document)
+        span["class"] = "guide-prompt"
+        span.content = prompt
+        code.add_child(span)
+        code.add_child(Nokogiri::XML::Text.new(line[prompt.length..], code.document))
+      else
+        code.add_child(Nokogiri::XML::Text.new(line, code.document))
+      end
+    end
   end
 end

@@ -89,6 +89,30 @@ RSpec.describe GuideHelper, type: :helper do
       expect(html).to include('aria-label="Screenshot uploaded"')
     end
 
+    it "keeps raw HTML tags such as button links" do
+      markdown = %(<a href="/guides/blog#next" class="btn btn-primary">Next Step</a>)
+
+      html, _outline = helper.render_guide_section(Guide::Section.new("Setup", markdown), 0)
+
+      expect(html).to include(%(<a href="/guides/blog#next" class="btn btn-primary">Next Step</a>))
+    end
+
+    it "wraps shell prompts in non-selectable spans" do
+      markdown = <<~MARKDOWN
+        ```
+        # Install dependencies
+        $ bundle install
+        $ rails server
+        ```
+      MARKDOWN
+
+      html, _outline = helper.render_guide_section(Guide::Section.new("Setup", markdown), 0)
+
+      expect(html).to include(%(<span class="guide-prompt">$ </span>bundle install))
+      expect(html).to include(%(<span class="guide-prompt">$ </span>rails server))
+      expect(html).to include("# Install dependencies")
+    end
+
     it "styles a leading italic paragraph as a chapter status" do
       markdown = <<~MARKDOWN
         *Progress: 4 of 14 steps done*

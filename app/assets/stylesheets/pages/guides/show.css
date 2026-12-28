@@ -487,6 +487,11 @@
     font-size: inherit;
 }
 
+.guide-prose pre .guide-prompt {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
 .guide-prose blockquote {
     margin: 1rem 0;
     padding: 0.7rem 0.9rem;
