@@ -61,8 +61,6 @@ class User < ApplicationRecord
 
     attrs[:name] = [ identity["first_name"], identity["last_name"] ].compact_blank.join(" ").presence
 
-    # Do not persist Hack Club OAuth tokens: they are not used after sign-in and
-    # would unnecessarily increase sensitive data exposure.
     user = find_or_initialize_by(hack_club_id: hack_club_id)
     user.assign_attributes(attrs)
     user.hackclub_auth_token = access_token
