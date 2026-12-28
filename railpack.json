@@ -2,6 +2,7 @@
   "$schema": "https://schema.railpack.com",
   "buildAptPackages": ["libvips42", "libyaml-dev"],
   "deploy": {
-    "aptPackages": ["libjemalloc2", "libyaml-0-2", "libvips42", "libpq5"]
+    "aptPackages": ["libjemalloc2", "libyaml-0-2", "libvips42", "libpq5"],
+    "startCommand": "bundle exec bin/rails db:prepare && bundle exec bin/rails server -b 0.0.0.0 -p ${PORT:-3000}"
   }
 }
