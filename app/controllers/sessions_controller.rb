@@ -10,7 +10,7 @@ class SessionsController < ApplicationController
   HACK_CLUB_ME_URL = "https://auth.hackclub.com/api/v1/me"
   HACK_CLUB_SCOPES = (
     %w[email name slack_id verification_status] +
-    (Rails.env.production? ? %w[basic_info address phone birthday] : [])
+    (Rails.env.production? ? %w[basic_info address phone birthdate] : [])
   ).join(" ")
 
   def start
