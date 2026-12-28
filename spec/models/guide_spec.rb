@@ -64,13 +64,11 @@ RSpec.describe Guide do
 
       expect(guide.name).to eq("blog")
       expect(guide.sections.map(&:name)).to eq([
-                                                 "Setup",
-        "Routes & controllers",
-        "Views",
-        "Models & database",
-        "Ship it"
+                                                 "Getting Ruby",
+        "Installing Rails",
+        "Making the Rails App"
                                                ])
-      expect(guide.step_count).to eq(14)
+      expect(guide.step_count).to eq(9)
     end
 
     it "raises NotFound for a guide outside the allowlist" do

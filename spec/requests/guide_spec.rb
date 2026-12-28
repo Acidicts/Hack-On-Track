@@ -13,13 +13,13 @@ RSpec.describe "Guides", type: :request do
       get guides_path
 
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("Build your first Rails app")
-      expect(response.body).to include("Take an idea from an empty folder to a running app")
-      expect(response.body).to include('<b class="num">5</b>')
-      expect(response.body).to include('<b class="num">14</b>')
+      expect(response.body).to include("Make a Blog")
+      expect(response.body).to include("Learn to make a blog using ruby on rails")
+      expect(response.body).to include('<b class="num">3</b>')
+      expect(response.body).to include('<b class="num">9</b>')
       expect(response.body).to include("Start the guide")
       expect(response.body).to include(guide_path("blog"))
-      expect(response.body).to include("#chapter-1-setup")
+      expect(response.body).to include("#chapter-1-getting-ruby")
     end
   end
 
@@ -28,18 +28,18 @@ RSpec.describe "Guides", type: :request do
       get guide_path("blog")
 
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("Build your first Rails app")
+      expect(response.body).to include("Make a Blog")
       expect(response.body).to include("Guide chapters")
-      expect(response.body).to include("chapter-1-setup")
-      expect(response.body).to include("Routes &amp; controllers")
-      expect(response.body).to include("Ship it")
-      expect(response.body).to include("Step 1 · Install Ruby and Rails")
-      expect(response.body).to include('data-language="bash"')
+      expect(response.body).to include("chapter-1-getting-ruby")
+      expect(response.body).to include("Installing Rails")
+      expect(response.body).to include("Making the Rails App")
+      expect(response.body).to include("Downloading Ruby")
+      expect(response.body).to include('<span class="guide-prompt">$ </span>ruby --version')
       expect(response.body).to include("In this chapter")
     end
 
     it "resumes at the saved chapter and step" do
-      anchor = "chapter-3-views-step-7-build-the-welcome-page-1"
+      anchor = "chapter-3-making-the-rails-app-make-the-app-1"
       GuideProgress.create!(user: user, guide_name: "blog", chapter_index: 2, step_anchor: anchor)
 
       get guide_path("blog")
@@ -49,7 +49,7 @@ RSpec.describe "Guides", type: :request do
       expect(response.body).to include(%(data-guide-chapter-saved-step-value="#{anchor}"))
       page = Nokogiri::HTML(response.body)
       expect(page.at_css("#guide-chapter-tab-2")["aria-current"]).to eq("true")
-      expect(page.at_css("#chapter-3-views")["class"]).to include("is-active")
+      expect(page.at_css("#chapter-3-making-the-rails-app")["class"]).to include("is-active")
     end
 
     it "falls back to the first chapter when the saved chapter is out of range" do
@@ -61,7 +61,7 @@ RSpec.describe "Guides", type: :request do
       expect(response.body).to include('data-guide-chapter-saved-chapter-value="0"')
       page = Nokogiri::HTML(response.body)
       expect(page.at_css("#guide-chapter-tab-0")["aria-current"]).to eq("true")
-      expect(page.at_css("#chapter-1-setup")["class"]).to include("is-active")
+      expect(page.at_css("#chapter-1-getting-ruby")["class"]).to include("is-active")
     end
 
     it "renders a plain-English 404 for an unknown guide" do
@@ -107,7 +107,7 @@ RSpec.describe "Guides", type: :request do
     end
 
     it "returns 422 for non-numeric or out-of-range chapters" do
-      [ "abc", "-1", "5" ].each do |chapter|
+      [ "abc", "-1", "3" ].each do |chapter|
         patch progress_guide_path("blog"), params: { chapter: chapter }
 
         expect(response).to have_http_status(:unprocessable_content)
