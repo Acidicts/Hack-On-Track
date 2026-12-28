@@ -30,6 +30,17 @@ module BackOnTrack
 
     config.hosts.concat(ENV.fetch("ALLOWED_HOSTS", "").split(",").map(&:strip).reject(&:empty?))
 
+    # Store sessions server-side in Redis under a dedicated namespace so they
+    # can be revoked independently of the application cache.
+    config.x.session_cache = ActiveSupport::Cache::RedisCacheStore.new(
+      url: ENV.fetch("REDIS_URL", "redis://localhost:6379/1"),
+      namespace: ENV.fetch("REDIS_SESSION_NAMESPACE", "hack_on_track_sessions")
+    )
+    config.session_store :cache_store,
+                         key: "_back_on_track_session",
+                         cache: config.x.session_cache,
+                         expire_after: 30.days
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

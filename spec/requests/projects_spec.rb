@@ -63,10 +63,14 @@ RSpec.describe "Projects", type: :request do
   private
 
   def sign_in_headers(user)
-    get home_path
+    sid = SecureRandom.hex(16)
     key = Rails.application.config.session_options[:key]
-    jar = request.cookie_jar
-    jar.encrypted[key] = { value: { "session_id" => SecureRandom.hex(16), "user_id" => user.id } }
-    { "Cookie" => "#{key}=#{CGI.escape(jar.to_hash[key])}" }
+    private_id = Rack::Session::SessionId.new(sid).private_id
+    Rails.application.config.x.session_cache.write(
+      "_session_id:#{private_id}",
+      { "user_id" => user.id },
+      expires_in: 30.days
+    )
+    { "Cookie" => "#{key}=#{sid}" }
   end
 end

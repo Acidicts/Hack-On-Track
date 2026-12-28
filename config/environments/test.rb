@@ -22,6 +22,13 @@ Rails.application.configure do
   config.consider_all_requests_local = true
   config.cache_store = :null_store
 
+  # Keep server-side sessions in memory so tests do not require Redis.
+  config.x.session_cache = ActiveSupport::Cache::MemoryStore.new
+  config.session_store :cache_store,
+                       key: "_back_on_track_session",
+                       cache: config.x.session_cache,
+                       expire_after: 30.days
+
   # Render exception templates for rescuable exceptions and raise for other exceptions.
   config.action_dispatch.show_exceptions = :rescuable
 
