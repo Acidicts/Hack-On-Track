@@ -6,6 +6,7 @@
 #  email               :string
 #  first_name          :string
 #  hackatime_token     :string
+#  hackclub_auth_token :string
 #  last_name           :string
 #  name                :string
 #  role                :integer
@@ -47,7 +48,7 @@ class User < ApplicationRecord
     SlackBotService.new().get_pfp_image(self.slack_id)
   end
 
-  def self.from_hack_club_identity(identity, token_data = {})
+  def self.from_hack_club_identity(identity, token_data = {}, access_token)
     hack_club_id = identity.fetch("id")
 
     attrs = {
@@ -64,6 +65,7 @@ class User < ApplicationRecord
     # would unnecessarily increase sensitive data exposure.
     user = find_or_initialize_by(hack_club_id: hack_club_id)
     user.assign_attributes(attrs)
+    user.hackclub_auth_token = access_token
     user.save!
     user
   rescue ActiveRecord::RecordNotUnique

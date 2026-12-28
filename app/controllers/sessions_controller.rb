@@ -8,7 +8,10 @@ class SessionsController < ApplicationController
   HACK_CLUB_AUTHORIZE_URL = "https://auth.hackclub.com/oauth/authorize"
   HACK_CLUB_TOKEN_URL = "https://auth.hackclub.com/oauth/token"
   HACK_CLUB_ME_URL = "https://auth.hackclub.com/api/v1/me"
-  HACK_CLUB_SCOPES = "email name slack_id verification_status"
+  HACK_CLUB_SCOPES = (
+    %w[email name slack_id verification_status] +
+    (Rails.env.production? ? %w[basic_info address phone birthday] : [])
+  ).join(" ")
 
   def start
     if hack_club_client_id.blank? || hack_club_client_secret.blank?
@@ -73,7 +76,7 @@ class SessionsController < ApplicationController
       return
     end
 
-    user = User.from_hack_club_identity(identity, token_data)
+    user = User.from_hack_club_identity(identity, token_data, access_token)
 
     reset_session
     session[:user_id] = user.id

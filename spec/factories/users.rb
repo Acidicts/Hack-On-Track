@@ -6,6 +6,7 @@
 #  email               :string
 #  first_name          :string
 #  hackatime_token     :string
+#  hackclub_auth_token :string
 #  last_name           :string
 #  name                :string
 #  role                :integer

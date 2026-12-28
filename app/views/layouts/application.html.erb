@@ -48,15 +48,37 @@
             <% end %>
           <% end %>
 
-          <button type="button" class="btn btn-quaternary app-account" aria-label="Account">
-            <% slack_id = current_user&.slack_id.presence %>
-            <% image_src = SlackBotService.get_pfp_image(slack_id) if slack_id %>
-            <% if image_src.present? %>
-              <%= image_tag image_src, alt: "", size: "32x32", class: "app-account__avatar" %>
-            <% else %>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg>
-            <% end %>
-          </button>
+          <div class="app-account-menu" data-controller="account-menu">
+            <button type="button" class="btn btn-quaternary app-account" aria-label="Account"
+                    aria-haspopup="true" aria-expanded="false" aria-controls="account-menu"
+                    data-account-menu-target="button" data-action="click->account-menu#toggle">
+              <% slack_id = current_user&.slack_id.presence %>
+              <% image_src = SlackBotService.get_pfp_image(slack_id) if slack_id %>
+              <% if image_src.present? %>
+                <%= image_tag image_src, alt: "", size: "32x32", class: "app-account__avatar" %>
+              <% else %>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg>
+              <% end %>
+            </button>
+
+            <div id="account-menu" class="app-account-menu__menu" role="menu" hidden data-account-menu-target="menu">
+              <% if logged_in? %>
+                <div class="app-account-menu__header">
+                  <p class="app-account-menu__name"><%= current_user.display_name %></p>
+                  <% if current_user.email.present? %>
+                    <p class="app-account-menu__email"><%= current_user.email %></p>
+                  <% end %>
+                </div>
+                <div class="app-account-menu__items">
+                  <%= button_to "Sign out", logout_path, method: :post, class: "app-account-menu__item app-account-menu__item--danger", role: "menuitem", form: { class: "app-account-menu__form", data: { turbo: false } } %>
+                </div>
+              <% else %>
+                <div class="app-account-menu__items">
+                  <%= button_to "Sign in", hack_club_auth_path, method: :post, class: "app-account-menu__item", role: "menuitem", form: { class: "app-account-menu__form", data: { turbo: false } } %>
+                </div>
+              <% end %>
+            </div>
+          </div>
         </div>
       </div>
     </header>
