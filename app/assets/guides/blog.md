@@ -4,7 +4,7 @@
   "description": "Learn to make a blog using ruby on rails",
   "difficulty": "beginner",
   "tags": ["ruby", "rails", "beginner"],
-  "time_estimate": "8 hours",
+  "time_estimate": "1-4 hours",
   "finished": true
 }
 ```
