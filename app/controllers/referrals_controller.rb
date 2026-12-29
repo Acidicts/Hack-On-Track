@@ -28,11 +28,9 @@ class ReferralsController < ApplicationController
       @total_approved_referrals = User.joins(projects: :ships)
                                       .where(ships: { status: :approved })
                                       .where.not(referred_by_id: nil)
+                                      .distinct
                                       .count(:id)
-      @total_pending_referrals = User.joins(projects: :ships)
-                                     .where.not(ships: { status: :approved })
-                                     .where.not(referred_by_id: nil)
-                                     .count(:id)
+      @total_pending_referrals = User.where.not(referred_by_id: nil).count - @total_approved_referrals
     end
   end
 
