@@ -3,8 +3,8 @@
 <%= javascript_tag nonce: true do %>
 (function () {
   function initHackatimeSelect(root) {
-    if (root.dataset.hackatimeInitialized === "true") return;
-    root.dataset.hackatimeInitialized = "true";
+    if (root.hackatimeSelectInitialized) return;
+    root.hackatimeSelectInitialized = true;
 
     var pills = root.querySelector("[data-hackatime-pills]");
     var search = root.querySelector("[data-hackatime-search]");
@@ -344,8 +344,8 @@
 <%= javascript_tag nonce: true do %>
 (function () {
   function initScreenshotInput(root) {
-    if (root.dataset.screenshotInitialized === "true") return;
-    root.dataset.screenshotInitialized = "true";
+    if (root.screenshotInitialized) return;
+    root.screenshotInitialized = true;
 
     var field = root.querySelector("[data-screenshot-field]");
     var preview = root.querySelector("[data-screenshot-preview]");

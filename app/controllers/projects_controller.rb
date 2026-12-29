@@ -124,6 +124,9 @@ class ProjectsController < ApplicationController
     else
       @project = current_user.projects.find(params[:id])
     end
+    if @project.nil?
+      redirect_to projects_path, alert: "You either don't have permission for this project, or it doesn't exist"
+    end
   end
 
   def load_hackatime_projects
