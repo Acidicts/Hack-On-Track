@@ -1,0 +1,69 @@
+<%= stylesheet_link_tag "pages/referrals/index" %>
+
+<div class="referrals">
+  <header class="referrals__header">
+    <p class="referrals__eyebrow">Referrals</p>
+    <h1 class="referrals__title">Referral leaderboard</h1>
+    <p class="referrals__subtitle">Share your link. When friends join and ship a project, you climb the board.</p>
+  </header>
+
+  <section class="referral-panel" aria-labelledby="leaderboard-heading">
+    <div class="referral-panel__header">
+      <div>
+        <p class="referral-panel__eyebrow">Top 5</p>
+        <h2 id="leaderboard-heading" class="referral-panel__title">Leaderboard</h2>
+      </div>
+    </div>
+
+    <% if @leaderboard.any? %>
+      <ol class="leaderboard">
+        <% @leaderboard.each do |entry| %>
+          <% is_you = entry[:user].id == current_user.id %>
+          <li class="leaderboard__row <%= "leaderboard__row--you" if is_you %>">
+            <span class="leaderboard__rank leaderboard__rank--<%= entry[:rank] %> num" aria-label="Rank <%= entry[:rank] %>">#<%= entry[:rank] %></span>
+            <span class="leaderboard__name">
+              <%= entry[:user].display_name %>
+              <% if is_you %>
+                <span class="leaderboard__you-tag">You</span>
+              <% end %>
+            </span>
+            <span class="leaderboard__count num">
+              <%= pluralize(entry[:referrals], "referral") %>
+            </span>
+          </li>
+        <% end %>
+      </ol>
+    <% else %>
+      <p class="leaderboard__empty">No referrals yet. Be the first one on the board!</p>
+    <% end %>
+
+    <div class="placement" aria-label="Your placement">
+      <div>
+        <p class="placement__label">Your placement</p>
+        <p class="placement__note">
+          <%= pluralize(@current_user_referrals, "referral") %> with a shipped project
+        </p>
+        <p class="placement__note">
+          <%= pluralize(@pending_referrals, "referral") %> pending — referrals become valid once your friend ships a project.
+        </p>
+      </div>
+      <p class="placement__value num">#<%= @current_user_rank %></p>
+    </div>
+  </section>
+
+  <section class="referral-panel" aria-labelledby="referral-link-heading">
+    <div class="referral-panel__header">
+      <div>
+        <p class="referral-panel__eyebrow">Invite friends</p>
+        <h2 id="referral-link-heading" class="referral-panel__title">Your referral link</h2>
+      </div>
+    </div>
+
+    <div class="referral-link" data-controller="referral-link">
+      <label for="referral-link-input" class="sr-only">Your referral link</label>
+      <input id="referral-link-input" class="referral-link__input" type="text" readonly autocomplete="off" value="<%= @referral_link %>" data-referral-link-target="input">
+      <button type="button" class="btn btn-secondary referral-link__copy" data-referral-link-target="button" data-action="click->referral-link#copy">Copy link</button>
+    </div>
+    <p class="referral-link__status" role="status" aria-live="polite" data-referral-link-target="status"></p>
+  </section>
+</div>

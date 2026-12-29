@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  get "referrals", to: "referrals#index"
+  get "referrals/:referral_id", to: "referrals#new"
+
   resources :devlogs, only: %i[create update destroy]
   resources :guides, only: %i[index show] do
     patch :progress, on: :member
@@ -22,7 +25,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Hack Club OAuth
-  post "/hackclub", to: "sessions#start", as: :hack_club_auth
+  match "/hackclub", to: "sessions#start", via: %i[get post], as: :hack_club_auth
   get "/hackclub/callback", to: "sessions#create", as: :hack_club_auth_callback
   get "/failure", to: "sessions#failure"
 

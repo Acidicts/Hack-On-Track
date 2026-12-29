@@ -85,6 +85,7 @@ class Project < ApplicationRecord
       "valid-code-url": valid_url?(code_url),
       "valid-playable-url": valid_url?(playable_url),
       "1-devlog": unshipped_devlogs.exists?,
+      "user-verified": user.verification_status == "verified",
       "shipping-enabled": ENV["SHIPS_ENABLED"].to_s == "true"
     }
 

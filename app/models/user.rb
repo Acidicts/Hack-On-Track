@@ -15,15 +15,25 @@
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
 #  hack_club_id        :string           not null
+#  referral_id         :string           not null
+#  referred_by_id      :bigint
 #  slack_id            :string
 #
 # Indexes
 #
-#  index_users_on_email         (email)
-#  index_users_on_hack_club_id  (hack_club_id) UNIQUE
+#  index_users_on_email           (email)
+#  index_users_on_hack_club_id    (hack_club_id) UNIQUE
+#  index_users_on_referral_id     (referral_id) UNIQUE
+#  index_users_on_referred_by_id  (referred_by_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (referred_by_id => users.id)
 #
 class User < ApplicationRecord
   validates :hack_club_id, presence: true, uniqueness: true
+
+  belongs_to :referred_by, class_name: "User", optional: true
 
   has_many :projects,           dependent: :destroy
   has_many :ships,              through: :projects
@@ -33,6 +43,9 @@ class User < ApplicationRecord
   has_many :activities,         dependent: :destroy
   has_many :balance_events,     dependent: :destroy
   has_many :guide_progresses,   dependent: :destroy
+
+  attribute :referral_id, :string, default: -> { SecureRandom.hex(8) }
+  validates :referral_id, presence: true, uniqueness: true
 
   attribute :hackatime_token, :string
   attribute :hackclub_auth_token, :string
@@ -46,6 +59,12 @@ class User < ApplicationRecord
   }, default: :user
 
   self.filter_attributes += %i[hackatime_token]
+
+  def set_referred_by(user)
+    return unless referred_by.nil?
+    return if user.id == id
+    update!(referred_by: user)
+  end
 
   def slack_pfp_url
     SlackBotService.new().get_pfp_image(self.slack_id)

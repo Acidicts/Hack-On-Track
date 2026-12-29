@@ -70,12 +70,6 @@ class SessionsController < ApplicationController
 
     identity = fetch_identity(access_token)
 
-    unless identity["verification_status"] == "verified"
-      Rails.logger.warn("Hack Club login rejected for unverified identity (verification_status=#{identity["verification_status"].inspect})")
-      redirect_to home_path, alert: "Your Hack Club account must be verified to sign in."
-      return
-    end
-
     user = User.from_hack_club_identity(identity, token_data, access_token)
 
     reset_session

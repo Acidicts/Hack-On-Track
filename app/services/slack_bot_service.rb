@@ -11,6 +11,10 @@ class SlackBotService
     new.get_pfp_image(slack_id)
   end
 
+  def get_username(slack_id)
+    new.get_display_name(slack_id)
+  end
+
   def self.get_display_name(slack_id)
     new.get_display_name(slack_id)
   end

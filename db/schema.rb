@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_231500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_115526) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -146,8 +146,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_231500) do
     t.string "hackatime_token"
     t.integer "role"
     t.string "hackclub_auth_token"
+    t.bigint "referred_by_id"
+    t.string "referral_id", null: false
     t.index ["email"], name: "index_users_on_email"
     t.index ["hack_club_id"], name: "index_users_on_hack_club_id", unique: true
+    t.index ["referral_id"], name: "index_users_on_referral_id", unique: true
+    t.index ["referred_by_id"], name: "index_users_on_referred_by_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
@@ -162,4 +166,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_231500) do
   add_foreign_key "project_hackatime_projects", "projects"
   add_foreign_key "projects", "users"
   add_foreign_key "ships", "projects"
+  add_foreign_key "users", "users", column: "referred_by_id"
 end

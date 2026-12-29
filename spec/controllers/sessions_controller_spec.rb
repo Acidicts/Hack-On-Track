@@ -50,11 +50,12 @@ RSpec.describe SessionsController, type: :controller do
     context "when the identity is not verified" do
       let(:verification_status) { "pending" }
 
-      it "rejects the login" do
+      it "signs the user in" do
         get :create, params: { state: "state", code: "code" }
 
         expect(response).to redirect_to(home_path)
-        expect(flash[:alert]).to include("verified")
+        expect(flash[:notice]).to include("Signed in")
+        expect(session[:user_id]).to be_present
       end
     end
 

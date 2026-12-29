@@ -66,6 +66,7 @@ class ProjectsController < ApplicationController
     "valid-code-url" => "a valid code URL",
     "valid-playable-url" => "a valid playable URL",
     "1-devlog" => "at least one devlog",
+    "user-verified" => "your Hack Club ID is verified",
     "shipping-enabled" => "shipping is enabled for ysws"
   }.freeze
 

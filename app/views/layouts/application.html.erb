@@ -70,6 +70,7 @@
                   <% end %>
                 </div>
                 <div class="app-account-menu__items">
+                  <%= link_to "Referrals", referrals_path, class: "app-account-menu__item", role: "menuitem" %>
                   <%= button_to "Sign out", logout_path, method: :post, class: "app-account-menu__item app-account-menu__item--danger", role: "menuitem", form: { class: "app-account-menu__form", data: { turbo: false } } %>
                 </div>
               <% else %>
