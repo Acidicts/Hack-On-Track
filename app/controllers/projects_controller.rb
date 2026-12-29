@@ -56,6 +56,7 @@ class ProjectsController < ApplicationController
   end
 
   def destroy
+    return if @project.ships.where(status: %i[ approved pending ])
     @project.destroy
     redirect_to projects_path, notice: "Project was deleted."
   end
