@@ -36,7 +36,7 @@
         <span>Start the guide</span>
       <% else %>
         <% user_guide_progress = user_guide_progresses.first %>
-        <span>Continue from <%= "Chapter #{user_guide_progress.chapter_index} #{"Step" if user_guide_progress.step_anchor.present?} #{user_guide_progress.step_anchor}" %></span>
+        <span>Continue from <%= "Chapter #{user_guide_progress.chapter_index}" %></span>
       <% end %>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14"></path>
