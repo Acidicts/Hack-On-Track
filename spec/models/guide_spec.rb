@@ -64,7 +64,7 @@ RSpec.describe Guide do
 
       expect(guide.name).to eq("blog")
       expect(guide.sections.map(&:name)).to eq([
-        "Getting Ruby",
+                                                 "Getting Ruby",
         "Installing Rails",
         "Making the Rails App",
         "Creating Posts",
@@ -73,7 +73,7 @@ RSpec.describe Guide do
         "Logging In",
         "Make it Pretty",
         "Make it Your Own"
-      ])
+                                               ])
       expect(guide.step_count).to eq(33)
     end
 

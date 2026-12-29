@@ -49,6 +49,17 @@
       </div>
       <p class="placement__value num">#<%= @current_user_rank %></p>
     </div>
+    <% if current_user&.admin? %>
+      <div class="referral--admin-data">
+        <p class="placement__label">Admin</p>
+        <p class="placement__note">
+          <%= pluralize(@total_approved_referrals, "referral") %> with a shipped project
+        </p>
+        <p class="placement__note">
+          <%= pluralize(@total_pending_referrals, "referral") %> pending — referrals become valid once your friend ships a project.
+        </p>
+      </div>
+    <% end %>
   </section>
 
   <section class="referral-panel" aria-labelledby="referral-link-heading">

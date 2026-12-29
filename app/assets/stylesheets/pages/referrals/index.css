@@ -190,6 +190,22 @@
   color: var(--text);
 }
 
+/* Admin totals */
+.referral--admin-data {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface-sunken);
+  border: 1px dashed var(--border);
+  border-radius: 0.625rem;
+}
+
+.referral--admin-data .placement__note {
+  margin: 0;
+}
+
 /* Referral link */
 .referral-link {
   display: flex;

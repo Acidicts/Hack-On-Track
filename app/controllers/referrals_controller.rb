@@ -23,6 +23,17 @@ class ReferralsController < ApplicationController
     @current_user_referrals = counts.fetch(current_user.id, 0)
     @pending_referrals = User.where(referred_by_id: current_user.id).count - @current_user_referrals
     @referral_link = "#{request.base_url}/referrals/#{current_user.referral_id}"
+
+    if current_user.admin?
+      @total_approved_referrals = User.joins(projects: :ships)
+                                      .where(ships: { status: :approved })
+                                      .where.not(referred_by_id: nil)
+                                      .count(:id)
+      @total_pending_referrals = User.joins(projects: :ships)
+                                     .where.not(ships: { status: :approved })
+                                     .where.not(referred_by_id: nil)
+                                     .count(:id)
+    end
   end
 
   def new
