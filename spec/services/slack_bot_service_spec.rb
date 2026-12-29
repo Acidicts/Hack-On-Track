@@ -141,11 +141,27 @@ RSpec.describe SlackBotService do
       expect(service.add_to_channel(slack_id: "U123")).to be(false)
     end
 
+    it "returns false when the Slack request times out" do
+      allow(client).to receive(:conversations_members)
+        .and_raise(Faraday::TimeoutError.new("timed out"))
+
+      expect(service.in_channel?("U123")).to be(false)
+    end
+
+    it "returns false when a Slack invite request times out" do
+      allow(client).to receive(:conversations_members)
+        .and_return(double(members: [], response_metadata: nil))
+      allow(client).to receive(:conversations_invite)
+        .and_raise(Faraday::TimeoutError.new("timed out"))
+
+      expect(service.add_to_channel(slack_id: "U123")).to be(false)
+    end
+
     it "resolves user slack_id, token, and channel from class methods" do
       allow(client).to receive(:conversations_members)
         .and_return(double(members: [], response_metadata: nil))
       allow(client).to receive(:conversations_invite)
-      user = double("User", slack_id: "U123")
+      user = build_stubbed(:user, slack_id: "U123")
 
       expect(described_class.add_to_channel(user, token: "xoxb-class", default_channel_id: "C999")).to be(true)
       expect(Slack::Web::Client).to have_received(:new).with(hash_including(token: "xoxb-class"))

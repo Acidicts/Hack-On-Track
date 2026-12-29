@@ -41,9 +41,9 @@ class SlackBotService
     default_channel_id.presence || ENV["SLACK_CHANNEL_ID"].presence
   end
 
-  def add_refered
+  def add_referred
     User.where.not(referred_by_id: nil)
-        .where.not(slack_id: [nil, ""])
+        .where.not(slack_id: [ nil, "" ])
         .find_each do |user|
       add_to_channel(slack_id: user.slack_id)
     end
@@ -99,7 +99,7 @@ class SlackBotService
   def checks(channel = nil)
     channel ||= @default_channel_id
     if @token.blank? || @client.nil?
-      Rails.logger.error("[SlackBot] Error SLACK_OAUTH_TOKEN missing")
+      Rails.logger.error("[SlackBot] Error SLACK_BOT_OAUTH_TOKEN missing")
       return false
     end
     if channel.blank?
@@ -120,16 +120,7 @@ class SlackBotService
 
     return false unless checks(channel)
 
-    cursor = nil
-    loop do
-      options = { channel: channel, limit: PAGE_LIMIT, cursor: cursor }.compact
-      response = @client.conversations_members(**options)
-      return true if Array(response.members).include?(slack_id)
-
-      cursor = response.response_metadata&.next_cursor
-      break if cursor.blank?
-    end
-    false
+    channel_member?(slack_id, channel)
   rescue Slack::Web::Api::Errors::SlackError => e
     case e.error
     when "is_archived", "channel_not_found"
@@ -142,6 +133,9 @@ class SlackBotService
       Rails.logger.error("[SlackBot] check member failed (#{e.error}) for #{slack_id}: #{e.message}")
       false
     end
+  rescue Faraday::Error => e
+    Rails.logger.error("[SlackBot] check member failed for #{slack_id} -> #{channel}: #{e.class}: #{e.message}")
+    false
   end
 
   def add_to_channel(slack_id: nil, channel_id: nil, **opts)
@@ -154,7 +148,7 @@ class SlackBotService
     end
 
     return false unless checks(channel)
-    return true if in_channel?(slack_id, channel)
+    return true if channel_member?(slack_id, channel)
 
     @client.conversations_invite(channel: channel, users: slack_id)
     Rails.logger.info("[SlackBot] invited #{slack_id} to channel (#{channel})")
@@ -174,9 +168,25 @@ class SlackBotService
       Rails.logger.error("[SlackBot] invite failed (#{e.error}) for #{slack_id}: #{e.message}")
       false
     end
+  rescue Faraday::Error => e
+    Rails.logger.error("[SlackBot] invite failed for #{slack_id} -> #{channel}: #{e.class}: #{e.message}")
+    false
   end
 
   private
+
+  def channel_member?(slack_id, channel)
+    cursor = nil
+    loop do
+      options = { channel: channel, limit: PAGE_LIMIT, cursor: cursor }.compact
+      response = @client.conversations_members(**options)
+      return true if Array(response.members).include?(slack_id)
+
+      cursor = response.response_metadata&.next_cursor
+      break if cursor.blank?
+    end
+    false
+  end
 
   def fetch_cached_profile(slack_id)
     Rails.cache.fetch("slack_bot:profile:#{slack_id}", expires_in: CACHE_TTL, skip_nil: true) do

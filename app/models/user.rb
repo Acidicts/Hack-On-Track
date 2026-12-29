@@ -64,7 +64,7 @@ class User < ApplicationRecord
     return unless referred_by.nil?
     return if user.id == id
     update!(referred_by: user)
-    SlackBotService.new.add_to_channel(self.slack_id)
+    invite_to_slack_channel
   end
 
   def slack_pfp_url
@@ -126,5 +126,13 @@ class User < ApplicationRecord
 
   def balance
     self.balance_events.where(status: :approved).sum(:change)
+  end
+
+  private
+
+  def invite_to_slack_channel
+    SlackBotService.new.add_to_channel(slack_id: slack_id)
+  rescue StandardError => e
+    Rails.logger.warn("Slack invite failed for user #{id}: #{e.class}: #{e.message}")
   end
 end

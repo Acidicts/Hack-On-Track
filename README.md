@@ -19,7 +19,8 @@ Copy `.env.example` to `.env` and fill it in.
 | `HACKATIME_CLIENT_ID`     | Hackatime client ID                               | Yes      |
 | `HACKATIME_SECRET`        | Hackatime client secret                           | Yes      |
 | `RUNNING`                 | `true` or `false`. Sign-in only works when `true` | Yes      |
-| `SLACK_BOT_OAUTH_TOKEN`   | Slack bot OAuth token (profile pictures)          | Yes      |
+| `SLACK_BOT_OAUTH_TOKEN`   | Slack bot OAuth token (profile pictures, channel invites) | Yes      |
+| `SLACK_CHANNEL_ID`        | Slack channel invited referrals are added to      | No       |
 | `MISSION_CONTROL_HTTP_BASIC_AUTH_USER` / `_PASSWORD` | Basic auth for the jobs dashboard | No |
 | `R2_ACCESS_KEY_ID` | R2 API token access key ID (Object Read & Write) | Yes in production |
 | `R2_SECRET_ACCESS_KEY` | R2 API token secret | Yes in production |
