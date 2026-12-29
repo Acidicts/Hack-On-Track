@@ -64,6 +64,7 @@ class User < ApplicationRecord
     return unless referred_by.nil?
     return if user.id == id
     update!(referred_by: user)
+    SlackBotService.new.add_to_channel(self.slack_id)
   end
 
   def slack_pfp_url
