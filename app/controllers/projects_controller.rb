@@ -133,25 +133,30 @@ class ProjectsController < ApplicationController
     @hackatime_projects = []
     @hackatime_rows = []
     @hackatime_error = nil
-    return unless current_user.hackatime_token.present?
+    owner = hackatime_owner
+    return unless owner.hackatime_token.present?
 
-    @hackatime_rows = HackatimeService.new(current_user).project_rows
+    @hackatime_rows = HackatimeService.new(owner).project_rows
     options = @hackatime_rows.map do |row|
-      HackatimeProject.new(user: current_user, name: row[:name], seconds: row[:seconds])
+      HackatimeProject.new(user: owner, name: row[:name], seconds: row[:seconds])
     end
     @hackatime_projects = available_hackatime_projects(options)
   rescue HackatimeService::Error => e
     @hackatime_error = e.message
-    @hackatime_projects = available_hackatime_projects(current_user.hackatime_projects.order(:name))
+    @hackatime_projects = available_hackatime_projects(hackatime_owner.hackatime_projects.order(:name))
   rescue StandardError => e
     Rails.logger.error("Hackatime project load failed: #{e.class}: #{e.message}")
     @hackatime_error = "Could not load Hackatime projects."
-    @hackatime_projects = available_hackatime_projects(current_user.hackatime_projects.order(:name))
+    @hackatime_projects = available_hackatime_projects(hackatime_owner.hackatime_projects.order(:name))
+  end
+
+  def hackatime_owner
+    @project&.user || current_user
   end
 
   def available_hackatime_projects(options)
     linked_names = ProjectHackatimeProject.joins(:hackatime_project)
-                                          .where(hackatime_projects: { user_id: current_user.id })
+                                          .where(hackatime_projects: { user_id: hackatime_owner.id })
                                           .pluck("hackatime_projects.name")
 
     Array(options)
@@ -186,6 +191,6 @@ class ProjectsController < ApplicationController
     return [] if selected_names.empty?
 
     rows = (@hackatime_rows || []).select { |row| selected_names.include?(row[:name]) }
-    HackatimeService.new(current_user).sync_selected!(selected_names, rows).pluck(:id)
+    HackatimeService.new(hackatime_owner).sync_selected!(selected_names, rows).pluck(:id)
   end
 end

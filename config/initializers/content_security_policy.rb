@@ -18,8 +18,12 @@ Rails.application.configure do
     policy.worker_src :self
   end
 
-  # Generate per-request nonces for permitted inline scripts.
-  config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }
+  # Keep the nonce stable for the session so Turbo Drive navigations, which
+  # keep the initial document's CSP while swapping in newly rendered inline
+  # scripts, can still execute those scripts.
+  config.content_security_policy_nonce_generator = ->(request) do
+    request.session[:content_security_policy_nonce] ||= SecureRandom.base64(16)
+  end
   config.content_security_policy_nonce_directives = %w[script-src]
 
   # Automatically add nonces to javascript_tag, javascript_include_tag, and

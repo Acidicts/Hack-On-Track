@@ -317,7 +317,7 @@
                     <% end %>
                 <% elsif @hackatime_error.present? %>
                     <p class="hackatime-select__empty"><%= @hackatime_error %></p>
-                <% elsif !current_user&.hackatime_token.present? %>
+                <% elsif !(@project&.user || current_user)&.hackatime_token.present? %>
                     <p class="hackatime-select__empty">Connect Hackatime to import your projects.</p>
                 <% else %>
                     <p class="hackatime-select__empty">No Hackatime projects found.</p>
