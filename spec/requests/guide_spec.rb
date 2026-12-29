@@ -15,8 +15,8 @@ RSpec.describe "Guides", type: :request do
       expect(response).to have_http_status(:success)
       expect(response.body).to include("Make a Blog")
       expect(response.body).to include("Learn to make a blog using ruby on rails")
-      expect(response.body).to include('<b class="num">3</b>')
       expect(response.body).to include('<b class="num">9</b>')
+      expect(response.body).to include('<b class="num">33</b>')
       expect(response.body).to include("Start the guide")
       expect(response.body).to include(guide_path("blog"))
       expect(response.body).to include("#chapter-1-getting-ruby")
@@ -107,7 +107,7 @@ RSpec.describe "Guides", type: :request do
     end
 
     it "returns 422 for non-numeric or out-of-range chapters" do
-      [ "abc", "-1", "3" ].each do |chapter|
+      [ "abc", "-1", "9" ].each do |chapter|
         patch progress_guide_path("blog"), params: { chapter: chapter }
 
         expect(response).to have_http_status(:unprocessable_content)
